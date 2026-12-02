@@ -30,6 +30,7 @@
 <script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="철교안 - 교재 기출"></script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 </head>
 <body>
 
@@ -80,6 +81,7 @@
         <p class="muted" id="poolMsg"></p>
         <p class="muted">내 최고점: <b id="bestScore">-</b></p>
       </div>
+      <div id="pePrint"></div>
     </div>
     <div id="exPlay" style="display:none"></div>
     <div id="exResult" style="display:none"></div>
@@ -224,6 +226,30 @@ BankLock.boot(function(bank){
   document.getElementById('app').style.display='block';
   CG.boot();
   paintPick(); paintBrowse();
+  if(window.PrintExam) PrintExam.refresh();
+});
+
+/* 교사용 시험지 PDF(links/print-exam.js) — 교사 암호로 열었을 때만 단추가 보인다.
+   교재 「편 · 장」마다 한 묶음. 순서는 교재 번호 그대로. 복수정답은 모두 표시. */
+if(window.PrintExam) PrintExam.attach({
+  tool:'철도교통안전관리자 — 교재 기출문제', mount:'#pePrint',
+  isTeacher:function(){ var i=BankLock.who(); return !!(i && i.role==='teacher'); },
+  sets:function(){
+    var out=[];
+    parts().forEach(function(p){
+      chaps(p).forEach(function(c){
+        var list=BANK.filter(function(x){ return x.b===p && x.ch===c; })
+          .sort(function(a,b){ return (parseInt(a.n,10)||0)-(parseInt(b.n,10)||0); });   /* 교재 번호 순 */
+        out.push({ id:p+'/'+c, group:p, title:p+' '+c+'장 '+((list[0]||{}).ct||''),
+          items:list.map(function(x){ return { no:x.n,
+            q:esc(x.q).replace(/\n/g,'<br>') + (Array.isArray(x.a) ? ' <b>(복수정답 — 해당하는 것을 모두 고르세요)</b>' : ''),
+            o:x.c.map(esc), a:x.a,
+            e:x.why + (Array.isArray(x.a) ? '<br><b>※ 교재 복수정답</b>' : '') + lawNote(x) }; }) });
+      });
+    });
+    return out;
+  },
+  css:'.lawnote{margin-top:4px;padding:3px 6px;border-left:3px solid #000;font-size:.92em}'
 });
 </script>
 </body>
