@@ -92,6 +92,8 @@
   }, 60);
 })();
 </script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- 첫 화면 공용 틀 (cbt-exam.js 다음) -->
 </head>
 <body>
 
@@ -135,7 +137,7 @@
 
 </div>
 
-<div style="text-align:center;margin:6px 0 2px">
+<div class="cg-old" style="text-align:center;margin:6px 0 2px">
   <button type="button" id="openBoard"
     style="background:none;border:none;color:var(--dim);font-size:.86rem;cursor:pointer;padding:6px;font-family:inherit">
     📽️ 수업 슬라이드 열기 (선생님용) →</button>
@@ -179,7 +181,7 @@ document.getElementById('cards').innerHTML = TOOLS.map(function(t){
 (function(){
   var b = document.getElementById('openBoard');
   if(!b) return;
-  b.onclick = function(){
+  b.onclick = window.cgOpenBoard = function(){
     if(!window.BoardPro || !(window.LESSON||[]).length){
       alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
     }
@@ -204,6 +206,42 @@ document.getElementById('cards').innerHTML = TOOLS.map(function(t){
       fig: function(s){ return (s.fig && LF[s.fig]) ? LF[s.fig]() : ''; }
     });
   };
+})();
+
+/* ══ 첫 화면 — 공용 틀 links/cbt-home.js (CBT 도구 11곳이 같은 배치, 2026-12-03) ══
+   위 띠 → 숫자 타일 → 안내 → 큰 카드(과목 4개 → 실전 모의고사 → 교재 기출) → 이렇게 쓰세요 → 시험 한눈에
+   → 선생님용(수업 슬라이드 · 수업용 자료). 틀을 못 불러오면 위의 예전 허브 그대로. */
+(function(){
+  if(!window.CBTHome) return;
+  document.querySelectorAll('body > header.top, body > .wrap, body > footer.ft, body > .cg-old').forEach(function(e){ e.style.display='none'; });
+  var TAG={'law.html':'1교시','mgmt.html':'2교시','raileng.html':'2교시','elective.html':'2교시 · 선택 1','mock.html':'실전','past.html':'교재 기출 · 잠금'};
+  var KIND={'mock.html':'exam','past.html':'exam'};
+  var rk=null; try{ if(window.Rank) rk=Rank.get(); }catch(e){}
+  var hero=document.querySelector('.hero'), how=document.querySelector('.steps'), tbl=document.querySelectorAll('.wrap > .card')[1];
+  var nLesson=(window.LESSON||[]).length;
+  CBTHome.render({
+    tool:'철교안 마스터', icon:'🚄', sub:'철도교통안전관리자(철교안) 자격 대비 · 과목마다 배우기 → 게임 → CBT',
+    stats:[{value:'4과목', label:'1교시 법규 + 2교시 3과목'}, {value:'125문항', label:'50 + 75 · CBT'},
+           {value:'40 · 60', label:'과목 과락 · 평균 합격'}]
+      .concat(rk&&rk.tier?[{value:rk.tier.full||rk.tier.name, label:'내 계급', sub:(rk.rp||0)+' RP'}]:[]),
+    notice: hero ? hero.querySelector('.big').innerHTML.replace('<br>',' ')+' — '+hero.querySelector('.lead').innerHTML : '',
+    modes: TOOLS.filter(function(t){ return t.f!=='teach.html'; }).map(function(t, i){
+      return { id:t.f.replace('.html',''), kind:KIND[t.f]||'learn', tag:TAG[t.f]||'', icon:t.i, primary:t.f==='mock.html',
+               title:t.t.replace(/\s*<span[^>]*>[^<]*<\/span>/g,''), badge:t.f==='past.html'?'🔒 잠금':'',
+               desc:t.d.replace(/<[^>]+>/g,''), href:t.f+rc };
+    }),
+    sections:[
+      {id:'how', type:'html', title:'📌 이렇게 쓰세요', html: how ? '<ol class="steps" style="list-style:none;padding-left:2px">'+how.innerHTML+'</ol>' : ''},
+      {id:'exam', type:'html', fold:true, title:'ℹ️ 시험 한눈에', desc:'교시 · 과목 · 문항 · 시간 · 응시자격',
+       html: tbl ? tbl.innerHTML.replace(/<h3>[\s\S]*?<\/h3>/,'') : ''}
+    ],
+    teacher:{ title:'👩‍🏫 선생님용',
+      html:'<div class="ch-row"><button type="button" class="ch-btn" data-ch="board" id="chBoard">📽️ 수업 슬라이드 열기'+(nLesson?' · '+nLesson+'장':'')+'</button>'+
+           '<a class="ch-btn" data-ch="teach" href="teach.html'+rc+'">🧑‍🏫 수업용 자료 — 16차시 계획 · 학습지 · 링크 만들기</a></div>'+
+           '<div class="ch-muted" style="margin-top:6px">슬라이드는 전 과목 요점을 9단원으로 추린 교실 화면용 한 벌이에요 — 요점 → 발문 → 퀴즈 → 정답을 하나씩 열고, 화면에 바로 판서합니다.</div>',
+      after:function(el){ el.querySelector('#chBoard').onclick=function(){ window.cgOpenBoard(); }; } },
+    foot: document.querySelector('footer.ft').innerHTML
+  });
 })();
 </script>
 </body>

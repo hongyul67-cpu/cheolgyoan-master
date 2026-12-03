@@ -253,6 +253,9 @@
 
   function rallyStart(tag) {
     var pool = tag && tag !== '전체' ? D.quiz.filter(function (q) { return q.tag === tag; }) : D.quiz;
+    /* 공용 연습 화면(cbt-exam.js practice) — 고르면 그 자리에서 채점 1회 + 해설. 못 불러오면 아래 예전 랠리 */
+    if (w.CBTExam) return CG.practice(pool, 20, (D.title || '') + ' · 랠리' + (tag && tag !== '전체' ? ' · ' + tag : ''),
+      { again: function () { rallyStart(tag); } });
     var rrnd = mixRnd('rally|' + D.key + '|' + (tag || ''));
     R.list = shuffledBy(pool, rrnd).slice(0, Math.min(20, pool.length)).map(function (q) { return mixQ(q, rrnd); });
     R.i = 0; R.ok = 0; R.wrong = [];
@@ -355,22 +358,36 @@
     examDraw();
   };
   /* 공용 시험 화면으로 — 채점 뒤 기록(계급·오답 기록·최고점·결과 제출)은 이 파일이 그대로 한다 */
+  function cxItems(list) {
+    return list.map(function (q, i) {
+      return { q: esc(q.q).replace(/\n/g, '<br>'), o: (q.c || []).map(esc), a: q.a, multi: !!q.multi,
+               e: q.why || '', subject: q.tag || '', no: i + 1 };
+    });
+  }
+  function cxAns(list, answers) {
+    return list.map(function (q, i) { var v = answers[i]; return q.multi ? (v == null ? [] : [].concat(v)) : (v == null ? -1 : v); });
+  }
+  var CX_CSS = '.lawnote{margin-top:6px;padding:4px 8px;border-left:3px solid #c2410c;background:#fff7ed;font-size:.92em}';
+  function homeOpen() { return !!(w.CBTHome && w.CBTHome.isOpen()); }
+
   function examCbt(n, min, pool) {
     if (E.timer) clearInterval(E.timer);
+    var fromHome = homeOpen();   /* 첫 화면에서 열었으면 닫을 때 첫 화면으로(기록이 바뀌었으니 다시 그린다) */
     w.CBTExam.start({
       tool: '철도교통안전관리자', title: (D.title || '') + ' · ' + E.list.length + '문항',
-      items: E.list.map(function (q, i) {
-        return { q: esc(q.q).replace(/\n/g, '<br>'), o: (q.c || []).map(esc), a: q.a, multi: !!q.multi,
-                 e: q.why || '', subject: q.tag || '', no: i + 1 };
-      }),
+      items: cxItems(E.list),
       minutes: min || 0, pass: CG.cbtPass || { score: 60 }, subjects: CG.cbtSubjects, calc: true,
-      css: '.lawnote{margin-top:6px;padding:4px 8px;border-left:3px solid #c2410c;background:#fff7ed;font-size:.92em}',
+      css: CX_CSS,
       retryText: '새 문제로 다시',
       onRetry: function () { CG.examStart(n, min, pool); },
-      onExit: function () { $('#exPlay').style.display = 'none'; $('#exResult').style.display = 'none'; $('#exSetup').style.display = 'block'; },
+      onExit: function () {
+        if (fromHome && w.CBTHome) return CG.home();
+        $('#exPlay').style.display = 'none'; $('#exResult').style.display = 'none'; $('#exSetup').style.display = 'block';
+      },
       onFinish: function (r) {
         E.done = true;
-        E.ans = E.list.map(function (q, i) { var v = r.answers[i]; return q.multi ? (v == null ? [] : v.slice()) : (v == null ? -1 : v); });
+        E.ans = cxAns(E.list, r.answers);
+        recWrong(E.list, E.ans);
         var byTag = {}, wrong = [];
         E.list.forEach(function (q, i) {
           var t = q.tag || '기타'; byTag[t] = byTag[t] || { n: 0, ok: 0 }; byTag[t].n++;
@@ -596,11 +613,198 @@
     if (score > best) save('best', score);
   }
 
+  /* ══════════════ 5. 바로 채점 연습 · 틀린 문제 ══════════════
+     연습(랠리·교재 기출 「바로 채점」·틀린 문제 다시)은 공용 연습 화면 — CBTExam.start({practice:true}).
+     고르는 순간 한 번만 채점하고(바꿀 수 없음) 맞음/틀림·해설을 바로 보여 준다. 합격 판정·RP·제출 없음(예전 랠리와 같게). */
+  CG.practice = function (pool, n, title, opt) {
+    opt = opt || {};
+    if (!pool || !pool.length) { alert('해당 범위에 문항이 없습니다.'); return; }
+    if (!w.CBTExam) { alert('연습 화면을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return; }
+    var rnd = mixRnd('practice|' + D.key + '|' + title + '|' + pool.length);
+    var list = shuffledBy(pool, rnd).slice(0, Math.min(n || pool.length, pool.length)).map(function (q) { return mixQ(q, rnd); });
+    var fromHome = homeOpen();
+    w.CBTExam.start({
+      tool: '철도교통안전관리자', title: title + ' · ' + list.length + '문항',
+      items: cxItems(list), practice: true, calc: true, css: CX_CSS,
+      retryText: '새 문제로 다시',
+      onRetry: opt.again || function () { CG.practice(pool, n, title, opt); },
+      onExit: function () { if (fromHome && w.CBTHome) CG.home(); },
+      onFinish: function (r) {
+        var ans = cxAns(list, r.answers);
+        recWrong(list, ans, true);
+        if (opt.onDone) {
+          try { opt.onDone(list.map(function (q, i) { return { id: q._id || null, ok: isRight(q, ans[i]), my: ans[i], ans: q.a, tag: q.tag || '' }; })
+            .filter(function (d) { return ansArr(d.my).length; })); } catch (e) {}
+        }
+        fx('sound', 'clear');
+        return { html: '' };
+      }
+    });
+  };
+  /* 틀린 문제 — 과목 페이지(DATA.quiz 가 있는 곳)만. 문제 글을 열쇠로 기억한다(보기를 섞어도 같은 문제).
+     틀리면 넣고, 다시 맞히면 뺀다(랠리·CBT·다시 풀기 모두) */
+  function wrongList() {
+    if (!D || !(D.quiz && D.quiz.length)) return [];
+    var set = load('wrong', []);
+    return D.quiz.filter(function (q) { return set.indexOf(q.q) >= 0; });
+  }
+  function recWrong(list, ans, skipBlank) {
+    if (!D || !(D.quiz && D.quiz.length)) return;
+    var set = load('wrong', []);
+    list.forEach(function (q, i) {
+      if (skipBlank && !ansArr(ans[i]).length) return;   /* 연습을 중간에 끝내 안 본 문제는 틀린 것으로 넣지 않는다 */
+      var p = set.indexOf(q.q), ok = isRight(q, ans[i]);
+      if (ok && p >= 0) set.splice(p, 1);
+      else if (!ok && p < 0) set.push(q.q);
+    });
+    save('wrong', set);
+  }
+  function reviewStart() {
+    CG.practice(wrongList(), 20, (D.title || '') + ' · 틀린 문제 다시', { again: reviewStart });
+  }
+  CG.reviewStart = reviewStart;
+
+  /* ══════════════ 6. 첫 화면 — 공용 틀 links/cbt-home.js (2026-12-03) ══════════════
+     CBT 도구 11곳이 같은 배치(밝은 회색 바탕 · 남색 위 띠 · 큰 카드 배우기 → 게임 → 연습 → 실전 → 오답).
+     과목 페이지는 탭(nav.tabs)·DATA 를 읽어 저절로 그린다 — core.js 한 곳에서 6쪽이 같이 바뀐다.
+     쪽마다 다른 것(모의고사의 선택과목, 교재 기출의 잠금·출제 범위)은 쪽이 CG.homeCfg(기본 설정) 로 고친다.
+     틀이 떠 있는 동안 예전 머리·본문·꼬리는 숨기고, 카드를 누르면 예전 탭 화면이 그대로 보인다(머리에 「← 뒤로」).
+     cbt-home.js 를 못 불러오면 예전 화면 그대로. */
+  var KIND_ORDER = { learn: 0, teach: 0, game: 1, practice: 2, exam: 3, review: 4, link: 5 };
+  function oldChrome(on) {
+    $$('body > header.top, body > .wrap, body > footer.ft, body > .cg-old').forEach(function (e) { e.style.display = on ? '' : 'none'; });
+  }
+  function splitIcon(t) {
+    t = String(t || '').trim();
+    var m = t.match(/^(\S+)\s+([\s\S]*)$/);
+    return m && !/[가-힣A-Za-z0-9]/.test(m[1]) ? [m[1], m[2].trim()] : ['', t];
+  }
+  function backLink() {   /* 탭 화면 머리에 「← 뒤로」 — 이 쪽 첫 화면으로 */
+    var inner = $('header.top .inner');
+    if (!inner || $('#cgBack')) return;
+    var a = el('a', 'homelink', '← 뒤로'); a.id = 'cgBack'; a.href = '#'; a.style.marginRight = '16px';
+    a.onclick = function (e) { e.preventDefault(); CG.home(); };
+    inner.insertBefore(a, $('a.homelink', inner) || null);
+  }
+  CG.openTab = function (id) {
+    if (w.CBTHome) { w.CBTHome.hide(); backLink(); }
+    oldChrome(true);
+    if (id) CG.go(id);
+    w.scrollTo(0, 0);
+  };
+  function rankTile() {
+    try {
+      var r = w.Rank && w.Rank.get();
+      if (r && r.tier) return { value: r.tier.full || r.tier.name, label: '내 계급', sub: (r.rp || 0) + ' RP' };
+    } catch (e) {}
+    return null;
+  }
+  CG.rankTile = rankTile;
+  function homeBase() {
+    var h1 = $('header.top h1'), sub = h1 && $('.sub', h1);
+    var nameTxt = h1 ? h1.textContent.replace(sub ? sub.textContent : '', '') : (D.title || '');
+    var ni = splitIcon(nameTxt), rc = CG.rcQS();
+    var learnN = (D.learn || []).length, quizN = (D.quiz || []).length, oxN = (D.ox || []).length;
+    var modes = [], secs = [];
+    $$('nav.tabs button').forEach(function (b) {
+      var id = b.dataset.tab, ti = splitIcon(b.textContent);
+      if (id === 'p-learn' && learnN) {
+        var secs1 = learnSections();
+        modes.push({ id: 'learn', kind: 'learn', icon: '📖', title: '배우기',
+          desc: secs1.length + '개 단원 · ' + learnN + '강 · 정답이 다 적혀 있어요 — 읽고 넘기기만 하면 돼요',
+          onClick: function () { CG.openTab('p-learn'); } });
+      } else if (id === 'p-ox' && oxN) {
+        modes.push({ id: 'ox', kind: 'game', icon: '⭕', title: 'OX 스피드',
+          desc: oxN + '문장 · O/X 를 빠르게 골라요 — 틀리면 바로 해설', onClick: function () { CG.openTab('p-ox'); oxStart(); } });
+      } else if (id === 'p-rally' && quizN) {
+        modes.push({ id: 'rally', kind: 'practice', icon: '🎯', title: '랠리 20문항',
+          desc: '바로 채점 — 고르면 그 자리에서 맞음/틀림 · 해설 · 시간 제한 없음 (주제는 아래 「주제별 랠리」)', onClick: function () { rallyStart('전체'); } });
+      } else if (id === 'p-exam') {
+        $$('#exSetup .btnrow button').forEach(function (eb, k) {
+          var t = eb.textContent.trim(), tm = t.match(/\(([^)]*)\)\s*$/);
+          modes.push({ id: eb.id || ('ex:' + (eb.dataset.sub || k)), kind: 'exam', icon: k ? '📝' : '🏁', primary: !k,
+            title: 'CBT ' + t.replace(/\s*\([^)]*\)\s*$/, ''),
+            desc: (tm ? tm[1] + ' · ' : '') + '실제 시험 화면 · 다 풀고 제출하면 채점 · 과목별 점수',
+            onClick: function () { eb.click(); } });
+        });
+      } else if (id !== 'p-learn' && id !== 'p-ox' && id !== 'p-rally') {
+        var p1 = $('#' + id + ' .card p'), d1 = p1 ? p1.textContent.replace(/\s+/g, ' ').trim() : '';
+        modes.push({ id: id.replace(/^p-/, ''), kind: D.homeKind || 'game', icon: ti[0], title: ti[1],
+          desc: d1.length > 70 ? d1.slice(0, 69) + '…' : d1,
+          onClick: function () { CG.openTab(id); } });
+      }
+    });
+    if (quizN) {
+      var wl = wrongList();
+      modes.push({ id: 'review', kind: 'review', icon: '🔁', title: '틀린 문제 다시 풀기', disabled: !wl.length,
+        badge: wl.length ? wl.length + '문항' : '',
+        desc: wl.length ? '랠리·CBT에서 틀린 문제만 · 바로 채점 · 맞히면 목록에서 빠져요'
+                        : '아직 틀린 문제가 없어요 — 랠리나 CBT를 풀면 여기 쌓여요',
+        onClick: reviewStart });
+    }
+    modes.forEach(function (m, i) { m._i = i; });
+    modes.sort(function (a, b) { return ((KIND_ORDER[a.kind] || 0) - (KIND_ORDER[b.kind] || 0)) || (a._i - b._i); });
+
+    if (learnN && $('#learnHost')) {
+      var cur = load('lsec', null);
+      secs.push({ id: 'learnsec', type: 'list', fold: true, title: '📖 배우기 — 단원 고르기', desc: learnSections().length + '개 단원',
+        items: learnSections().map(function (s, i) {
+          var n = D.learn.filter(function (c) { return c.sec === s; }).length;
+          return { id: 'sec:' + i, kind: 'learn', title: esc(s), meta: n + '강', badge: s === cur ? '읽던 곳' : '',
+            onClick: function () { L.sec = s; L.i = 0; save('lsec', s); CG.openTab('p-learn'); renderLearn(); } };
+        }) });
+    }
+    if (quizN && $('#rlPick')) {
+      var tags = [];
+      D.quiz.forEach(function (q) { if (q.tag && tags.indexOf(q.tag) < 0) tags.push(q.tag); });
+      if (tags.length > 1) secs.push({ id: 'rallytag', type: 'list', fold: true, title: '🎯 주제별 랠리', desc: '주제를 골라 20문항씩 바로 채점',
+        items: tags.map(function (t, i) {
+          var n = D.quiz.filter(function (q) { return q.tag === t; }).length;
+          return { id: 'tag:' + i, kind: 'practice', title: esc(t), meta: n + '문항', onClick: function () { rallyStart(t); } };
+        }) });
+    }
+    var stats = [];
+    if (learnN) stats.push({ value: learnN + '강', label: '배우기' });
+    if (oxN) stats.push({ value: oxN, label: 'OX 문장' });
+    if (quizN) stats.push({ value: quizN, label: '문제' });
+    if ($('#bestScore')) { var bs = load('best', 0); stats.push({ value: bs ? bs + '점' : '-', label: '내 최고점' }); }
+    var rt = rankTile(); if (rt) stats.push(rt);
+    var lead = $('header.top p'), note = $('body > .wrap > .notice');
+    var ft = $('body > footer.ft');
+    return {
+      tool: ni[1] || D.title || '철교안 마스터', icon: ni[0] || '🚄',
+      sub: '철교안 마스터' + (sub ? ' · ' + sub.textContent.trim() : ''),
+      links: [{ id: 'hub', text: '🏠 처음으로', href: 'index.html' + rc }],
+      desc: lead ? lead.innerHTML : '',
+      stats: stats, notice: note ? note.innerHTML : '',
+      modes: modes, sections: secs,
+      foot: ft ? ft.innerHTML : ''
+    };
+  }
+  CG.home = function () {
+    if (!w.CBTHome) return false;
+    if (!D) { D = w.DATA; if (D && !D.key) D.key = (D.tool || D.title || 'x').replace(/\s/g, ''); }
+    if (!D) return false;
+    oldChrome(false);
+    var cfg = homeBase();
+    if (typeof CG.homeCfg === 'function') { try { cfg = CG.homeCfg(cfg) || cfg; } catch (e) { console.error(e); } }
+    w.CBTHome.render(cfg);
+    if (w.PrintExam && w.PrintExam.refresh) { try { w.PrintExam.refresh(); } catch (e) {} }
+    return true;
+  };
+  /* 떠 있는 「← 뒤로」(backbar.js) — 탭 화면이면 이 쪽 첫 화면으로, 첫 화면이면 허브로 */
+  if (!w.BACKBAR_HOME) {
+    w.BACKBAR_HOME = function () { CG.home(); };
+    w.BACKBAR_ATHOME = function () { return !w.CBTHome || w.CBTHome.isOpen() || !D; };
+  }
+
   /* ══════════════ 부팅 ══════════════ */
   CG.boot = function (data) {
     D = data || w.DATA;
     w.DATA = D;
     if (!D.key) D.key = (D.tool || D.title || 'x').replace(/\s/g, '');
+    /* 첫 화면 — 쪽 스크립트가 단추를 다 건 뒤(이 함수 다음 줄들)에 그린다. 예전 화면이 먼저 비치지 않게 바로 숨김 */
+    if (w.CBTHome && D.home !== false) { oldChrome(false); setTimeout(CG.home, 0); }
     initTabs();
     if ($('#learnHost')) renderLearn();
     initOX();

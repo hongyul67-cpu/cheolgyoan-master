@@ -75,6 +75,8 @@
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- 첫 화면 공용 틀 (cbt-exam.js 다음) -->
 </head>
 <body>
 
@@ -164,7 +166,7 @@
 var BANK = { '교통법규':[], '교통안전관리론':[], '철도공학':[], '철도신호':[], '전기이론':[], '열차운전':[] };
 var LAWTAGS = ['교통안전법','철도안전법','철도산업발전기본법'];
 var lawByTag = {};
-var loaded = false, sub = '철도신호';
+var loaded = false, loadFail = false, sub = '철도신호';
 
 window.DATA = { tool:'철교안 - 실전 모의고사', key:'mock', title:'실전 모의고사', learn:[], ox:[], quiz:[] };
 
@@ -192,18 +194,21 @@ Promise.all([pull('law.html'), pull('mgmt.html'), pull('raileng.html'), pull('el
   ds[2].quiz.forEach(function(q){ BANK['철도공학'].push(Object.assign({}, q, {tag:'철도공학'})); });
   ds[3].quiz.forEach(function(q){ if (BANK[q.tag]) BANK[q.tag].push(Object.assign({}, q, {tag:'선택과목', _sub:q.tag})); });
   loaded = true;
+  if (window.CBTHome && CBTHome.isOpen()) setTimeout(CG.home, 0);   // 첫 화면 카드 살리기
   document.getElementById('loadMsg').innerHTML =
     '✅ 문제은행 준비 완료 — 교통법규 <b>' + BANK['교통법규'].length + '</b> · 교통안전관리론 <b>' + BANK['교통안전관리론'].length +
     '</b> · 철도공학 <b>' + BANK['철도공학'].length + '</b> · 철도신호 <b>' + BANK['철도신호'].length +
     '</b> · 전기이론 <b>' + BANK['전기이론'].length + '</b> · 열차운전 <b>' + BANK['열차운전'].length + '</b>문항';
 })
 .catch(function(){
+  loadFail = true;
   document.getElementById('loadMsg').innerHTML =
     '<span style="color:var(--bad)">⚠️ 문제은행을 불러오지 못했습니다.</span> 이 페이지는 다른 과목 페이지를 읽어와야 해서 <b>웹 주소(http/https)로 열어야</b> 합니다. ' +
     '파일을 더블클릭해서 연 경우(file://)에는 동작하지 않으니, 배포된 주소나 로컬 서버로 열어 주세요. ' +
     '그동안에는 각 과목 페이지의 CBT를 이용하시면 됩니다.';
   document.getElementById('goFull').disabled = true;
   document.getElementById('goHalf').disabled = true;
+  if (window.CBTHome && CBTHome.isOpen()) setTimeout(CG.home, 0);
 });
 
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
@@ -231,12 +236,48 @@ function buildPool(full){
 }
 function mapLaw(q){ return Object.assign({}, q, {tag:'교통법규', _law:q.tag}); }
 
+function setSub(s){
+  sub = s;
+  document.querySelectorAll('#subPick button').forEach(function(x){ x.classList.toggle('on', x.dataset.s === s); });
+}
 document.querySelectorAll('#subPick button').forEach(function(b){
-  b.onclick = function(){
-    document.querySelectorAll('#subPick button').forEach(function(x){ x.classList.remove('on'); });
-    b.classList.add('on'); sub = b.dataset.s;
-  };
+  b.onclick = function(){ setSub(b.dataset.s); };
 });
+
+/* 첫 화면(공용 틀 links/cbt-home.js) — core.js 가 그린 기본 위에 이 쪽 것만 고친다.
+   카드: 시험 정보(배우기) → 전 과목 125문항(실전) → 축약 60문항. 선택과목은 아래 칸에서 고르고 카드 설명에 늘 보인다 */
+CG.homeCfg = function(c){
+  var st = loaded ? '' : loadFail ? '⚠️ 문제은행을 불러오지 못했어요 — 위 안내를 보세요' : '⏳ 문제은행을 불러오는 중이에요 — 잠시만요';
+  var msg = document.getElementById('loadMsg').innerHTML;
+  var subTxt = '선택과목 <b>' + sub + '</b>';
+  c.stats = [{value:'125문항', label:'1교시 50 + 2교시 75'}, {value:'125분', label:'제한 시간'},
+             {value:'40 · 60', label:'과목 과락 · 평균 합격'}]
+    .concat(c.stats.filter(function(s){ return s.label === '내 최고점' || s.label === '내 계급'; }));
+  c.notice = msg;
+  var dis = !loaded;
+  c.modes = [
+    {id:'guide', kind:'learn', icon:'📋', title:'시험 정보 · 공부 순서', desc:'과목·문항·배점·합격 기준 · 면제 · 공부 순서 추천',
+     onClick:function(){ CG.openTab('p-guide'); }},
+    {id:'full', kind:'exam', icon:'🏁', primary:true, title:'전 과목 125문항', disabled:dis,
+     desc: st || ('125분 · 실제 배점대로 · 과목별 40점 과락까지 판정 · ' + subTxt),
+     onClick:function(){ document.getElementById('goFull').click(); }},
+    {id:'half', kind:'exam', icon:'⏱️', title:'축약 60문항', disabled:dis,
+     desc: st || ('60분 · 과목마다 절반씩 · 과락 판정 · ' + subTxt),
+     onClick:function(){ document.getElementById('goHalf').click(); }}
+  ];
+  c.sections = [
+    {id:'sub', type:'options', title:'🔀 선택과목', desc:'2교시 선택 1과목 — 시작 전에 고르세요',
+     rows:[{type:'seg', key:'sub', value:sub,
+            choices:['철도신호','전기이론','열차운전'].map(function(s){ return {value:s, text:s, count: loaded ? BANK[s].length : null}; }),
+            onChange:function(v){ setSub(v); CG.home(); }}]},
+    {id:'tools', type:'list', title:'🔗 과목별 학습 도구', desc:'과락 과목을 찾았으면 그 과목 배우기로',
+     items:[['law','⚖️ 1교시 교통법규'],['mgmt','🧠 교통안전관리론'],['raileng','🛤️ 철도공학'],['elective','🔀 선택과목']]
+       .map(function(t){ return {id:'tool:'+t[0], kind:'link', title:t[1], href:t[0] + '.html' + CG.rcQS()}; })}
+  ];
+  c.foot = '합격 기준 — 과목당 <b>40점 이상</b>(하나라도 40점 미만이면 과락 = 불합격) + 전 과목 <b>평균 60점 이상</b>. '+
+           '여기서 「과목」은 교통법규 · 교통안전관리론 · 철도공학 · 선택과목 4개입니다.';
+  return c;
+};
 document.getElementById('goFull').onclick = function(){ if(!loaded) return; var p=buildPool(true); CG.examStart(p.length, 125, p);   /* 실제 시험과 같게 — 1교시 50분 + 2교시 75분 */ };
 document.getElementById('goHalf').onclick = function(){ if(!loaded) return; var p=buildPool(false); CG.examStart(p.length, 60, p); };
 

@@ -31,6 +31,8 @@
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- 첫 화면 공용 틀 (cbt-exam.js 다음) -->
 </head>
 <body>
 
@@ -182,18 +184,18 @@ document.getElementById('goWrong').onclick=function(){
   startQuiz(pool().filter(function(x){ var r=h[qid(x)]; return r&&r.w>0; }));
 };
 
-/* 채점 결과를 오답 기록에 반영한다 */
-CG.onGraded=function(info){
+/* 채점 결과를 오답 기록에 반영한다 (시험처럼 풀기 · 바로 채점 둘 다) */
+function updHist(detail){
   var h=hist();
-  (info.detail||[]).forEach(function(d){
+  (detail||[]).forEach(function(d){
     if(!d.id) return;
     var r=h[d.id]||{w:0,r:0};
     if(d.ok) r.r++; else r.w++;
     h[d.id]=r;
   });
   saveHist(h);
-  return '';
-};
+}
+CG.onGraded=function(info){ updHist(info.detail); return ''; };
 
 /* 모아보기 */
 function paintBrowse(){
@@ -221,10 +223,89 @@ document.getElementById('lkOut').onclick=function(){
   if(confirm('이 기기에서 저장된 암호를 지웁니다. 다음에 다시 코드를 넣어야 합니다.')) BankLock.relock();
 };
 
+/* ══ 첫 화면 — 공용 틀 links/cbt-home.js (core.js CG.home 이 그리고, 이 쪽 것만 여기서 고친다) ══
+   잠금 칸 → 큰 카드(모아보기 → 바로 채점 → 시험처럼 → 틀린 문항만) → 출제 범위 → 선생님용(이번 주 학생 코드 · 시험지 PDF).
+   id 겹침 함정 — 새 잠금 칸도 lkPw·lkGo·lkMsg 를 쓴다(lock.js 와 시험 스크립트가 이 id 로 찾음).
+   예전(숨은) 칸의 id 는 처음 한 번 -old 로 바꿔 둔다. */
+var NEWUI = !!window.CBTHome;
+if(NEWUI) ['lkPw','lkGo','lkMsg'].forEach(function(id){ var e=document.getElementById(id); if(e) e.id=id+'-old'; });
+function wrongOf(list){ var h=hist(); return list.filter(function(x){ var r=h[qid(x)]; return r&&r.w>0; }); }
+function scopeName(){
+  if(!part) return '전체';
+  if(!chap) return part+' 전체';
+  return part+' '+chap+'장';
+}
+function practiceGo(){
+  var l=pool(); if(!l.length){ alert('해당 범위에 문항이 없습니다.'); return; }
+  CG.practice(l.map(toQuiz), nWant||l.length, '교재 기출 · 바로 채점 · '+scopeName(), { onDone:updHist });
+}
+CG.homeCfg=function(c){
+  var opened=BANK.length>0, who=BankLock.who(), isT=!!(who&&who.role==='teacher');
+  var p=opened?pool():[], wN=opened?wrongOf(p).length:0, allW=opened?wrongOf(BANK).length:0;
+  var nTxt=nWant?Math.min(nWant,p.length)+'문항':'범위 전체 '+p.length+'문항';
+  var lockDesc='🔒 위 잠금 칸에 코드를 넣으면 열려요';
+  c.stats=[{value:opened?BANK.length:'🔒', label:'교재 기출 문항'},
+           {value:opened?p.length:'-', label:'지금 고른 범위', sub:opened?scopeName():''},
+           {value:opened?allW:'-', label:'틀린 적 있는 문항'}]
+    .concat(c.stats.filter(function(s){ return s.label==='내 최고점' || s.label==='내 계급'; }));
+  c.lock = opened
+    ? { open:true, title:'교재 기출 '+BANK.length+'문항 열림'+(isT?' · 교사용':''),
+        html:'<button type="button" class="ch-btn sm" data-ch="relock" id="lkOutNew">이 기기에서 잠그기</button>',
+        after:function(el){ el.querySelector('#lkOutNew').onclick=function(){
+          if(confirm('이 기기에서 저장된 암호를 지웁니다. 다음에 다시 코드를 넣어야 합니다.')) BankLock.relock(); }; } }
+    : { title:'잠긴 자료입니다 — 교재 기출예상문제',
+        desc:'교재 전사분이라 수업을 듣는 학생만 볼 수 있습니다. 학생은 <b>선생님이 알려 준 8자리 코드</b>(그 주 <b>월요일부터 7일간</b>), '+
+             '선생님은 같은 칸에 <b>교사용 암호</b>를 넣으세요. 한 번 열면 이 기기에서는 다음부터 그냥 열립니다.',
+        html:'<div class="ch-row"><input class="ch-input" id="lkPw" autocomplete="off" placeholder="8자리 코드 또는 교사용 암호" style="flex:1;min-width:160px">'+
+             '<button type="button" class="ch-btn pri" data-ch="lkGo" id="lkGo">열기</button></div>'+
+             '<div class="lk-msg" id="lkMsg" style="margin-top:8px"></div>',
+        after:function(el){
+          var inp=el.querySelector('#lkPw'), go=function(){ BankLock.open(inp.value.trim()); };
+          el.querySelector('#lkGo').onclick=go;
+          inp.onkeydown=function(e){ if(e.key==='Enter') go(); };
+        } };
+  c.modes=[
+    {id:'browse', kind:'learn', icon:'📖', title:'모아보기 — 정답·해설과 함께', disabled:!opened,
+     desc:opened?'편마다 문항을 정답·해설과 함께 죽 훑어봐요 · 시험 직전 복습용':lockDesc,
+     onClick:function(){ CG.openTab('p-browse'); }},
+    {id:'practice', kind:'practice', icon:'✏️', title:'바로 채점으로 풀기', disabled:!opened,
+     desc:opened?scopeName()+' · '+nTxt+' · 고르면 바로 정답·해설 (한 번 고르면 못 바꿔요)':lockDesc,
+     onClick:practiceGo},
+    {id:'exam', kind:'exam', icon:'📝', primary:true, title:'시험처럼 풀기', disabled:!opened,
+     desc:opened?scopeName()+' · '+nTxt+' · 시간 제한 없음 · 다 풀고 제출하면 채점':lockDesc,
+     onClick:function(){ startQuiz(pool()); }},
+    {id:'review', kind:'review', icon:'❌', title:'틀린 문항만 다시', disabled:!opened||!wN, badge:wN?wN+'문항':'',
+     desc:!opened?lockDesc:(wN?scopeName()+'에서 한 번이라도 틀린 문항 · 시험처럼 풀기':'고른 범위에 아직 틀린 문항이 없어요'),
+     onClick:function(){ startQuiz(wrongOf(pool())); }}
+  ];
+  c.sections=[];
+  if(opened){
+    var rows=[{type:'chips', key:'part', label:'편', value:part||'전체',
+      choices:[{value:'전체', text:'전체', count:BANK.length}].concat(parts().map(function(x){
+        return {value:x, text:x, count:BANK.filter(function(y){ return y.b===x; }).length}; })),
+      onChange:function(v){ part=(v==='전체')?null:v; chap=null; paintPick(); CG.home(); }}];
+    if(part) rows.push({type:'chips', key:'chap', label:'장', value:chap||0,
+      choices:[{value:0, text:'전체 장'}].concat(chaps(part).map(function(n){
+        var l=BANK.filter(function(y){ return y.b===part&&y.ch===n; });
+        return {value:n, text:n+'장 '+((l[0]||{}).ct||''), count:l.length}; })),
+      onChange:function(v){ chap=v||null; paintPick(); CG.home(); }});
+    rows.push({type:'seg', key:'n', label:'문항 수', value:nWant,
+      choices:[10,20,30,50,0].map(function(n){ return {value:n, text:n?n+'문항':'전체'}; }),
+      onChange:function(v){ nWant=v; paintPick(); CG.home(); },
+      note:'선택 범위 <b>'+p.length+'문항</b> · 그중 틀린 적 있는 문항 <b>'+wN+'개</b> — 위 카드가 이 범위로 출제해요'});
+    c.sections.push({id:'scope', type:'options', title:'✏️ 출제 범위', desc:scopeName()+' · '+nTxt, rows:rows});
+  }
+  c.teacher = isT ? { title:'👩‍🏫 선생님용', html:'', nodes:[document.getElementById('lkTeach'), document.getElementById('pePrint')] } : null;
+  c.foot='출처: 「10일 완성 철도교통 안전관리자」 제4판(황승순, 박영사) 기출예상문제. '+
+         '<b>저작권법 제25조(학교교육 목적 등에의 이용)</b> 범위의 수업 목적으로만 이용하며, 외부 공유·재배포를 금합니다.';
+  return c;
+};
+if(NEWUI) CG.home();
+
 BankLock.boot(function(bank){
   BANK = bank;
   document.getElementById('app').style.display='block';
-  CG.boot();
+  CG.boot();                 /* 첫 화면이 있으면 CG.boot 가 열린 모양으로 다시 그린다 */
   paintPick(); paintBrowse();
   if(window.PrintExam) PrintExam.refresh();
 });

@@ -60,6 +60,17 @@ python -m http.server 8871 --directory "C:\Users\user\Desktop\claude code\철교
 - 수업 슬라이드(`lesson.js`)도 같은 그림을 씁니다 — `shared('키', 1)` 처럼 1을 주면 빈칸 답이 되는 이름표가 `?` 로 가려집니다.
 - 그림의 수치는 카드 본문에 적힌 값만 썼습니다. 법령이 바뀌면 카드와 그림을 함께 고칩니다.
 
+## 첫 화면 — 공용 틀 (2026-12-03)
+
+8쪽(허브·과목 4쪽·모의고사·교재 기출·수업용 자료)의 첫 화면은 **공용 `links/cbt-home.js`** 가 그립니다(CBT 도구 11곳이 같은 배치 — 밝은 회색 바탕 · 남색 위 띠 · 큰 카드).
+
+- 과목 쪽은 `core.js` 의 `CG.home()` 이 탭(`nav.tabs`)과 `DATA` 를 읽어 **저절로** 카드를 만듭니다(배우기 → OX → 랠리 → CBT → 틀린 문제). core.js 한 곳을 고치면 6쪽이 같이 바뀝니다.
+- 쪽마다 다른 것은 `CG.homeCfg = function(기본){ … return 기본; }` 으로 고칩니다(`mock.html` 선택과목, `past.html` 잠금·출제 범위·선생님용 칸).
+- 카드를 누르면 예전 탭 화면이 그대로 보이고, 머리의 **「← 뒤로」**(또는 떠 있는 뒤로 단추)로 첫 화면에 돌아옵니다.
+- 랠리·교재 기출 「바로 채점」·틀린 문제 다시 풀기는 공용 연습 화면(`CBTExam.start({practice:true})`) — 한 번 고르면 못 바꿉니다.
+- 틀린 문제(과목 쪽)는 `cgm_<쪽>_wrong` 에 문제 글로 기억하고, 다시 맞히면 빠집니다.
+- `cbt-home.js` 를 못 불러오면 예전 화면 그대로입니다.
+
 ## 결과 제출 (result-collector)
 
 모든 페이지가 `https://hongyul67-cpu.github.io/links/collector.js` 를 include 합니다.

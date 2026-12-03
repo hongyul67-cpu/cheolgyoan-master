@@ -183,3 +183,17 @@ footer.ft{text-align:center;color:var(--dim);font-size:.78rem;padding:26px 14px;
 .lrn .lfigs{margin:16px 0 6px}
 .lrn .lfigs .fig-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .lrn .lfigs .fig-gallery figure.fig{max-width:620px}
+
+/* ── 새 첫 화면(공용 틀 links/cbt-home.js, 밝은 바탕) 안에 옮겨 담은 예전 요소 — 밝은 색으로 (2026-12-03) ── */
+.ch-root table.t th,.ch-root table.t td{border-color:#cfd6e0;color:#1b2430}
+.ch-root table.t th{background:#eef1f5;color:#24324a}
+.ch-root .muted{color:#5a6878}
+.ch-root .lk-teach{display:block;background:#e6f6ea;border:1px solid #b2dfbc;color:#1b2430;margin:0 0 10px}
+.ch-root .lk-teach:empty{display:none}
+.ch-root .lk-code{color:#1e7b34}
+.ch-root .lk-tt,.ch-root .lk-sub{color:#5a6878}
+.ch-root .lk-msg{color:#5a6878}
+.ch-root .lk-msg.bad{color:#c92a2a}.ch-root .lk-msg.ok{color:#1e7b34}
+.ch-root .btn.ghost{background:#fff;color:#24324a;border:1px solid #cfd6e0}
+.ch-root .steps li{margin:6px 0}
+.ch-root ol{margin:4px 0;padding-left:22px}
