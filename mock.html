@@ -241,6 +241,9 @@ document.getElementById('goFull').onclick = function(){ if(!loaded) return; var 
 document.getElementById('goHalf').onclick = function(){ if(!loaded) return; var p=buildPool(false); CG.examStart(p.length, 60, p); };
 
 /* 과락 판정 */
+/* 공용 시험 화면(cbt-exam.js)의 합격 판정 — 실제 기준: 과목마다 40점 이상 + 과목 평균 60점 이상 */
+CG.cbtPass = { score:60, subjectMin:40, by:'subjectAvg' };
+CG.cbtSubjects = ['교통법규','교통안전관리론','철도공학','선택과목'];
 CG.onGraded = function(info){
   var order = ['교통법규','교통안전관리론','철도공학','선택과목'];
   var rows = [], sum = 0, cnt = 0, fail = [];

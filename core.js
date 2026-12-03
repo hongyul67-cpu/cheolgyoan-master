@@ -16,6 +16,14 @@
   var D = null;
   var LS = 'cgm_';
 
+  /* 시험 화면은 공용 cbt-exam.js(11개 CBT 도구가 같은 모양, 실제 시험장 형식) — 여기서 한 번 불러 둔다.
+     못 불러오면 아래 예전 시험 화면 그대로 */
+  if (!w.CBTExam && document.head) {
+    var cx = document.createElement('script');
+    cx.src = 'https://hongyul67-cpu.github.io/links/cbt-exam.js';
+    document.head.appendChild(cx);
+  }
+
   /* ── 유틸 ── */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -331,6 +339,7 @@
     E.i = 0; E.done = false;
     E.t0 = Date.now();
     E.limit = (min || 0) * 60;
+    if (w.CBTExam) return examCbt(n, min, pool);
     $('#exSetup').style.display = 'none';
     $('#exResult').style.display = 'none';
     $('#exPlay').style.display = 'block';
@@ -345,6 +354,70 @@
     }
     examDraw();
   };
+  /* 공용 시험 화면으로 — 채점 뒤 기록(계급·오답 기록·최고점·결과 제출)은 이 파일이 그대로 한다 */
+  function examCbt(n, min, pool) {
+    if (E.timer) clearInterval(E.timer);
+    w.CBTExam.start({
+      tool: '철도교통안전관리자', title: (D.title || '') + ' · ' + E.list.length + '문항',
+      items: E.list.map(function (q, i) {
+        return { q: esc(q.q).replace(/\n/g, '<br>'), o: (q.c || []).map(esc), a: q.a, multi: !!q.multi,
+                 e: q.why || '', subject: q.tag || '', no: i + 1 };
+      }),
+      minutes: min || 0, pass: CG.cbtPass || { score: 60 }, subjects: CG.cbtSubjects, calc: true,
+      css: '.lawnote{margin-top:6px;padding:4px 8px;border-left:3px solid #c2410c;background:#fff7ed;font-size:.92em}',
+      retryText: '새 문제로 다시',
+      onRetry: function () { CG.examStart(n, min, pool); },
+      onExit: function () { $('#exPlay').style.display = 'none'; $('#exResult').style.display = 'none'; $('#exSetup').style.display = 'block'; },
+      onFinish: function (r) {
+        E.done = true;
+        E.ans = E.list.map(function (q, i) { var v = r.answers[i]; return q.multi ? (v == null ? [] : v.slice()) : (v == null ? -1 : v); });
+        var byTag = {}, wrong = [];
+        E.list.forEach(function (q, i) {
+          var t = q.tag || '기타'; byTag[t] = byTag[t] || { n: 0, ok: 0 }; byTag[t].n++;
+          if (isRight(q, E.ans[i])) byTag[t].ok++; else wrong.push(i);
+        });
+        var detail = E.list.map(function (q, i) { return { id: q._id || null, ok: isRight(q, E.ans[i]), my: E.ans[i], ans: q.a, tag: q.tag || '' }; });
+        if (w.RankKit) w.RankKit.award(r.score);   /* 랭킹전 RP 정산 */
+        var extra = '';
+        if (typeof CG.onGraded === 'function') {
+          try { extra = CG.onGraded({ score: r.score, correct: r.correct, total: r.total, byTag: byTag, durationSec: r.sec, detail: detail }) || ''; } catch (e) {}
+        }
+        if (CG.cbtPass) extra = '';            /* 과락·평균 판정은 공용 결과 화면이 이미 보여 준다 */
+        var best = load('best', 0); if (r.score > best) save('best', r.score);
+        return { html: extra + (hasRC() ? '<button class="btn" id="exSendCx" style="width:100%;margin-top:8px">📤 선생님께 결과 제출</button>' : ''),
+          after: function (box) { var b = box.querySelector('#exSendCx'); if (b) b.onclick = function () { sendExam(r.score, r.correct, r.sec, wrong); }; } };
+      }
+    });
+  }
+  /* 결과 제출 — 어느 과목·범위였는지 mode 로, 오답은 무엇을 틀렸는지로 (규약 §1 ①②). wrong 은 0부터 센 자리 */
+  function sendExam(score, correct, dur, wrong) {
+    if (!w.ResultCollector) return;
+    if (!(ResultCollector.config && ResultCollector.config.endpoint)) {
+      alert(['이 링크로는 제출이 되지 않아요.', '',
+        '선생님이 나눠 준 제출용 링크(주소 뒤에 ?rc=... 가 붙은 링크)로',
+        '들어와야 반·번호를 입력하고 결과를 보낼 수 있습니다.', '',
+        '연습은 지금 이대로 계속 하셔도 됩니다.'].join(String.fromCharCode(10)));
+      return;
+    }
+    var shorten = function (t, len) {
+      t = String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      return t.length > len ? t.slice(0, len - 1) + '…' : t;
+    };
+    var wrongTexts = (wrong || []).map(function (i) {
+      var q = E.list[i];
+      if (!q) return (i + 1) + '번';
+      var ch = q.c || [];
+      var my = ansArr(E.ans[i]).map(function (k) { return ch[k]; }).filter(Boolean).join('·');
+      var an = keyArr(q).map(function (k) { return ch[k]; }).filter(Boolean).join('·');
+      return (i + 1) + '번 ' + (my ? shorten(my, 16) : '무응답') + '→' + (an ? shorten(an, 16) : '?');
+    });
+    ResultCollector.open({
+      score: score, correct: correct, total: E.list.length,
+      mode: (D.title || '철교안') + ' — ' + (E.title || '모의고사'),
+      wrong: wrongTexts, durationSec: dur,
+      extra: ['철도교통안전관리자 대비 학습']
+    });
+  }
   /* 복수정답 문항 지원 — q.multi 가 true 면 q.a 는 정답 인덱스 배열이고
      E.ans[i] 도 인덱스 배열이 된다. multi 가 없는 문항은 예전 그대로 동작한다. */
   function ansArr(v) { return Array.isArray(v) ? v.slice() : (v >= 0 ? [v] : []); }
