@@ -407,7 +407,8 @@
     });
   }
   /* 결과 제출 — 어느 과목·범위였는지 mode 로, 오답은 무엇을 틀렸는지로 (규약 §1 ①②). wrong 은 0부터 센 자리 */
-  function sendExam(score, correct, dur, wrong) {
+  function sendExam(score, correct, dur, wrong, ctx) {   /* ctx = {list, ans, title, tag} — 연습(CG.practice)에서 넘긴다. 없으면 CBT(E) */
+    var L = ctx || { list: E.list, ans: E.ans, title: E.title || '모의고사' };
     if (!w.ResultCollector) return;
     if (!(ResultCollector.config && ResultCollector.config.endpoint)) {
       alert(['이 링크로는 제출이 되지 않아요.', '',
@@ -421,18 +422,18 @@
       return t.length > len ? t.slice(0, len - 1) + '…' : t;
     };
     var wrongTexts = (wrong || []).map(function (i) {
-      var q = E.list[i];
+      var q = L.list[i];
       if (!q) return (i + 1) + '번';
       var ch = q.c || [];
-      var my = ansArr(E.ans[i]).map(function (k) { return ch[k]; }).filter(Boolean).join('·');
+      var my = ansArr(L.ans[i]).map(function (k) { return ch[k]; }).filter(Boolean).join('·');
       var an = keyArr(q).map(function (k) { return ch[k]; }).filter(Boolean).join('·');
       return (i + 1) + '번 ' + (my ? shorten(my, 16) : '무응답') + '→' + (an ? shorten(an, 16) : '?');
     });
     ResultCollector.open({
-      score: score, correct: correct, total: E.list.length,
-      mode: (D.title || '철교안') + ' — ' + (E.title || '모의고사'),
+      score: score, correct: correct, total: L.list.length,
+      mode: (D.title || '철교안') + ' — ' + L.title + (L.tag ? ' (' + L.tag + ')' : ''),
       wrong: wrongTexts, durationSec: dur,
-      extra: ['철도교통안전관리자 대비 학습']
+      extra: [L.tag === '연습' ? '철도교통안전관리자 바로 채점 연습' : '철도교통안전관리자 대비 학습']
     });
   }
   /* 복수정답 문항 지원 — q.multi 가 true 면 q.a 는 정답 인덱스 배열이고
@@ -615,7 +616,8 @@
 
   /* ══════════════ 5. 바로 채점 연습 · 틀린 문제 ══════════════
      연습(랠리·교재 기출 「바로 채점」·틀린 문제 다시)은 공용 연습 화면 — CBTExam.start({practice:true}).
-     고르는 순간 한 번만 채점하고(바꿀 수 없음) 맞음/틀림·해설을 바로 보여 준다. 합격 판정·RP·제출 없음(예전 랠리와 같게). */
+     고르는 순간 한 번만 채점하고(바꿀 수 없음) 맞음/틀림·해설을 바로 보여 준다. 합격 판정·RP 없음(예전 랠리와 같게).
+     결과 제출은 된다(12-03 사용자 요청 — CBT 전체가 아니어도 연습 결과를 낼 수 있게, ?rc= 링크일 때 단추). */
   CG.practice = function (pool, n, title, opt) {
     opt = opt || {};
     if (!pool || !pool.length) { alert('해당 범위에 문항이 없습니다.'); return; }
@@ -637,7 +639,10 @@
             .filter(function (d) { return ansArr(d.my).length; })); } catch (e) {}
         }
         fx('sound', 'clear');
-        return { html: '' };
+        var wr = []; list.forEach(function (q, i) { if (!isRight(q, ans[i])) wr.push(i); });
+        return { html: hasRC() ? '<button class="btn" id="exSendCx" style="width:100%;margin-top:8px">📤 선생님께 결과 제출</button>' : '',
+          after: function (box) { var b = box.querySelector('#exSendCx');
+            if (b) b.onclick = function () { sendExam(r.score, r.correct, r.sec, wr, { list: list, ans: ans, title: title, tag: '연습' }); }; } };
       }
     });
   };
