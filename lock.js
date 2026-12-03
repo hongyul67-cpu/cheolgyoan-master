@@ -23,6 +23,7 @@ window.BankLock = (function () {
      기간이 있는 학생 코드는 공용 키에 넣지 않는다 — 다른 도구가 만료된 것을 물게 된다. */
   var LS_OWN = 'cgm_pw_v1';
   var LS_SHARED = 'hong_pw_v1';
+  var LS_SEM = 'hong_sem_v1';   // 학기 교사 코드 — 도구 공용(학기 끝나면 저절로 안 맞음)
 
   var onOpen = null;
   var info = null;      // 열어 준 암호의 정보 (역할·기간)
@@ -97,19 +98,28 @@ window.BankLock = (function () {
       });
   }
 
+  /* 교사 — 마스터 암호(시크릿 ms) 또는 학기 교사 코드(시크릿 대신 그 학기 학생 코드 표 codes) */
+  function isTeacherInfo(i) { return !!(i && i.role === 'teacher' && (i.ms || i.codes)); }
+  function weekNow() {
+    if (!isTeacherInfo(info)) return Promise.resolve(null);
+    var mon = monday(new Date());
+    if (info.ms) return codeFor(info.ms, info.prefix, mon);
+    return Promise.resolve(info.codes[iso(mon)] || null);
+  }
+
   function paintTeacher() {
     var box = $('lkTeach');
-    if (!box || !info || info.role !== 'teacher' || !info.ms) return;
+    if (!box || !isTeacherInfo(info)) return;
     var mon = monday(new Date());
-    codeFor(info.ms, info.prefix, mon).then(function (c) {
+    weekNow().then(function (c) {
       box.style.display = 'block';
       box.innerHTML =
         '<div class="lk-tt">이번 주 학생 코드</div>' +
-        '<div class="lk-code">' + pretty(c) + '</div>' +
-        '<div class="lk-sub">' + iso(mon) + ' ~ ' + iso(addDays(mon, 7)) + ' (7일)</div>' +
+        '<div class="lk-code">' + (c ? pretty(c) : '–') + '</div>' +
+        '<div class="lk-sub">' + iso(mon) + ' ~ ' + iso(addDays(mon, 7)) + ' (7일)' + (info.sem ? ' · ' + info.sem + '학기 교사 코드로 열림' : '') + '</div>' +
         '<button class="btn ghost" id="lkCopy">코드 복사</button>';
       $('lkCopy').onclick = function () {
-        navigator.clipboard.writeText(c).then(function () { $('lkCopy').textContent = '복사됨 ✓'; });
+        if (c) navigator.clipboard.writeText(c).then(function () { $('lkCopy').textContent = '복사됨 ✓'; });
       };
     });
   }
@@ -126,6 +136,7 @@ window.BankLock = (function () {
               : res.why === 'late' ? '사용 기간이 끝난 코드입니다 (' + res.exp + '까지)'
                 : '암호가 맞지 않습니다.';
           }
+          try { if (res.why === 'late' && localStorage.getItem(LS_SEM) === pw) localStorage.removeItem(LS_SEM); } catch (e) {}   // 끝난 학기 교사 코드는 어느 도구에서나 끝난 것
           return false;
         }
         info = res.info;
@@ -133,7 +144,8 @@ window.BankLock = (function () {
           if (remember !== false) {
             try {
               localStorage.setItem(LS_OWN, pw);
-              if (info.role === 'teacher') localStorage.setItem(LS_SHARED, pw);
+              if (info.role === 'teacher' && !info.exp) localStorage.setItem(LS_SHARED, pw);
+              else if (info.role === 'teacher' && info.sem) localStorage.setItem(LS_SEM, pw);   // 학기 교사 코드는 따로 — 마스터 칸엔 안 넣는다
             } catch (e) {}
           }
           if (msg) { msg.className = 'lk-msg ok'; msg.textContent = bank.length + '문항 해제됨'; }
@@ -167,6 +179,7 @@ window.BankLock = (function () {
     try {
       var a = localStorage.getItem(LS_OWN); if (a) saved.push(a);
       var b = localStorage.getItem(LS_SHARED); if (b && b !== a) saved.push(b);
+      var s = localStorage.getItem(LS_SEM); if (s && saved.indexOf(s) < 0) saved.push(s);
     } catch (e) {}
     (function next(i) {
       if (i >= saved.length) return;
@@ -175,7 +188,7 @@ window.BankLock = (function () {
   }
 
   window.__weekCodeNow = function () {   // 결과 화면(공용 cbt-exam.js)에 「이번 주 학생 코드」 한 줄 — 교사로 열었을 때만 8자리, 아니면 null
-    return (info && info.role === 'teacher' && info.ms) ? codeFor(info.ms, info.prefix, monday(new Date())) : Promise.resolve(null);
+    return weekNow();
   };
   return { boot: boot, open: open, relock: relock, who: function () { return info; } };
 })();

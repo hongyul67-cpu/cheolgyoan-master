@@ -112,7 +112,7 @@
 <footer class="ft">철교안 마스터 · 교재 기출문제</footer>
 
 <script src="core.js"></script>
-<script src="lock.js?v=93603f76"></script>
+<script src="lock.js?v=f6431040"></script>
 <script>
 var BANK = [], part = null, chap = null, nWant = 20, brPart = null;
 var HIST_KEY = 'cgm_past_hist_v1';
@@ -249,7 +249,7 @@ CG.homeCfg=function(c){
            {value:opened?allW:'-', label:'틀린 적 있는 문항'}]
     .concat(c.stats.filter(function(s){ return s.label==='내 최고점' || s.label==='내 계급'; }));
   c.lock = opened
-    ? { open:true, title:'교재 기출 '+BANK.length+'문항 열림'+(isT?' · 교사용':''),
+    ? { open:true, title:'교재 기출 '+BANK.length+'문항 열림'+(isT?(who.sem?' · '+who.sem+'학기 교사 코드':' · 교사용'):''),
         html:'<button type="button" class="ch-btn sm" data-ch="relock" id="lkOutNew">이 기기에서 잠그기</button>',
         after:function(el){ el.querySelector('#lkOutNew').onclick=function(){
           if(confirm('이 기기에서 저장된 암호를 지웁니다. 다음에 다시 코드를 넣어야 합니다.')) BankLock.relock(); }; } }
