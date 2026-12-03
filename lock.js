@@ -174,5 +174,8 @@ window.BankLock = (function () {
     })(0);
   }
 
+  window.__weekCodeNow = function () {   // 결과 화면(공용 cbt-exam.js)에 「이번 주 학생 코드」 한 줄 — 교사로 열었을 때만 8자리, 아니면 null
+    return (info && info.role === 'teacher' && info.ms) ? codeFor(info.ms, info.prefix, monday(new Date())) : Promise.resolve(null);
+  };
   return { boot: boot, open: open, relock: relock, who: function () { return info; } };
 })();
