@@ -50,7 +50,12 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <a href="https://hongyul67-cpu.github.io/math-dohyeong-master/coordinates.html#assignment">수학 좌표와 두 점 사이의 거리</a>
 <a href="https://hongyul67-cpu.github.io/job-life-master/work-roles.html#assignment">직업생활 제조 현장 업무와 역할</a>
 <a href="https://hongyul67-cpu.github.io/ai-literacy-master/response-check.html#assignment">AI 활용 응답 비교와 검증</a>
-<a href="https://hongyul67-cpu.github.io/capstone-master/team-start.html#assignment">캡스톤 문제 후보와 팀 역할</a></nav>
+<a href="https://hongyul67-cpu.github.io/capstone-master/team-start.html#assignment">캡스톤 문제 후보와 팀 역할</a>
+<a href="https://hongyul67-cpu.github.io/interview-master/job-question.html#assignment">취업 면접 기업별 질문과 경험 근거</a>
+<a href="https://hongyul67-cpu.github.io/math-dohyeong-master/line-circle.html#assignment">수학 직선과 원의 식·그래프 비교</a>
+<a href="https://hongyul67-cpu.github.io/job-life-master/handover.html#assignment">직업생활 교대 인수인계 메모</a>
+<a href="https://hongyul67-cpu.github.io/ai-literacy-master/project-review.html#assignment">AI 활용 프로젝트 제안 검토와 수정</a>
+<a href="https://hongyul67-cpu.github.io/capstone-master/proposal.html#assignment">캡스톤 한 쪽 기획서와 발표</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -63,6 +68,11 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <script>
 'use strict';
 const activities = new Map([
+  ['jobquestion',['취업 면접 기업별 질문과 경험 근거','채점 예시 · 질문의 의도와 핵심어에 2점, 본인이 한 행동과 결과의 근거에 2점, 그 근거로 고친 답변과 바꾼 표현의 설명에 2점을 줍니다.']],
+  ['graphcheck',['수학 직선과 원의 식·그래프 비교','채점 예시 · 두 눈금점에 맞는 직선식과 근거에 2점, 중심과 반지름에 맞는 원의 식과 근거에 2점, 두 식에 대입해 점의 위치를 확인하면 2점입니다.']],
+  ['handover',['직업생활 교대 인수인계 메모','채점 예시 · 확인된 사실과 미확인 사항 구분에 2점, 수신자와 주고받은 확인 질문·응답에 2점, 다음 담당자와 기한 및 조건별 조치에 2점을 줍니다.']],
+  ['aiproject',['AI 활용 프로젝트 제안 검토와 수정','채점 예시 · 현장 문제와 자원을 근거로 제안을 채택·기각하면 2점, 질문과 경계값 시험으로 수정 전후를 비교하면 2점, 발표 주장에 한계와 다음 확인 사항을 밝히면 2점입니다.']],
+  ['proposal',['캡스톤 한 쪽 기획서와 발표','채점 예시 · 사용자 요구와 두 후보를 비교해 범위를 좁힌 근거에 2점, 자원·역할·일정과 측정할 성공 기준에 2점, 발표 주장과 질문 반영 및 개인 기여의 증거에 2점을 줍니다.']],
   ['experience',['취업 면접 직무 경험 카드','채점 예시 · 희망 직무와 경험 상황의 연결에 2점, 본인이 한 행동과 결과의 근거에 2점, 그 근거로 첫 답변을 구체화한 수정 답변에 2점을 줍니다.']],
   ['coords',['수학 좌표와 두 점 사이의 거리','채점 예시 · 두 점의 위치와 좌표 부호에 2점, 두 축의 변화량과 방향 설명에 2점, 직선거리 계산식과 단위를 포함한 결과에 2점을 줍니다.']],
   ['workroles',['직업생활 제조 현장 업무와 역할','채점 예시 · 생산·품질·자재 업무를 기록에서 구별하면 2점, 인계할 기록과 받을 사람을 연결하면 2점, 추가 기록을 바탕으로 출고 전 조치와 이유를 설명하면 2점입니다.']],
