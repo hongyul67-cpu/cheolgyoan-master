@@ -33,6 +33,11 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/cheolgyoan-master/qualification-case.html#assignment">철도교통안전관리자 · 자격 구조와 교통법규를 사례로 정리하기</a>
+<a href="https://hongyul67-cpu.github.io/cheolgyoan-master/safety-engineering.html#assignment">철도교통안전관리자 · 안전관리론과 철도공학 적용하기</a>
+<a href="https://hongyul67-cpu.github.io/cheolgyoan-master/mock-review.html#assignment">철도교통안전관리자 · 선택과목과 모의시험 약점 보완하기</a>
+<a href="https://hongyul67-cpu.github.io/drone-master/parts-map.html#assignment">드론 제작 · 제어기와 기체 부품의 기능 구별하기</a>
+<a href="https://hongyul67-cpu.github.io/drone-master/controller-trace.html#assignment">드론 제작 · 두 제어기의 구성과 가상 시험 결과 비교하기</a>
 <a href="https://hongyul67-cpu.github.io/cnc-master/path-trace.html#assignment">CNC 프로그램과 모의 공구 경로 대응시키기</a>
 <a href="https://hongyul67-cpu.github.io/machining-master/chip-wear.html#assignment">기계공작법 · 칩·공구·표면 관찰 기록</a>
 <a href="https://hongyul67-cpu.github.io/3dprinter-master/print-check.html#assignment">3D프린터 출력 점검 기록과 변경안</a>
@@ -163,6 +168,11 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["railqual",["철도교통안전관리자 · 자격 구조와 교통법규를 사례로 정리하기","채점 예시 · 공식 자료와 기준일로 선택과목 구조를 설명하면 2점, 두 기록의 시각·장소·주체와 확인되지 않은 사실을 구분하면 2점, 짝의 해석을 조항과 대조해 지시와 보고 주체·시점을 바로잡으면 2점입니다."]],
+  ["railsafety",["철도교통안전관리자 · 안전관리론과 철도공학 적용하기","채점 예시 · 세 시각의 관찰과 추정을 나누어 보고하면 2점, 인적·시설·운영 요인에 맞는 확인 자료를 제안하면 2점, 선로 모형의 입력·단위·누락값을 구별하고 계산 결과를 검산하면 2점입니다."]],
+  ["railmock",["철도교통안전관리자 · 선택과목과 모의시험 약점 보완하기","채점 예시 · 가상 문항의 정오·확신을 근거로 복습 순서를 정하면 2점, 첫 오답의 유형과 놓친 조건 또는 계산을 원자료로 바로잡으면 2점, 독립 첫 답·확신과 짝의 질문을 대조해 수정하거나 유지한 근거를 쓰면 2점입니다."]],
+  ["droneparts",["드론 제작 · 제어기와 기체 부품의 기능 구별하기","채점 예시 · 사진의 고정 구조와 회전 부품을 위치로 구분하면 2점, 기능도 ①·②·③을 입력·처리·출력에 대응시키면 2점, 두 모형의 같은 역할과 X에 필요한 자료를 짚고 짝의 설명을 고쳐 신호 흐름을 표시하면 2점입니다."]],
+  ["ctrace",["드론 제작 · 두 제어기의 구성과 가상 시험 결과 비교하기","채점 예시 · 같은 시험 조건과 입력 시각·예상 및 실제 A 표시를 기록하면 2점, 정상 기록 1·2초에서 두 모형의 차이와 일치를 설명하면 2점, 누락 기록 2·3초를 근거로 짝의 주장을 검토하고 실제 상태 확인 자료를 적으면 2점입니다."]],
   ["pathtrace",["CNC 프로그램과 모의 공구 경로 대응시키기","채점 예시 · 프로그램 가 N10~N80의 시작점·끝점을 적지 않은 축을 앞 값으로 채워 바르게 쓰고 N10·N20 예상과 모의 위치 표시를 대조하면 2점, N40만 원호이고 (50,0)→중심 (50,20)→(70,20)을 위에서 반시계로 돌아 G03임과 방향이 바뀌는 지점, G00인 N10·N80과 절삭 블록이 남기는 아래 변·R20·오른쪽·위·왼쪽 변을 구별하면 2점, 가(반시계)와 나(시계)의 변·모서리 순서를 비교해 같은 R20이 G03·G02로 다른 까닭을 쓰고 짝 설명의 N40 방향과 N60(G90에서 X0으로 왼쪽 70 이동)을 블록 번호·모의 결과와 함께 고치면 2점입니다."]],
   ["chipwear",["기계공작법 · 칩·공구·표면 관찰 기록","채점 예시 · C-1·C-2 조건을 옮기고 칩을 길이·모양·색의 관찰한 말로 쓰며 바뀐 조건(절삭 속도 120→40 m/min·누적 5→95분)과 바뀌지 않은 조건을 모두 찾으면 2점, T-1에서 날·경사면·여유면을 구별해 ㉠ 크레이터 마모·㉡ 플랭크 마모·㉢ 날 끝 부착물(구성인선일 수 있음)로 쓰고 같은 1 mm 눈금으로 배율을 확인해 크기를 재면 2점, S-2의 Ra 6.3·지름 Ø40.05를 ㉢·㉡과 관련 있어 보이는 흔적으로 짝짓고 확인할 조건(속도 되돌리기·새 바이트 비교)을 나누며 짝 메모의 「부러짐」「100%」를 근거로 고치면 2점입니다."]],
   ["printcheck",["3D프린터 출력 점검 기록과 변경안","채점 예시 · 시작 코드를 풀어 빠진 M190과 첫 층 이동 뒤에 놓인 M109를 바로잡고 안전 항목을 본인·지도교사 확인으로 나누면 2점, 워핑(세운 판 끝 두 모서리)·스트링(두 기둥 사이)의 위치·원인 후보·더 확인할 조건을 구분하고 식은 뒤 회수 순서와 후처리·점검 부위를 적으면 2점, B·A·시간을 요구 조건과 대조하고 결함 위치에 맞는 한 조건 변경과 같은 위치의 확인 방법을 짝지으면 2점입니다."]],
