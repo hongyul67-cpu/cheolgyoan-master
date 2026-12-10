@@ -55,6 +55,16 @@
         <div class="actions"><button type="submit" id="check">선택한 경로 확인</button><button class="secondary" type="button" id="review">배우기 다시 보기</button></div>
       </form><div id="response" aria-live="polite"></div>
     </section>
+    <details class="card" id="boundary"><summary>2차시 · 환승이 가능한 경계 찾기</summary>
+      <h2 id="station" tabindex="-1"></h2>
+      <p>한 사람은 첫 열차의 도착을 1분씩 바꾸고, 짝은 다음 열차로 갈아탈 수 있는지 설명하세요. 두 시각을 찾으면 역할을 바꿉니다.</p>
+      <p id="fixed"></p>
+      <div class="intro-steps" aria-live="polite">첫 열차 도착 <time id="clock"></time><span id="gap"></span></div>
+      <div class="actions"><button id="earlier" class="secondary">1분 앞당기기</button><button id="later">1분 늦추기</button></div>
+      <div class="actions"><button id="markLast" class="secondary">마지막 가능 시각으로 기록</button><button id="markFirst" class="secondary">처음 불가능한 시각으로 기록</button></div>
+      <p id="record" aria-live="polite"></p><p class="feedback" id="verdict" aria-live="polite"></p>
+      <div class="actions"><button id="verify" disabled>두 시각 확인</button><button id="another" hidden></button></div>
+    </details>
     <p class="note" style="margin-top:1rem">역·열차 시각·최소 환승 시간은 모두 이 수업을 위한 가상 설정입니다.</p>
   </main>
   <script>
@@ -128,6 +138,51 @@
     response.querySelector('.feedback').focus();
   };
   const query=new URLSearchParams(location.search);
+  const experiments=[{route:routes[1],need:passengers[1].min},{route:routes[2],need:passengers[2].min},{route:routes[0],need:passengers[0].min}];
+  let trial=0, arrival, last, first;
+  function hhmm(value){return [Math.floor(value/60),value%60].map(n=>String(n).padStart(2,'0')).join(':');}
+  function drawExperiment(){
+    const {route,need}=experiments[trial], gap=minutes(route.outbound)-arrival;
+    $('clock').textContent=hhmm(arrival);
+    $('gap').textContent='남은 시간 '+gap+'분 · 환승 '+(gap>=need?'가능':'불가능');
+    $('earlier').disabled=arrival<=minutes(route.inbound);
+    $('later').disabled=gap<=0;
+    $('record').textContent='마지막 가능 '+(last==null?'미기록':hhmm(last))+' / 처음 불가능 '+(first==null?'미기록':hhmm(first));
+    $('verify').disabled=last==null || first==null;
+  }
+  function startExperiment(){
+    const {route,need}=experiments[trial];
+    arrival=minutes(route.inbound); last=first=null;
+    $('station').textContent=route.via+'에서 갈아타기';
+    $('fixed').textContent='다음 열차 출발 '+route.outbound+' · 필요한 환승 시간 '+need+'분';
+    $('verdict').textContent='두 시각을 예측한 뒤 도착 시각을 조절해 보세요.';
+    $('another').hidden=true;
+    $('markLast').disabled=$('markFirst').disabled=false;
+    drawExperiment();
+  }
+  $('earlier').onclick=()=>{arrival--;drawExperiment();};
+  $('later').onclick=()=>{arrival++;drawExperiment();};
+  function markTime(isLast){
+    if(isLast) last=arrival; else first=arrival;
+    $('verdict').textContent='두 시각을 기록한 뒤 확인하세요.';
+    drawExperiment();
+  }
+  $('markLast').onclick=()=>markTime(true);
+  $('markFirst').onclick=()=>markTime(false);
+  $('verify').onclick=()=>{
+    const {route,need}=experiments[trial], limit=minutes(route.outbound)-need;
+    if(last!==limit || first!==limit+1){
+      $('verdict').textContent=last!==limit?'마지막 가능으로 기록한 시각에 필요한 시간이 딱 남는지 확인하세요.':'처음 불가능으로 기록한 시각을 1분 앞당겨 보세요. 그때는 환승할 수 있어야 합니다.';
+      return;
+    }
+    $('verdict').textContent='경계를 찾았습니다! '+hhmm(last)+'에는 '+need+'분이 남고, '+hhmm(first)+'에는 '+(need-1)+'분만 남습니다.';
+    for(const id of ['earlier','later','markLast','markFirst','verify']) $(id).disabled=true;
+    $('another').textContent=trial===experiments.length-1?'세 역 완료 · 처음부터 다시':'역할 바꿔 다음 역으로';
+    $('another').hidden=false;
+  };
+  $('another').onclick=()=>{trial=(trial+1)%experiments.length;startExperiment();$('station').focus();};
+  startExperiment();
+  if(location.hash==='#boundary') $('boundary').open=true;
   document.querySelectorAll('nav a').forEach(link=>{
     const dest=new URL(link.href);
     for(const key of ['rc','fix']) if(query.has(key)) dest.searchParams.set(key,query.get(key));
