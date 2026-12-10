@@ -55,7 +55,12 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <a href="https://hongyul67-cpu.github.io/math-dohyeong-master/line-circle.html#assignment">수학 직선과 원의 식·그래프 비교</a>
 <a href="https://hongyul67-cpu.github.io/job-life-master/handover.html#assignment">직업생활 교대 인수인계 메모</a>
 <a href="https://hongyul67-cpu.github.io/ai-literacy-master/project-review.html#assignment">AI 활용 프로젝트 제안 검토와 수정</a>
-<a href="https://hongyul67-cpu.github.io/capstone-master/proposal.html#assignment">캡스톤 한 쪽 기획서와 발표</a></nav>
+<a href="https://hongyul67-cpu.github.io/capstone-master/proposal.html#assignment">캡스톤 한 쪽 기획서와 발표</a>
+<a href="https://hongyul67-cpu.github.io/job-life-master/work-ethics.html#assignment">직업생활 직업윤리 판단과 이유</a>
+<a href="https://hongyul67-cpu.github.io/ai-literacy-master/portfolio.html#assignment">AI 활용 발표와 성찰 포트폴리오</a>
+<a href="https://hongyul67-cpu.github.io/capstone-master/design-review.html#assignment">캡스톤 설계 검토와 시험 기준</a>
+<a href="https://hongyul67-cpu.github.io/sequence-master/contact-state.html#assignment">시퀀스 기동·정지 접점 상태</a>
+<a href="https://hongyul67-cpu.github.io/manual-assembly-master/assembly-plan.html#assignment">기계수동조립 기준면과 조립 순서</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -68,6 +73,11 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <script>
 'use strict';
 const activities = new Map([
+  ["ethics", ["직업생활 직업윤리 판단과 이유", "채점 예시 · 이해관계자별 책임과 기록 근거에 2점, 두 행동의 영향과 정보 공유 범위에 2점, 반론을 반영한 선택과 교대 확인 사항에 2점을 줍니다."]],
+  ["portfolio", ["AI 활용 발표와 성찰 포트폴리오", "채점 예시 · AI 제안과 본인 결정 및 증거 위치 구분에 2점, 질문에 답한 근거와 수정 전후 기록에 2점, 한계와 다음 검증 방법에 2점을 줍니다."]],
+  ["designreview", ["캡스톤 설계 검토와 시험 기준", "채점 예시 · 설계 위치와 입출력 연결 및 수정 근거에 2점, 요구 수량과 보유·부족 수량 대조에 2점, 반복 가능한 시험 입력·기대 결과·합격 기준에 2점을 줍니다."]],
+  ["contacts", ["시퀀스 기동·정지 접점 상태", "채점 예시 · 기동·정지 접점과 누름 전후 상태에 2점, 네 조합의 경로 예상과 관찰 비교에 2점, 두 버튼을 함께 누른 상황에서 짝의 설명을 접점과 경로로 수정하면 2점입니다."]],
+  ["assemblyplan", ["기계수동조립 기준면과 조립 순서", "채점 예시 · 부품 번호와 기준면 대응에 2점, 단계별 공구와 쓰임에 2점, 덮개가 막는 체결부를 근거로 순서를 수정하고 점검 사항을 제시하면 2점입니다."]],
   ['jobquestion',['취업 면접 기업별 질문과 경험 근거','채점 예시 · 질문의 의도와 핵심어에 2점, 본인이 한 행동과 결과의 근거에 2점, 그 근거로 고친 답변과 바꾼 표현의 설명에 2점을 줍니다.']],
   ['graphcheck',['수학 직선과 원의 식·그래프 비교','채점 예시 · 두 눈금점에 맞는 직선식과 근거에 2점, 중심과 반지름에 맞는 원의 식과 근거에 2점, 두 식에 대입해 점의 위치를 확인하면 2점입니다.']],
   ['handover',['직업생활 교대 인수인계 메모','채점 예시 · 확인된 사실과 미확인 사항 구분에 2점, 수신자와 주고받은 확인 질문·응답에 2점, 다음 담당자와 기한 및 조건별 조치에 2점을 줍니다.']],
