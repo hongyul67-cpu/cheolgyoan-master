@@ -33,6 +33,9 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/gongeop-ilban-master/career-plan.html#assignment">공업 일반 · 역량별 경력 계획</a>
+<a href="https://hongyul67-cpu.github.io/gongeop-ilban-master/impact-compare.html#assignment">공업 일반 · 사회·환경 영향 비교표</a>
+<a href="https://hongyul67-cpu.github.io/gongeop-ilban-master/production-report.html#assignment">공업 일반 · 생산일보 해석과 대책</a>
 <a href="https://hongyul67-cpu.github.io/welding-master/specimen-read.html#assignment">용접 · 시편 결함 판독과 검사 기록</a>
 <a href="https://hongyul67-cpu.github.io/cnc-master/dimension-check.html#assignment">CNC · 모의 가공 결과와 요구 치수 비교</a>
 <a href="https://hongyul67-cpu.github.io/gongeop-ilban-master/tech-compare.html#assignment">공업 일반 · 공장 개선 사례 분석</a>
@@ -173,6 +176,9 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["careerplan",["공업 일반 · 역량별 경력 계획","채점 예시 · 관심 직무 두 개를 하는 일로 설명하고 공통 역량과 다른 역량을 나누면 2점, 실습 경험을 한 일·도구·수량·결과물로 바꾸어 역량의 근거로 쓰고 근거가 부족한 역량 하나를 까닭과 함께 고르면 2점, 다음 학기 활동·결과 증거·날짜와 확인할 사람이 있는 계획을 쓰고 짝의 질문을 받아 보완하면 2점(어떤 직무를 골랐는지는 점수에 넣지 않음)입니다."]],
+  ["impactcompare",["공업 일반 · 사회·환경 영향 비교표","채점 예시 · 전기 0.6→0.7 kWh, 버린 양 40→20 g, 물 3→2.5 L를 식으로 구하고 물처럼 총량은 늘고 한 개당은 준 경우를 생산량으로 설명하면 2점, ㉠~㉤을 작업자와 주민의 영향으로 나누어 서로 다른 두 입장을 사례로 말하면 2점, 장점과 새 부담을 수치와 부담을 지는 사람까지 쓰고 소식지 문장을 근거에 맞게 고치며 때와 장소가 있는 질문을 두 개 쓰면 2점입니다."]],
+  ["prodreport",["공업 일반 · 생산일보 해석과 대책","채점 예시 · 상자를 낱개로 바꿔 월 480개·24개·5 %, 화 320개·20개·6.25 %를 식과 함께 구하면 2점, 불량 수와 불량률의 결론이 다른 까닭을 완료 수량으로 설명하고 각도 불량이 4개에서 11개로 늘어난 절곡 공정을 먼저 조사할 곳으로 고르면 2점, 누가·언제·무엇을 바꿀지 대책을 쓰고 효과를 확인할 기록 항목과 비교 기준을 정하며 금형 교체를 확정된 원인으로 쓰지 않으면 2점입니다."]],
   ["specimenread",["용접 · 시편 결함 판독과 검사 기록","채점 예시 · S 각인을 기준으로 구간을 나눠 ㉠~㉥의 위치를 mm로 적고 교사 자료와 닮은 점·확인하지 못한 점을 함께 쓰면 2점, 두 사진의 어두운 쪽을 비교해 ㉠㉢㉣은 파인 곳, ㉤은 솟은 곳, ㉡은 그림자일 수 있음으로 나누고 ㉥의 추가 촬영을 요청하면 2점, 겉에서 본 것과 속의 미확인을 나눠 목적에 맞는 후속 검사를 고르고 짝의 기록을 위치·사진 번호·근거가 있는 문장으로 고치며 현상과 추정 원인을 나누면 2점입니다."]],
   ["dimcheck",["CNC · 모의 가공 결과와 요구 치수 비교","채점 예시 · A~E의 기준면을 도면대로 정해 모의 측정값을 읽고 요구·측정·차이(mm와 부호)·판정을 표로 써서 D -2.00, E +2.00을 찾으면 2점, 두 치수가 공유하는 계단 수직면에서 N40의 X38.0을 오류로 짚고 수정안 ㉠·㉡을 다시 재어 ㉡에서 수직면이 기울어지는 것까지 비교하면 2점, 짝의 42.00이 오른쪽 면 기준임을 확인해 바로잡고 확인한 수정 효과와 공구 반지름 보정·실제 측정 같은 남은 문제를 구분하면 2점입니다."]],
   ["techcompare",["공업 일반 · 공장 개선 사례 분석","채점 예시 · 볼트 규격을 하나로 정하면 없어지는 나사 확인·소켓 바꾸기와 그래도 남는 조임 확인을 나누고, 센서 검사를 감지·비교 및 판단·작동으로 나누어 자동화 뒤 사람이 판단할 때를 쓰면 2점, 측정값이 전송·기록·경고를 거쳐 점검 결정이 되는 흐름과 화요일 오후로 앞당겨지는 결정 시각을 쓰고 고른 문제의 원인에 맞는 기술을 근거와 함께 고르면 2점, 누가·무엇을·얼마나 하던 작업이 어떻게 바뀌는지(예: 하루 20개 검사 → 400개 검사) 전후로 쓰고 사람이 맡을 일을 남기면 2점입니다."]],
