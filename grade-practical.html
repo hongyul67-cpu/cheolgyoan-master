@@ -33,6 +33,12 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/itq-powerpoint/process-flow.html#assignment">ITQ 파워포인트 · 공정 흐름도와 결과표</a>
+<a href="https://hongyul67-cpu.github.io/itq-powerpoint/talk-outline.html#assignment">ITQ 파워포인트 · 발표 개요와 슬라이드</a>
+<a href="https://hongyul67-cpu.github.io/itq-excel/prod-chart.html#assignment">ITQ 엑셀 · 두 주 실적 집계와 차트</a>
+<a href="https://hongyul67-cpu.github.io/itq-excel/daily-report.html#assignment">ITQ 엑셀 · 생산일보 서식과 수식</a>
+<a href="https://hongyul67-cpu.github.io/itq-hangul/report-layout.html#assignment">ITQ 한글 · 작업대 점검 보고서</a>
+<a href="https://hongyul67-cpu.github.io/itq-hangul/work-order.html#assignment">ITQ 한글 · 포장 작업지시문 편집</a>
 <a href="https://hongyul67-cpu.github.io/capstone-master/final-share.html#assignment">캡스톤디자인 · 최종 발표와 동료 평가, 인계</a>
 <a href="https://hongyul67-cpu.github.io/ai-step-master/contract-words.html#assignment">단계별 AI · 약정 문구 풀이와 질문</a>
 <a href="https://hongyul67-cpu.github.io/ai-step-master/fact-report.html#assignment">단계별 AI · 건의문과 체험 보고서 검증</a>
@@ -199,6 +205,12 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["processflow",["ITQ 파워포인트 · 공정 흐름도와 결과표","채점 예시 · 네 단계를 편집할 수 있는 도형으로 만들고 연결선을 연결점에 붙여 도형을 옮겨도 따라오게 하며 재작업을 조건과 함께 검사로 되돌리면 2점, 교대별 출고 352개와 폐기 8개를 360개로 검산하고 검사 단계와 결과표를 한 장에서 이어 설명하면 2점, 짝의 흐름도에서 떨어진 선·틀린 화살표·잘못된 이름을 고치고 새 품목의 도장 단계와 합계 180·175·5를 반영한 발표 파일을 함께 내면 2점입니다."]],
+  ["talkoutline",["ITQ 파워포인트 · 발표 개요와 슬라이드","채점 예시 · 청중과 질문을 정해 목적을 한 문장으로 쓰고 생산일보의 사실 세 개를 소개·공정·결과 순으로 놓아 문장 제목으로 바꾸면 2점, 제목이 글상자인 3장과 5장을 자리 표시자로 고치고 용어를 풀이해 긴 문단을 핵심 문장과 세 단계로 나누면 2점, 그림의 바른 비율 13.75 cm를 계산하고 글자를 24 pt 이상으로 키우며 짝의 기록에 따라 공정을 결과 앞에 둔 원본 파일을 함께 내면 2점입니다."]],
+  ["prodchart",["ITQ 엑셀 · 두 주 실적 집계와 차트","채점 예시 · 두 기준으로 정렬해도 J06의 열이 함께 움직인 것을 확인하고 불량 5개를 넘긴 5건을 경계값까지 대조하면 2점, 공정별 집계를 SUMIFS로 구해 1,680과 맞추고 합계 줄을 뺀 두 계열 차트에서 용접 270과 220의 차이를 근거로 설명하면 2점, 새 줄을 넣어 1,725로 갱신하고 짝 파일의 합계와 차트 범위를 고치며 새 라인의 막대 하나를 전표로 검산한 엑셀을 함께 내면 2점입니다."]],
+  ["dailyreport",["ITQ 엑셀 · 생산일보 서식과 수식","채점 예시 · 열 이름과 단위를 붙이고 문자로 든 A6을 찾아 날짜로 고치며 품목코드를 네 자리로 보이게 하면 2점, 차이·금액·달성 여부를 수식으로 구하고 기준 칸을 $로 고정해 93%로 바꿨을 때 달라지는 두 행을 설명하면 2점, 실적 1,232·불량 32·양품 1,200을 검산하고 극값의 전표를 찾으며 야간 시트의 남은 줄을 지워 648·15·633을 구한 엑셀을 함께 내면 2점입니다."]],
+  ["reportlayout",["ITQ 한글 · 작업대 점검 보고서","채점 예시 · 부품 5개를 6줄 3열 표로 만들고 단위와 열 너비를 본문 너비에 맞추며 그림을 비율대로 75 mm 높이로 넣으면 2점, 캡션 번호와 본문을 잇고 남은 높이 27 mm를 계산해 소제목 앞에서 쪽을 나누며 두 쪽에 머리말과 번호를 넣으면 2점, 짝이 헤맨 이름과 캡션을 고치고 원본과 PDF를 대조한 뒤 새 설비로 다시 쓴 편집 가능한 한글 파일을 함께 내면 2점입니다."]],
+  ["workorder",["ITQ 한글 · 포장 작업지시문 편집","채점 예시 · 제목·준비물·순서를 문단으로 나누고 빈 문단 네 개를 지워 간격을 문단 모양으로 정하며 본문 너비 150 mm를 계산하면 2점, 제목과 소제목 네 개의 서식을 통일하고 검사 단계를 넣어 1~5번이 이어지며 인계 항목을 60 mm 탭으로 맞추면 2점, 무게와 kg을 고치고 빠진 테이프를 찾아 쪽 배치를 확인한 편집 가능한 한글 파일을 함께 내면 2점입니다."]],
   ["finalshare",["캡스톤디자인 · 최종 발표와 동료 평가, 인계","채점 예시 · 발표 시간을 5분 안으로 고치고 근거가 빠진 장과 두 질문의 답에 시험 기록의 위치와 횟수를 붙이면 2점, 제작·시험·수정의 증거로 내 기여를 다른 팀원의 일과 구분해 설명하고 동료 평가에 근거와 고칠 점을 쓰면 2점, 다른 팀이 다시 할 수 있게 간격 58 mm·2초·5번을 보충하고 확인하지 못한 크기 조건을 인계서와 후속 과제에 남기면 2점입니다."]],
   ["contractwords",["단계별 AI · 약정 문구 풀이와 질문","채점 예시 · 약정에서 품목·수량·기한·예외를 찾아 쉬운 말로 풀고 없는 정보를 근거 문구가 있는 질문으로 만들면 2점, 모의 AI 설명의 550개·5일·전화가 원문과 다름을 찾아 조항을 옮기고 자신의 말로 고치면 2점, 두 문장으로 설명해 짝이 잘못 이해한 표현을 원문 위치와 함께 바로잡고 새 약정에서 서명해야 끝나는 조건을 스스로 찾으면 2점입니다."]],
   ["factreport",["단계별 AI · 건의문과 체험 보고서 검증","채점 예시 · 개선 요청을 사실과 의견으로 나누고 건의문의 숫자를 조사표 행에 맞추어 2번과 1개로 고치면 2점, 해 보지 않은 효과에 조건과 확인 방법을 붙이고 체험 메모를 시간순과 출처로 나누면 2점, 모의 보고서의 다른 값과 기록 없는 성능을 찾아 바꾼 문장과 출처를 짝지어 완성하면 2점입니다."]],
