@@ -35,6 +35,11 @@
     #briefing .board tr[data-recommended=true] th{color:var(--amber)}
     #briefing .board tr[data-recommended=true] th::after{content:" · 추천"}
     #brief-feedback:empty{display:none}
+    #brief-assignment{border-block:1px solid var(--edge);padding:1rem 0;margin:.8rem 0}
+    #assignment-form label{display:block;margin:.55rem 0}
+    #briefing [hidden]{display:none!important}
+    #assignment-form input:not([type=checkbox]),#assignment-form select{font:inherit;max-width:100%;padding:.4rem}
+    #assignment-answers{padding-inline-start:1.5rem}
   </style>
 </head>
 <body>
@@ -72,6 +77,23 @@
       <div class="actions"><button id="verify" disabled>두 시각 확인</button><button id="another" hidden></button></div>
     </details>
     <details class="card" id="briefing"><summary>3차시 · 승객 설명회</summary>
+      <section id="brief-assignment" aria-labelledby="assignment-title">
+        <h2 id="assignment-title" tabindex="-1">승객 설명회 과제</h2>
+        <p id="assignment-intro">승객 세 명에 대해 추천 경로, 근거로 짚은 두 시각, 지지·수정 판단을 제출합니다. 요청마다 처음 누른 판단이 답안으로 기록됩니다.</p>
+        <button id="start-assignment">과제 시작</button>
+        <form id="assignment-form" hidden>
+          <h3>제출할 답안</h3><ol id="assignment-answers"></ol>
+          <label>반 <select id="assignment-cls" required></select></label>
+          <label>번호 <input id="assignment-num" type="number" min="1" max="40" required></label>
+          <label>이름 <input id="assignment-name" maxlength="40" required></label>
+          <p id="assignment-delivery"></p>
+          <label id="assignment-consent-label"><input type="checkbox" id="assignment-consent"> 반·번호·이름과 위 답안을 선생님의 구글 시트에 보내는 데 동의합니다.</label>
+          <div class="actions"><button id="assignment-send">선생님께 답안 제출</button><button class="secondary" id="assignment-save" type="button">답안 파일 내려받기</button></div>
+        </form>
+        <p id="assignment-status" role="status"></p>
+        <button type="button" id="assignment-reset" class="secondary" hidden>새 학생 과제 시작</button>
+      </section>
+      <div id="brief-work">
       <p class="kicker" id="brief-count"></p><h2 tabindex="-1" id="brief-request"></h2>
       <p id="brief-roles"></p>
       <div class="board"><h3 id="brief-board-title">새봄역 → 물결역 · 두 후보의 시각표</h3>
@@ -86,6 +108,7 @@
       </div>
       <p class="feedback" id="brief-feedback" role="status"></p>
       <div class="actions"><button id="brief-next" hidden></button></div>
+      </div>
     </details>
     <p class="note" style="margin-top:1rem">역·열차 시각·최소 환승 시간은 모두 이 수업을 위한 가상 설정입니다.</p>
   </main>
@@ -254,6 +277,18 @@
   };
   function reviewBrief(support){
     const b=briefs[briefRound], route=routes[recommended];
+    if(doingAssignment){
+      if(assignment.answers.length!==briefRound || picked.length!==2) return;
+      const cells=picked.map(cell=>cell.getAttribute('aria-label'));
+      assignment.answers.push('요청 '+(briefRound+1)+' · '+b.request+' / 추천 '+route.via+' 경유 / 근거 ① '+cells[0]+' / 근거 ② '+cells[1]+' / 판단 '+(support?'추천 지지':'추천 수정 요청'));
+      storeAssignment();
+      $('brief-feedback').textContent='요청 '+(briefRound+1)+'의 답안을 기록했습니다.';
+      for(const cell of $('brief-rows').querySelectorAll('button')) cell.disabled=true;
+      $('brief-support').disabled=$('brief-revise').disabled=true;
+      $('brief-next').textContent=briefRound+1===briefs.length?'제출할 답안 확인':'다음 승객 요청';
+      $('brief-next').hidden=false;
+      return;
+    }
     const has=(i,field)=>picked.some(cell=>Number(cell.dataset.route)===i && cell.dataset.field===field);
     const evidence=b.earliest?briefCandidates.every(i=>has(i,'arrive')):has(recommended,'inbound') && has(recommended,'outbound');
     const feedback=$('brief-feedback');
@@ -277,12 +312,117 @@
   }
   $('brief-support').onclick=()=>reviewBrief(true);
   $('brief-revise').onclick=()=>reviewBrief(false);
-  $('brief-next').onclick=()=>{briefRound=(briefRound+1)%briefs.length;beginBrief();$('brief-request').focus();};
+  $('brief-next').onclick=()=>{
+    if(doingAssignment && assignment.answers.length===briefs.length){showAssignmentForm();return;}
+    briefRound=(briefRound+1)%briefs.length;beginBrief();$('brief-request').focus();
+  };
+  const rawEndpoint=query.get('rc') || '';
+  function googleReceiver(raw){
+    try{
+      const url=new URL(raw);
+      return url.origin==='https://script.google.com' && !url.username && !url.password && /^\/(?:a\/macros\/[a-zA-Z0-9.-]+|macros)\/s\/[a-zA-Z0-9_-]+\/exec\/?$/.test(url.pathname)?url.href:'';
+    }catch{return '';}
+  }
+  const receiver=googleReceiver(rawEndpoint);
+  const assignmentKey='rail-briefing-v1:'+location.pathname+':'+(receiver?new URL(receiver).pathname:'file')+':'+(query.get('fixcls')||'');
+  let doingAssignment=false, assignment=null, sending=false;
+  function storeAssignment(){
+    try{sessionStorage.setItem(assignmentKey,JSON.stringify(assignment));}catch{}
+  }
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(assignmentKey));
+    if(saved && typeof saved.id==='string' && Array.isArray(saved.answers) && saved.answers.length<=3 && saved.answers.every(v=>typeof v==='string')) assignment=saved;
+  }catch{}
+  function startAssignment(){
+    if(!assignment){
+      assignment={id:crypto.randomUUID(),answers:[],sent:false};
+      storeAssignment();
+    }
+    doingAssignment=true; $('start-assignment').hidden=true;
+    $('briefing').open=true;
+    if(assignment.answers.length===briefs.length){showAssignmentForm();return;}
+    $('brief-work').hidden=false;
+    briefRound=assignment.answers.length;
+    beginBrief();
+    $('brief-request').focus();
+  }
+  function showAssignmentForm(){
+    $('brief-work').hidden=true; $('assignment-form').hidden=false;
+    $('assignment-answers').replaceChildren(...assignment.answers.map(answer=>{
+      const li=document.createElement('li');li.textContent=answer;return li;
+    }));
+    $('assignment-reset').hidden=!(assignment.saved || assignment.sent);
+    $('assignment-send').disabled=assignment.sent || !receiver;
+    $('assignment-consent-label').hidden=!receiver;
+    $('assignment-delivery').textContent=receiver?'제출하면 선생님의 구글 시트에 저장됩니다.':'이 링크에는 온라인 제출처가 연결되지 않았습니다. 아래에서 답안 파일을 내려받아 선생님께 전달하세요.';
+    const identity=assignment.student;
+    for(const key of ['cls','num','name']){
+      const field=$('assignment-'+key);
+      if(identity) field.value=identity[key];
+      field.disabled=!!assignment.sent || (key==='cls' && !!fixedClass);
+    }
+    $('assignment-status').textContent=assignment.sent?'제출 완료 · 선생님께 답안이 전달됐습니다.':'';
+    $('assignment-title').focus();
+  }
+  const fixedClass=query.get('fixcls') || '';
+  const classList=fixedClass?[fixedClass]:(query.get('cls') || '1,2,3,4,5,6,7,8,9,10').split(',').map(s=>s.trim()).filter(Boolean);
+  for(const cls of classList) $('assignment-cls').add(new Option(cls.endsWith('반')?cls:cls+'반',cls));
+  if(!fixedClass) {$('assignment-cls').add(new Option('반 선택',''),0);$('assignment-cls').value='';}
+  if(/^\d{1,3}$/.test(query.get('max')||'')) $('assignment-num').max=query.get('max');
+  function studentRecord(){
+    const name=$('assignment-name'), num=$('assignment-num');
+    name.value=name.value.trim();
+    if(!$('assignment-form').reportValidity()) return null;
+    const student={cls:$('assignment-cls').value,num:num.value,name:name.value};
+    assignment.student=student;storeAssignment();
+    return {type:'rail-briefing-v1',id:assignment.id,...student,answers:assignment.answers};
+  }
+  $('assignment-save').onclick=()=>{
+    const record=studentRecord(); if(!record) return;
+    const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), link=document.createElement('a');
+    link.href=url;link.download='철도-승객설명회-'+record.num+'번-'+record.id.slice(0,8)+'.json';
+    link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    assignment.saved=true;storeAssignment();$('assignment-reset').hidden=false;
+    $('assignment-status').textContent='답안 파일을 내려받았습니다. 이 파일을 선생님께 전달하세요.';
+  };
+  $('assignment-form').onsubmit=async(event)=>{
+    event.preventDefault();
+    if(!receiver || assignment.sent || sending) return;
+    const record=studentRecord(); if(!record) return;
+    if(!$('assignment-consent').checked){
+      $('assignment-status').textContent='구글 시트 전송에 동의하거나 답안 파일을 내려받으세요.';$('assignment-consent').focus();return;
+    }
+    const sheetText=value=>/^[=+@\-]/.test(value)?"'"+value:value;
+    const payload={tool:'철도 승객 설명회',mode:'3차시 승객 설명회',cls:sheetText(record.cls),num:record.num,name:sheetText(record.name),
+      labels:{score:'교사 점수',wrong:'학생 답안'},wrong:record.answers.join('\n')+'\n제출 번호 '+record.id,secret:query.get('sec')||''};
+    sending=true;
+    for(const id of ['assignment-send','assignment-save','assignment-reset','assignment-name','assignment-num','assignment-cls']) $(id).disabled=true;
+    $('assignment-status').textContent='선생님 시트에 전송 중입니다.';
+    try{
+      const response=await fetch(receiver,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),credentials:'omit',signal:AbortSignal.timeout(45000)});
+      if(!response.ok || (await response.json()).ok!==true) throw new Error();
+      assignment.sent=true;storeAssignment();showAssignmentForm();
+    }catch{
+      showAssignmentForm();
+      $('assignment-status').textContent='접수 확인을 받지 못했습니다. 답안 파일을 보관하세요. 선생님이 시트에서 제출 번호 '+record.id+'를 확인한 뒤 빠져 있으면 다시 제출하세요.';
+    }finally{
+      sending=false;$('assignment-save').disabled=$('assignment-reset').disabled=false;
+    }
+  };
+  $('assignment-reset').onclick=()=>{
+    if(!confirm('현재 답안을 닫고 다음 학생의 과제를 시작할까요?')) return;
+    assignment=null;$('assignment-form').reset();$('assignment-form').hidden=true;
+    $('assignment-reset').hidden=true;$('assignment-status').textContent='';startAssignment();
+  };
+  $('start-assignment').onclick=startAssignment;
+  if(assignment) $('start-assignment').textContent=assignment.answers.length===briefs.length?'저장된 과제 답안 열기':'이 탭의 과제 이어하기';
   beginBrief();
-  if(location.hash==='#briefing') $('briefing').open=true;
+  if(['#briefing','#brief-assignment'].includes(location.hash)) $('briefing').open=true;
+  if(location.hash==='#brief-assignment') $('brief-work').hidden=true;
   document.querySelectorAll('nav a').forEach(link=>{
     const dest=new URL(link.href);
-    for(const key of ['rc','fix']) if(query.has(key)) dest.searchParams.set(key,query.get(key));
+    for(const key of ['rc','fix','fixcls','cls','max','sec']) if(query.has(key)) dest.searchParams.set(key,query.get(key));
     link.href=dest.href;
   });
   </script>

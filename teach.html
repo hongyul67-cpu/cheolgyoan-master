@@ -263,6 +263,28 @@
     <p><b>승객이 바뀔 때 던질 질문</b> · “환승에 6분이 필요했던 승객과 12분이 필요한 승객에게 같은 경로를 권해도 될까요?” 두 경우 모두 추천 경로의 환승역 도착·출발을 읽게 합니다. 마지막 승객은 두 경로 모두 이용할 수 있습니다. “물결역에 더 일찍 닿는 길을 알려면 이번에는 어느 두 칸을 비교해야 할까요?”</p>
     <p><b>실제 자료로 마무리하기</b> — SR이 게시한 시간표에서 교사가 적용일과 열차 한 편을 고릅니다. 짝은 같은 표를 보고 출발역·도착역·소요 시간을 적습니다. 서로 다른 답이 나오면 같은 날짜와 열차번호를 읽었는지 먼저 확인합니다. <a href="https://etk.srail.kr/cms/archive.do?pageId=TK0402050000" target="_blank" rel="noopener noreferrer">SR 열차운임 및 시간표</a></p>
   </div>
+  <div class="card" id="brief-teacher">
+    <h3>3차시 과제 내기 · 승객 설명회</h3>
+    <p>학생은 같은 시각표에서 세 승객에게 경로를 추천하고 두 시각과 지지·수정 판단을 제출합니다. 온라인 제출에는 선생님의 구글 시트와 연결된 결과수집 주소를 사용합니다.</p>
+    <label for="brief-rc">결과수집 웹앱 주소</label>
+    <input class="linkout" type="url" id="brief-rc" placeholder="https://script.google.com/macros/s/…/exec">
+    <p class="muted">주소를 비우면 학생이 답안 파일을 내려받아 선생님께 전달합니다. <a href="https://hongyul67-cpu.github.io/links/guide.html" target="_blank" rel="noopener">구글 시트 연결 안내</a></p>
+    <div class="btnrow"><button type="button" class="btn go" id="brief-make">승객 설명회 과제 링크 만들기</button></div>
+    <p id="brief-link-status" role="status"></p>
+    <div id="brief-link-result" hidden>
+      <label for="brief-url">학생에게 보낼 과제 주소</label><input class="linkout" id="brief-url" readonly>
+      <div class="btnrow"><button type="button" class="btn ghost" id="brief-copy">주소 복사</button><a id="brief-open" class="btn ghost">학생용 과제 열기</a></div>
+    </div>
+    <h4>제출 확인과 채점</h4>
+    <p>선생님이 연결한 구글 시트에서 <b>철도 승객 설명회</b> 탭을 엽니다. 학생의 반·번호와 <b>학생 답안</b>을 확인하고 같은 행의 <b>교사 점수</b>와 <b>관찰 메모(교사 입력)</b>에 기록하세요. 같은 제출 번호가 여러 번 보이면 한 건으로 채점합니다.</p>
+    <p><b>채점 예시 · 6점</b> 각 승객 요청마다 비교에 필요한 두 시각을 짚으면 1점, 추천 경로에 맞게 지지·수정 여부를 판단하면 1점입니다. 첫 두 요청은 추천한 역의 환승 간격을, 마지막 요청은 두 경로의 물결역 도착 시각을 비교합니다.</p>
+    <details id="brief-local"><summary>답안 파일 열어 채점하기</summary>
+      <p>학생이 전달한 JSON 답안 파일을 선택하세요. 채점 저장을 누르면 이 기기의 현재 브라우저에 답안과 점수가 보관됩니다. 공용 기기에서는 필요한 기록을 인쇄한 뒤 채점 기록을 지우세요.</p>
+      <label for="brief-import">학생 답안 파일 선택 (여러 개 가능)</label>
+      <input type="file" id="brief-import" accept=".json,application/json" multiple>
+      <p id="brief-import-status" role="status"></p><div id="brief-grades"></div>
+    </details>
+  </div>
 </section>
 
 <section class="page" id="p-guide">
@@ -432,6 +454,7 @@
   <div class="card">
     <h3>🔗 배포용 링크 만들기</h3>
     <p>학생에게 줄 링크를 여기서 바로 만들 수 있습니다. 교사용 화면은 허브의 <b>「📽️ 수업 슬라이드 열기」</b>로 엽니다.</p>
+    <button type="button" class="btn ghost" id="brief-jump">철도 3차시 승객 설명회 과제 내기</button>
 
     <h4>1. 결과 제출을 받으려면 (선택)</h4>
     <p class="muted">본인 구글 시트에 연결된 <b>Apps Script 웹앱 주소</b>(<code class="law">script.google.com/.../exec</code>)를 넣으세요. 아직 없으면 비워 두고 만들어도 됩니다 — 제출 버튼만 안 보일 뿐 학습은 전부 됩니다.</p>
@@ -469,7 +492,146 @@
 <script src="core.js"></script>
 <script>
 window.DATA = { tool:'철교안 - 수업자료', key:'teach', title:'수업용 자료', learn:[], ox:[], quiz:[] };
+if(location.hash==='#brief-teacher') window.DATA.home=false;
 CG.boot();
+
+/* 승객 설명회 과제 링크 */
+const briefEl=id=>document.getElementById(id);
+const classParams=new URLSearchParams(location.search);
+briefEl('brief-rc').value=classParams.get('rc')||'';
+function showBriefTeacher(){
+  CG.openTab('p-transfer');
+  const input=briefEl('brief-rc');
+  input.focus({preventScroll:true});briefEl('brief-teacher').scrollIntoView({behavior:'instant',block:'start'});
+}
+if(location.hash==='#brief-teacher') showBriefTeacher();
+window.addEventListener('hashchange',()=>{if(location.hash==='#brief-teacher') showBriefTeacher();});
+briefEl('brief-jump').onclick=()=>{
+  if(!briefEl('brief-rc').value) briefEl('brief-rc').value=document.getElementById('rcIn').value.trim();
+  showBriefTeacher();
+};
+briefEl('brief-rc').addEventListener('input',()=>{
+  briefEl('brief-link-result').hidden=true;
+  briefEl('brief-link-status').textContent='';
+});
+briefEl('brief-make').onclick=()=>{
+  const raw=briefEl('brief-rc').value.trim();
+  if(raw){
+    let endpoint;
+    try{endpoint=new URL(raw);}catch{}
+    if(!endpoint || endpoint.origin!=='https://script.google.com' ||
+       endpoint.username || endpoint.password || endpoint.hash ||
+       !/^\/(?:a\/macros\/[a-zA-Z0-9.-]+|macros)\/s\/[a-zA-Z0-9_-]+\/exec\/?$/.test(endpoint.pathname)){
+      briefEl('brief-link-result').hidden=true;
+      briefEl('brief-link-status').textContent='구글 시트에 연결한 웹앱의 /exec 주소를 확인하세요.';
+      return;
+    }
+  }
+  const link=new URL('timetable.html',location.href);
+  link.hash='brief-assignment';
+  if(raw) link.searchParams.set('rc',raw);
+  for(const key of ['cls','fixcls','max','name','grade','dept','fix']){
+    if(classParams.has(key)) link.searchParams.set(key,classParams.get(key));
+  }
+  if(raw && raw===classParams.get('rc') && classParams.has('sec')) link.searchParams.set('sec',classParams.get('sec'));
+  briefEl('brief-url').value=link.href;
+  briefEl('brief-open').href=link.href;
+  briefEl('brief-link-result').hidden=false;
+  briefEl('brief-link-status').textContent=raw?'학생이 제출하면 연결한 구글 시트로 전송합니다.':'파일 제출용 링크입니다. 학생에게 답안 파일을 어디로 보낼지 함께 안내하세요.';
+};
+briefEl('brief-url').onclick=e=>e.target.select();
+briefEl('brief-copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(briefEl('brief-url').value);
+    briefEl('brief-link-status').textContent='과제 주소를 복사했습니다.';
+  }catch{
+    briefEl('brief-url').focus();briefEl('brief-url').select();
+    briefEl('brief-link-status').textContent='선택된 주소를 복사하세요.';
+  }
+};
+
+/* 학생이 전달한 답안 파일은 교사 기기에서만 연다. */
+const gradePrefix='rail-briefing-grade-v1:';
+const submissions=new Map();
+const gradeList=briefEl('brief-grades');
+function readRailAnswer(value){
+  if(!value || value.type!=='rail-briefing-v1' ||
+     typeof value.id!=='string' || !/^[a-z\d-]{8,80}$/i.test(value.id) ||
+     !Array.isArray(value.answers) || value.answers.length!==3 ||
+     !value.answers.every(a=>typeof a==='string' && a.trim() && a.length<=1500)) throw Error();
+  const clean={type:value.type,id:value.id};
+  for(const key of ['cls','num','name']){
+    if(!['string','number'].includes(typeof value[key]) || String(value[key]).length>80) throw Error();
+    clean[key]=String(value[key]);
+  }
+  clean.answers=value.answers;
+  return clean;
+}
+function addRailAnswer(answer,mark,open){
+  const panel=document.createElement('details');
+  panel.open=open;
+  function add(tag,text){
+    const el=document.createElement(tag);el.textContent=text;panel.append(el);return el;
+  }
+  const summary=add('summary','');
+  const student=[answer.cls.endsWith('반')?answer.cls:answer.cls+'반',answer.num+'번',answer.name].join(' ').trim();
+  function label(score){summary.textContent=student+' · '+(score===undefined?'채점 전':score+' / 6점');}
+  label(mark?.score);
+  add('p','제출 번호 '+answer.id);
+  const list=add('ol','');
+  for(const text of answer.answers){const li=document.createElement('li');li.textContent=text;list.append(li);}
+  const scoreLabel=add('label','교사 점수 (0~6점) ');
+  const score=document.createElement('input');score.type='number';score.min='0';score.max='6';score.step='1';score.required=true;
+  score.value=mark?.score??'';scoreLabel.append(score);
+  const noteLabel=add('label','학생에게 줄 피드백');
+  const note=document.createElement('textarea');note.className='linkout';note.maxLength=1200;note.value=mark?.note??'';noteLabel.append(note);
+  const save=add('button','채점 저장');save.type='button';save.className='btn go';
+  const remove=add('button','이 기기에서 답안 지우기');remove.type='button';remove.className='btn ghost noprint';
+  const status=add('p','');status.setAttribute('role','status');
+  remove.onclick=()=>{
+    if(!window.confirm(student+' 학생의 이 기기 답안과 채점 기록을 지울까요?')) return;
+    try{
+      localStorage.removeItem(gradePrefix+answer.id);submissions.delete(answer.id);panel.remove();
+      briefEl('brief-import-status').textContent=student+' 학생의 기록을 이 기기에서 지웠습니다.';
+    }catch{status.textContent='브라우저 저장 공간에 접근할 수 없어 기록을 지우지 못했습니다.';}
+  };
+  save.onclick=()=>{
+    if(!score.reportValidity()) return;
+    const review={score:score.valueAsNumber,note:note.value};
+    try{
+      localStorage.setItem(gradePrefix+answer.id,JSON.stringify({answer,mark:review}));
+      label(review.score);status.textContent='이 브라우저에 채점을 저장했습니다.';
+    }catch{status.textContent='저장 공간을 사용할 수 없습니다. 답안과 채점 결과를 인쇄해 보관하세요.';}
+  };
+  gradeList.prepend(panel);submissions.set(answer.id,answer);
+}
+try{
+  for(const key of Object.keys(localStorage).filter(k=>k.startsWith(gradePrefix))){
+    try{
+      const {answer,mark}=JSON.parse(localStorage.getItem(key));
+      const valid=readRailAnswer(answer);
+      if(key===gradePrefix+valid.id && Number.isInteger(mark?.score) && mark.score>=0 && mark.score<=6)
+        addRailAnswer(valid,mark,false);
+    }catch{}
+  }
+}catch{}
+briefEl('brief-import').onchange=async event=>{
+  let added=0,repeated=0,invalid=0;
+  const files=Array.from(event.target.files);
+  for(const file of files){
+    try{
+      if(file.size>32000) throw Error();
+      const answer=readRailAnswer(JSON.parse(await file.text()));
+      if(submissions.has(answer.id)){
+        if(JSON.stringify(submissions.get(answer.id))!==JSON.stringify(answer)) throw Error();
+        repeated++;continue;
+      }
+      addRailAnswer(answer,null,added===0);added++;
+    }catch{invalid++;}
+  }
+  briefEl('brief-import-status').textContent='열린 답안 '+added+'건 · 이미 연 답안 '+repeated+'건 · 형식이나 제출 번호 확인 필요 '+invalid+'건';
+  event.target.value='';
+};
 
 /* ── 링크 만들기 ── */
 var opts = { name:false, grade:false, dept:false };
