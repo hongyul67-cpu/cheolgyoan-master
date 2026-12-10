@@ -33,6 +33,7 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/heat-treatment-master/heat-goal.html#assignment">열처리 · 목표 성질과 열처리 선도</a>
 <a href="https://hongyul67-cpu.github.io/3dprinter-master/print-method.html#assignment">3D프린터 출력 방식과 설계 조건 선정표</a>
 <a href="https://hongyul67-cpu.github.io/pneumatic-master/symbol-map.html#assignment">공유압 회로 기호와 부품 대응</a>
 <a href="https://hongyul67-cpu.github.io/pneumatic-master/pressure-flow.html#assignment">공유압 압력·유량과 실린더 동작 비교</a>
@@ -149,6 +150,7 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["heatgoal",["열처리 · 목표 성질과 열처리 선도","채점 예시 · ㉠ 표면 경도·속 인성, ㉡ 가공성(무름), ㉢ 경도 우선을 쓰이는 장면과 연결하고 선도의 시간·온도(°C) 축과 (가)의 가열·유지·냉각 구간을 바르게 나누면 2점, (가)·(나)의 같은 가열·유지와 다른 냉각 기울기로 풀림(무름)·담금질(단단·깨지기 쉬움)을 구별하고 뜨임 전후 HRC 55·10 J→200 °C HRC 52·20 J→600 °C HRC 28·70 J를 읽어 ㉢ 낮은 온도·㉠ 높은 온도의 얻는 점과 감수할 점을 쓰면 2점, ㉣ 크레인 훅 볼트에 인성 우선으로 (다) 담금질 후 A₁ 아래 600 °C 뜨임을 고르고 가열·유지·급랭·재가열·유지·냉각 순서로 설명하면 2점입니다."]],
   ["printmethod",["3D프린터 출력 방식과 설계 조건 선정표","채점 예시 · 층선으로 쌓인 방향과 외관·기능 조건 구분, FDM·SLA 형성 과정 비교 2점, 받침이 필요한 차양과 맞물림·보이는 면 조건·구멍 설계 보정 2점, 20개 기준 시간·재료 계산으로 한 방식을 고르고 다른 방식이 막힌 조건 2점입니다."]],
   ["symbolmap",["공유압 회로 기호와 부품 대응","채점 예시 · ①~⑦ 기호 이름과 부품 A~F 대응, ③ 5포트 2위치·포트 번호와 평소 칸 1→2·4→5를 바르게 쓰면 2점, 전진 때 1→4→④→머리 쪽과 로드 쪽→⑤→2→3→⑦ 유로를 따라가고 미터 아웃으로 ⑤가 전진·④가 후진 속도를 조절함을 설명하면 2점, 기록에서 2·4번 포트가 바뀐 것을 찾아 평소 칸 1→2로 머리 쪽에 공기가 들어가 로드가 튀어나온 까닭을 설명하고 짝 대조로 배관을 고치면 2점입니다."]],
   ["pressflow",["공유압 압력·유량과 실린더 동작 비교","채점 예시 · 압력·유량·면적의 단위와 힘·속도 연결, 4·6 MPa의 최대 힘 8·12 kN과 압력계 5 MPa의 까닭을 바르게 쓰면 2점, 6·12·3 L/min의 전진 시간(3·1.5·4·8 s)과 후진 2.4 s를 계산해 기록과 대조하고 시험 1→2·1→3·3→4마다 바꾼 변수 하나와 힘·속도 관찰을 나누면 2점, 메모의 힘·속도 혼동을 고쳐 다음 시험을 압력 하나만 바꾸게 하고 6 MPa·8 L/min 이상 설정을 짝 대조로 확정하면 2점입니다."]],
