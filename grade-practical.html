@@ -76,7 +76,8 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <a href="https://hongyul67-cpu.github.io/jeonja-gigye-master/signal-chain.html#assignment">전자기계 센서에서 구동까지의 신호 사슬</a>
 <a href="https://hongyul67-cpu.github.io/jeonja-gigye-master/drive-select.html#assignment">전자기계 현장 조건에 맞는 전달 요소</a>
 <a href="https://hongyul67-cpu.github.io/jeonja-gigye-master/motion-proof.html#assignment">전자기계 이송기의 신호와 운동</a>
-<a href="https://hongyul67-cpu.github.io/digital-logic-master/gate-switch.html#assignment">디지털 논리 스위치 조합과 게이트</a></nav>
+<a href="https://hongyul67-cpu.github.io/digital-logic-master/gate-switch.html#assignment">디지털 논리 스위치 조합과 게이트</a>
+<a href="https://hongyul67-cpu.github.io/smart-factory-master/hazard-flow.html#assignment">스마트공장 포장 라인 위험 지점과 정보 흐름</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -89,6 +90,7 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <script>
 'use strict';
 const activities = new Map([
+  ["hazardflow",["스마트공장 포장 라인 위험 지점과 정보 흐름","채점 예시 · 작업 순서와 작업자·기계가 겹친 두 위험 지점을 시각·위치로 연결하면 2점, 장치를 센서·구동기로 구별해 설치 단계에 놓으면 2점, 상자 도착 뒤 신호 흐름을 시각과 방향으로 잇고 새 라인에 적용하면 2점입니다."]],
   ["commissioning",["자동화설비 시운전 기록 대조","채점 예시 · 공통 시간 기준과 역할 및 기록의 출처를 밝히면 2점, 같은 단계의 전환 시각과 누락값을 구별해 대조하면 2점, 확인된 사실과 아직 판단할 수 없는 원인을 구분하여 추가 점검을 인계하면 2점입니다."]],
   ["signalchain",["전자기계 센서에서 구동까지의 신호 사슬","채점 예시 · 입력·제어·출력·구동의 역할을 연결하면 2점, 마지막으로 확인한 단계와 미확인 구간을 기록에서 구별하면 2점, 끝단 센서에서 제어기로 돌아오는 피드백 경로를 바로잡으면 2점입니다."]],
   ["driveselect",["전자기계 현장 조건에 맞는 전달 요소","채점 예시 · 축 배치에 맞게 커플링·기어·벨트를 선택하면 2점, 맞물린 기어의 회전 방향과 잇수에 따른 회전수를 설명하면 2점, 거리와 속도비 변화에 맞춰 선택을 수정하면 2점입니다."]],
