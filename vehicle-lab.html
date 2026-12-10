@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전동차 탐구실 · 철도일반</title>
+<style>
+:root{--ink:#142e36;--muted:#46616a;--sea:#006c65;--sky:#e7f4ef;--line:#cbdad6;--paper:#f6f8f5;--amber:#f6b951;--night:#14383c;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b85d00;outline-offset:4px}button:disabled{cursor:default}button,a{touch-action:manipulation}button{color:inherit}
+header{background:var(--night);color:#f2fcf8;border-bottom:5px solid #87cab6}.shell{max-width:1110px;margin:auto;padding:0 28px}.mast{padding:26px 0 24px}.mast small{color:#b6ddd0;letter-spacing:.14em;font-weight:800}.mast h1{margin:.12em 0 0;font-size:clamp(2rem,5vw,3.5rem);line-height:1.2;letter-spacing:-.065em}.mast p{margin:8px 0 0;color:#d8e9e5}.nav{display:flex;gap:7px;margin:20px 0;flex-wrap:wrap}.nav button,.switch,.chip,.btn,.choice{border:1px solid var(--line);border-radius:9px;background:white;padding:9px 15px;min-height:44px;font-weight:700}.nav [aria-pressed=true],.btn.primary,.switch[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}main{padding-bottom:35px}section[hidden],[hidden]{display:none!important}h2{margin:0 0 4px;line-height:1.28;letter-spacing:-.045em;font-size:clamp(1.45rem,3vw,2.05rem)}h3{line-height:1.35;margin:0 0 8px}p{margin:6px 0 12px}.caption,.intro,.fine{color:var(--muted)}.intro{margin:0 0 16px}.box{border:1px solid var(--line);border-radius:17px;background:#fff;padding:22px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(255px,1fr);gap:15px}.drawing{background:#e5f1eb;padding:13px 15px 12px;border:1px solid #bfd6cb;border-radius:14px}.drawing svg{display:block;width:100%;height:auto}.caption{font-size:.85rem;margin:4px 0}.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.chip{padding:7px 5px;font-size:.9rem}.chip[aria-pressed=true]{background:#174e4d;color:#fff}.num{opacity:.76;margin-right:4px;font-variant-numeric:tabular-nums}.detail{display:flex;flex-direction:column;justify-content:space-between;background:#193e40;color:white;border-color:#193e40}.detail .fine{color:#c1dfd4}.detail h3{font-size:1.8rem;letter-spacing:-.04em}.detail blockquote{border-left:3px solid #eabe68;margin:18px 0 12px;padding-left:12px;color:#edf7ef}.detail .btn{color:var(--ink)}.tag{font-size:.8rem;font-weight:800;letter-spacing:.055em}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.space{margin-top:16px}.marker{cursor:pointer}.marker circle{fill:#fff;stroke:#174949;stroke-width:2}.marker text{fill:#174949;font-size:18px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}.marker.on circle{fill:#ffd37b;stroke:#703c00;stroke-width:3}.marker.on text{fill:#4b320c}.small{font-size:.88rem}.controls label{display:block;margin:12px 0 2px;font-weight:700}.controls output{float:right;color:var(--sea)}input[type=range]{width:100%;accent-color:var(--sea);height:32px}.stat{background:var(--sky);padding:14px;border-radius:10px}.stat strong{font-size:1.8rem;display:block}.bar{display:flex;height:24px;background:#ebefeb;border-radius:5px;overflow:hidden;margin:8px 0}.bar span{display:block}.coast{background:#bd721b}.brake{background:var(--sea)}.legend{font-size:.9rem;margin:6px 0 16px}.legend b{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px}.formulas{font-size:.93rem;border-top:1px solid var(--line);padding-top:12px}.choices{display:grid;gap:9px;margin:15px 0}.choice{text-align:left}.choice:disabled{color:var(--ink);opacity:1}.choice.ok{border:2px solid #007765;background:#def1e5}.choice.no{border:2px solid #a44731;background:#fff0e9}.feedback{margin:12px 0;padding:12px 15px;background:#eff5f1;border-radius:9px}.meter{height:7px;background:#dbe6df;border-radius:4px;margin:12px 0 20px;overflow:hidden}.meter i{display:block;height:100%;background:var(--sea)}.question{max-width:790px}.review{padding-left:1.5rem}.review li{margin:12px 0}.review small{color:var(--muted);display:block}.quizstat{font-size:2.2rem;font-weight:800;color:var(--sea)}.footer{margin-top:22px;color:var(--muted);font-size:.84rem}.btn:hover:not(:disabled),.chip:hover,.nav button:hover,.choice:hover:not(:disabled){box-shadow:0 2px 7px #14383c24}.focusTitle:focus{outline:0}
+@media(max-width:730px){.shell{padding:0 14px}.mast{padding:19px 0}.grid{grid-template-columns:1fr}.box{padding:16px}.parts{grid-template-columns:repeat(2,1fr)}.nav{gap:4px}.nav button{font-size:.9rem;padding:7px 10px}.drawing{padding:6px}}
+@media print{@page{size:A4;margin:16mm}body{background:white;font-size:11pt}.shell{max-width:none;padding:0}.nav,.footer,button,header small,header p,.meter,#submitArea{display:none!important}header,.detail{background:white;color:black;border:0}.mast{padding:0 0 10px}.mast h1{font-size:18pt}.grid{display:block}.box{border:0;padding:8px 0}.review li{break-inside:avoid}.choice{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="shell"><div class="mast"><small>철도일반 실습</small><h1>전동차 탐구실</h1><p>차량 한 량을 살펴보고, 멈출 때까지의 거리를 실험해 보세요.</p></div></div></header>
+<main class="shell">
+<nav class="nav" aria-label="활동 선택"><button data-tab="learn" aria-pressed="true">차량 탐색</button><button data-tab="lab" aria-pressed="false">제동 거리 실험</button><button data-tab="quiz" aria-pressed="false">미션 도전</button></nav>
+<section id="learn"><h2>이 장치는 어떤 일을 할까?</h2><p class="intro">차량 그림의 번호나 장치 이름을 눌러 위치와 역할을 짝지어 보세요.</p>
+<div class="grid"><div class="box"><div class="drawing">
+<svg viewBox="0 0 650 260" role="img" aria-label="전동차 옆모습 개념도. 위쪽은 집전장치, 중간은 차체, 아래쪽은 대차와 견인전동기 및 제동장치, 맨 끝은 연결장치. 아래 버튼으로 장치를 선택할 수 있습니다.">
+<defs><pattern id="ties" patternUnits="userSpaceOnUse" width="21" height="12"><path d="M5 0l-4 12" stroke="#6e8e80" stroke-width="4"/></pattern></defs>
+<path d="M10 32h630" stroke="#536a62" stroke-width="3"/><path d="M130 33h137m-75 2 43 22-44 28m9-50 45 22-44 28" fill="none" stroke="#294a48" stroke-width="4"/><path d="M150 85h102" stroke="#254540" stroke-width="6"/>
+<path d="M52 90h484q33 0 48 26l26 39v19H42v-66q0-18 10-18z" fill="#faf9ec" stroke="#294a48" stroke-width="4"/>
+<path d="M43 145h559l8 13H43z" fill="#00877e"/><path d="M51 167h549" stroke="#d3a14c" stroke-width="4"/>
+<g fill="#254957"><rect x="67" y="106" width="41" height="27" rx="4"/><rect x="175" y="106" width="54" height="27" rx="4"/><rect x="244" y="106" width="54" height="27" rx="4"/><rect x="315" y="106" width="54" height="27" rx="4"/><rect x="386" y="106" width="54" height="27" rx="4"/><path d="M534 102h9q16 0 25 16l12 18h-46z"/></g>
+<g fill="none" stroke="#6b8580" stroke-width="2"><path d="M120 165v-59h39v59m-20-58v57m317 1v-59h39v59m-20-58v57"/></g><g fill="#314846"><rect x="88" y="174" width="106" height="16" rx="5"/><rect x="442" y="174" width="106" height="16" rx="5"/><rect x="251" y="176" width="100" height="17" rx="4"/></g>
+<g fill="#324747" stroke="#203535" stroke-width="3"><circle cx="104" cy="190" r="14"/><circle cx="179" cy="190" r="14"/><circle cx="458" cy="190" r="14"/><circle cx="532" cy="190" r="14"/></g>
+<g fill="#c2d1c7"><circle cx="104" cy="190" r="6"/><circle cx="179" cy="190" r="6"/><circle cx="458" cy="190" r="6"/><circle cx="532" cy="190" r="6"/></g>
+<rect x="139" y="182" width="22" height="14" rx="6" fill="#cd9850"/><path d="M543 181q8 6 2 16" stroke="#c77453" fill="none" stroke-width="5"/><path d="M610 164h16v10h-16m10-12v14" fill="#476561" stroke="#294a48" stroke-width="3"/>
+<path d="M12 205h628" stroke="#496862" stroke-width="4"/><path d="M12 208h628v8H12z" fill="url(#ties)"/><g id="markers"></g></svg>
+<p class="caption">가공 전차선을 쓰는 전동차의 예시 배치</p></div><div class="parts" id="parts"></div></div>
+<article class="box detail"><div aria-live="polite"><span class="tag" id="partType"></span><h3 id="partName"></h3><p id="partRole"></p><blockquote id="partExample"></blockquote></div><div><p class="fine" id="visited"></p><button class="btn" id="nextPart">다음 장치</button></div></article></div></section>
+<section id="lab" hidden><h2>속도를 두 배로 높이면 얼마나 더 갈까?</h2><p class="intro">평탄한 선로에서 공주 중에는 등속, 제동력이 작용한 뒤에는 일정한 감속을 가정합니다. 수치는 원리를 비교하기 위한 가상 조건입니다.</p>
+<div class="grid"><div class="box"><div class="stat"><span>제동 거리 · 공주 거리와 실제동 거리의 합</span><strong id="total"></strong></div><div class="space"><b>현재 조건</b><div class="bar"><span class="coast" id="coastBar"></span><span class="brake" id="brakeBar"></span></div><p class="legend" id="distances"></p></div><div class="space" id="comparison" hidden><b>기준 실험</b><div class="bar"><span class="coast" id="baseCoast"></span><span class="brake" id="baseBrake"></span></div><p id="compText" class="legend"></p></div><button class="btn" id="pin">현재 값을 기준으로 저장</button><p class="small fine space">막대 두 줄은 같은 축척입니다. 조건을 하나씩 바꾸며 비교하세요.</p></div>
+<div class="box controls"><h3>실험 조건</h3><label for="speed">처음 속도 <output id="sp"></output></label><input type="range" id="speed" min="18" max="108" step="18" value="36">
+<label for="delay">공주시간 <output id="de"></output></label><input type="range" id="delay" min="0" max="5" step="1" value="2">
+<label for="decel">감속도의 크기 <output id="ac"></output></label><input type="range" id="decel" min="0.5" max="1.5" step="0.25" value="1">
+<p class="formulas">속도 <i>v</i>(m/s) = km/h 값 ÷ 3.6<br>공주 거리 = <i>v</i> × 공주시간<br>실제동 거리 = <i>v</i>² ÷ (2 × 감속도의 크기)</p><button class="btn" id="restore">초기 조건으로</button></div></div></section>
+<section id="quiz" hidden><div class="box question"><div id="brief"><h2>전동차 탐구 미션</h2><p>차량 장치와 제동 거리에서 8가지 상황을 해결하세요. 한 문제에 한 번 답하고, 놓친 개념은 마지막에 다시 볼 수 있습니다.</p><button class="btn primary" id="start">미션 시작</button></div>
+<div id="round" hidden><div class="row"><b id="position"></b><span class="fine" id="streak"></span></div><div class="meter"><i id="progress"></i></div><h2 class="focusTitle" id="prompt" tabindex="-1"></h2><div class="choices" id="choices"></div><div id="feedback" class="feedback" aria-live="polite" hidden></div><button class="btn primary" id="advance" hidden>다음 문제</button></div>
+<div id="finish" hidden><h2 class="focusTitle" id="resultTitle" tabindex="-1">미션 완료</h2><div id="summary" class="quizstat"></div><p id="reward"></p><h3>내 풀이</h3><ol id="review" class="review"></ol><div class="row" id="resultBtns"><button class="btn primary" id="again">다시 도전</button><button class="btn" id="print">결과 인쇄</button></div><div id="submitArea"></div></div></div></section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const parts = [
+ {name:'집전장치',type:'전원 공급',role:'지붕 위 팬터그래프가 전차선에 닿아 차량으로 전기를 받아들입니다.',example:'높이가 조금씩 달라지는 전차선에 어떤 부분이 닿아 있어야 할까요? 팬터그래프 맨 위의 집전판입니다.',point:[252,53,217,53]},
+ {name:'차체',type:'탑승 공간',role:'승객이 타고 운전실과 여러 기기가 자리하는 차량의 몸체입니다. 아래의 대차가 차체를 받칩니다.',example:'차량에 올라 좌석에 앉으면 내 무게는 차체를 거쳐 대차로 전달됩니다.',point:[319,64,325,92]},
+ {name:'대차',type:'주행과 지지',role:'차체 아래에서 하중을 받치고 차륜과 차축을 통해 레일을 따라 주행하도록 합니다.',example:'차체를 올려다보며 바퀴 두 쌍을 한 틀로 묶은 부분을 찾으면 대차를 볼 수 있습니다.',point:[84,234,112,183]},
+ {name:'견인전동기',type:'추진',role:'가속할 때 전기에너지를 회전 운동으로 바꿉니다. 이 회전력이 구동장치를 통해 동륜에 전달됩니다.',example:'팬터그래프가 전기를 받은 뒤 바퀴를 돌리는 힘을 만들어 내는 역할은 견인전동기가 맡습니다.',point:[206,235,150,189]},
+ {name:'제동장치',type:'감속',role:'열차에 제동력을 작용시켜 속도를 줄입니다. 그림은 차륜 부근 마찰 제동부의 위치를 예로 든 것입니다.',example:'디스크 마찰 제동에서는 패드와 디스크의 마찰로 운동에너지의 일부가 열로 바뀝니다. 회생 제동에서는 견인전동기가 발전기로 작용해 전기에너지를 회수합니다.',point:[502,234,545,190]},
+ {name:'연결장치',type:'차량 사이',role:'인접한 차량을 이어 주고, 한 차량이 다른 차량을 당기거나 미는 힘을 전달합니다.',example:'한 량의 앞이나 뒤에서 다음 차량과 맞물리는 부분이 연결기입니다.',point:[610,124,620,166]}
+];
+const seen = new Set();
+let selected=0;
+function showTab(id){
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===id)));
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function selectPart(i){
+ selected=i;seen.add(i);const p=parts[i];
+ $('partType').textContent=p.type;$('partName').textContent=p.name;$('partRole').textContent=p.role;$('partExample').textContent=p.example;
+ $('visited').textContent=seen.size+' / '+parts.length+'개 장치 탐색'+(seen.size===parts.length?' 완료':'');
+ document.querySelectorAll('.chip').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ document.querySelectorAll('.marker').forEach((m,k)=>m.classList.toggle('on',k===i));
+ $('nextPart').textContent=i===parts.length-1?'제동 거리 실험으로':'다음 장치';
+}
+parts.forEach((p,i)=>{
+ const b=document.createElement('button');b.className='chip';b.innerHTML='<span class="num">'+(i+1)+'</span>'+p.name;b.onclick=()=>selectPart(i);$('parts').append(b);
+ const [x,y,toX,toY]=p.point;
+ $('markers').insertAdjacentHTML('beforeend','<g class="marker" aria-hidden="true"><path d="M'+x+' '+y+' L'+toX+' '+toY+'" fill="none" stroke="#376659" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="13"/><text x="'+x+'" y="'+y+'">'+(i+1)+'</text></g>');
+ $('markers').lastElementChild.onclick=()=>selectPart(i);
+});
+$('nextPart').onclick=()=>selected===parts.length-1?showTab('lab'):selectPart(selected+1);
+selectPart(0);
+let baseline=null;
+function measure(){
+ const speed=Number($('speed').value),delay=Number($('delay').value),a=Number($('decel').value),v=speed/3.6;
+ const coast=v*delay,brake=v*v/(2*a);return {speed,delay,a,coast,brake,total:coast+brake};
+}
+const fmt=n=>Number(n.toFixed(1)).toLocaleString('ko-KR');
+function plot(){
+ const d=measure(),max=Math.max(d.total,baseline?baseline.total:0);
+ $('sp').textContent=d.speed+' km/h';$('de').textContent=d.delay+'초';$('ac').textContent=d.a+' m/s²';$('total').textContent=fmt(d.total)+' m';
+ $('distances').innerHTML='<b class="coast"></b>공주 '+fmt(d.coast)+' m　<b class="brake"></b>실제동 '+fmt(d.brake)+' m';
+ function widths(c,b,val){$(c).style.width=100*val.coast/max+'%';$(b).style.width=100*val.brake/max+'%';}
+ widths('coastBar','brakeBar',d);$('comparison').hidden=!baseline;
+ if(baseline){widths('baseCoast','baseBrake',baseline);const delta=d.total-baseline.total;
+ $('compText').textContent='기준 '+baseline.speed+' km/h · '+baseline.delay+'초 · '+baseline.a+' m/s² | 공주 '+fmt(baseline.coast)+' m + 실제동 '+fmt(baseline.brake)+' m = '+fmt(baseline.total)+' m. '+(delta===0?'현재와 같습니다.':'현재가 '+fmt(Math.abs(delta))+' m '+(delta>0?'더 깁니다.':'더 짧습니다.'));}
+}
+['speed','delay','decel'].forEach(id=>$(id).oninput=plot);
+$('pin').onclick=()=>{baseline=measure();plot()};
+$('restore').onclick=()=>{$('speed').value=36;$('delay').value=2;$('decel').value=1;baseline=null;plot()};
+plot();
+</script>
+<script>
+const missions=[
+ {q:'전차선에서 차량으로 전기가 들어오는 첫 접촉 지점을 찾고 있습니다. 어느 장치를 살펴볼까요?',o:['연결장치','집전장치','견인전동기'],a:1,e:'지붕 위 팬터그래프의 집전판이 가공 전차선과 접촉해 전기를 받습니다.'},
+ {q:'차체를 받치면서 차륜과 차축을 한 틀에 지지하는 장치는 무엇일까요?',o:['대차','차체','연결장치'],a:0,e:'대차는 차체의 하중을 받고 차륜과 차축을 지지해 차량이 선로를 따라가도록 합니다.'},
+ {q:'열차가 출발할 때 전기에너지를 바퀴에 전달할 회전력으로 바꾸는 장치는 무엇일까요?',o:['집전장치','연결장치','견인전동기'],a:2,e:'견인전동기가 회전력을 만들고 구동장치가 이를 동륜에 전달합니다.'},
+ {q:'두 차량 사이에서 앞 차량이 뒤 차량을 당기는 힘은 무엇을 통해 전달될까요?',o:['연결장치','집전장치','보조 전원 장치'],a:0,e:'맞물린 연결기가 이웃한 차량 사이의 당기는 힘과 미는 힘을 전달합니다.'},
+ {q:'감속 중 견인전동기가 발전기로 작용하고 전기에너지를 다시 활용합니다. 어떤 방식일까요?',o:['디스크 마찰 제동','회생 제동','답면 마찰 제동'],a:1,e:'회생 제동은 운동에너지를 전기에너지로 바꿔 회수합니다. 마찰 제동에서는 운동에너지가 주로 열로 바뀝니다.'},
+ {q:'가상 차량이 10 m/s로 달립니다. 제동력이 작용하기 전 2초 동안 같은 속도라면 공주 거리는 얼마일까요?',o:['5 m','12 m','20 m'],a:2,e:'공주 거리는 등속으로 이동한 거리이므로 10 m/s × 2 s = 20 m입니다.'},
+ {q:'같은 감속도로 멈출 때 처음 속도만 두 배가 되면, 제동력이 작용한 뒤의 실제동 거리는 몇 배가 될까요?',o:['2배','4배','8배'],a:1,e:'실제동 거리는 속도의 제곱에 비례합니다. 속도를 두 배로 하면 실제동 거리는 네 배입니다.'},
+ {q:'한 실험에서 공주 거리는 40 m, 실제동 거리는 200 m였습니다. 두 구간을 합친 제동 거리는 얼마일까요?',o:['240 m','160 m','200 m'],a:0,e:'제동을 지령한 때부터 멈출 때까지 순서대로 지난 거리이므로 40 + 200 = 240 m입니다.'}
+];
+let answers=[],index=0,combo=0,best=0,started=0;
+function startMission(){
+ answers=[];index=0;combo=0;best=0;started=Date.now();
+ $('brief').hidden=true;$('finish').hidden=true;$('round').hidden=false;
+ $('submitArea').replaceChildren();question();
+}
+function question(){
+ const m=missions[index];$('position').textContent=(index+1)+' / '+missions.length+'번 미션';
+ $('streak').textContent=combo?'연속 정답 '+combo+'개':'';$('progress').style.width=100*index/missions.length+'%';
+ $('prompt').textContent=m.q;$('choices').replaceChildren();$('advance').hidden=true;$('feedback').hidden=true;
+ m.o.forEach((option,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=option;b.onclick=()=>mark(i);$('choices').append(b)});
+ $('prompt').focus();
+}
+function mark(i){
+ if(answers.length>index)return;
+ const m=missions[index],correct=i===m.a;answers.push(i);combo=correct?combo+1:0;best=Math.max(best,combo);
+ Array.from($('choices').children).forEach((b,k)=>{b.disabled=true;if(k===m.a)b.classList.add('ok');else if(i===k)b.classList.add('no')});
+ $('feedback').textContent=(correct?'정답! ':'다시 짚어보기 · 정답은 '+m.o[m.a]+'입니다. ')+m.e;
+ $('feedback').hidden=false;$('streak').textContent='연속 정답 '+combo+'개';$('progress').style.width=100*(index+1)/missions.length+'%';
+ $('advance').textContent=index===missions.length-1?'내 결과 보기':'다음 문제';$('advance').hidden=false;
+}
+function finishMission(){
+ $('round').hidden=true;$('finish').hidden=false;
+ const correct=answers.filter((a,k)=>a===missions[k].a).length,score=Math.round(100*correct/missions.length);
+ $('summary').textContent=correct+' / '+missions.length+' 정답';
+ $('reward').textContent=(correct===missions.length?'탐구 배지 획득 · 차량 원리 해설가':correct>=5?'탐구 배지 획득 · 차량 탐구가':'탐구 배지 획득 · 첫 운행 완료')+' | 최고 연속 정답 '+best+'개';
+ $('review').replaceChildren();missions.forEach((m,k)=>{
+  const li=document.createElement('li'),line=document.createElement('strong'),desc=document.createElement('small');
+  line.textContent=(answers[k]===m.a?'정답 · ':'복습 · ')+m.q;
+  desc.textContent='내 답 '+m.o[answers[k]]+' / 정답 '+m.o[m.a]+' — '+m.e;
+  li.append(line,desc);$('review').append(li);
+ });
+ const result={score,correct,total:missions.length,wrong:missions.flatMap((m,k)=>answers[k]===m.a?[]:[(k+1)+'번 '+m.o[answers[k]]+' → '+m.o[m.a]]),durationSec:Math.round((Date.now()-started)/1000)};
+ if(window.ResultCollector)window.ResultCollector.attach($('submitArea'),()=>result,{mode:'철도일반 - 전동차 탐구 미션',extra:['차량 장치 기능','제동 거리 해석']});
+ $('resultTitle').focus();
+}
+$('start').onclick=startMission;$('again').onclick=startMission;
+$('advance').onclick=()=>{if(answers.length!==index+1)return;if(index===missions.length-1)finishMission();else{index++;question()}};
+$('print').onclick=()=>window.print();
+if(location.protocol==='https:'||location.protocol==='http:'){
+ for(const file of ['collector','reset']){
+  const s=document.createElement('script');s.src='https://hongyul67-cpu.github.io/links/'+file+'.js';
+  if(file==='collector')s.dataset.tool='철교안 마스터';document.body.append(s);
+ }
+}
+</script>
+</body></html>

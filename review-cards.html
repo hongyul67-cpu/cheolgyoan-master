@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>철교안 핵심 개념 카드</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2ef;color:#163536;font:18px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:860px;margin:auto;padding:28px 18px}header{border-top:7px solid #d99e51;background:#133c40;color:white;padding:22px;border-radius:12px}h1,h2,h3,p{margin:.35em 0}h1{font-size:clamp(28px,5vw,40px)}article,.panel{padding:18px;background:white;border:1px solid #cadad4;border-radius:12px;margin:12px 0}button,select{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid #386567}button{background:#175954;color:white;cursor:pointer;margin:5px 4px 0 0}.secondary{background:white;color:#214a48}button:focus-visible,select:focus-visible{outline:3px solid #bb7719}small{color:#446966}label{display:inline-block;margin:15px 8px 5px 0}#answer{padding:14px;border-left:4px solid #ddaa5b;background:#faf5e8}#learning{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}#learning article{margin:0}section{margin:16px 0}
+</style>
+<main><header>철도교통안전관리자<h1>철교안 핵심 개념 카드</h1></header>
+<section id="learn"><label>과목 <select id="subject"><option>전체</option></select></label>
+<button id="start"></button><p>개념을 읽은 뒤, 질문을 보고 자기 말로 설명해 보세요.</p><div id="learning"></div></section>
+<section id="practice" hidden class="panel"><small id="step"></small><h2 id="question" tabindex="-1"></h2><button id="flip">답 확인하기</button><div id="solution" hidden><p id="answer" aria-live="polite"></p><button id="again" class="secondary">다시 볼래요</button><button id="known">설명할 수 있어요</button></div></section>
+<section id="result" hidden class="panel"><h2 tabindex="-1">복습 결과</h2><p id="summary"></p><button id="retry">헷갈린 카드만 다시 보기</button></section>
+<button id="home" hidden class="secondary">개념 목록으로</button></main>
+<script>
+const cards=[
+ ['철도공학','레일에서 노반까지','자갈도상 궤도에서는 차륜 하중이 레일에서 침목으로, 이어서 자갈도상과 노반으로 전달된다. 레일은 차륜이 구르는 면을 제공하고 진행 방향을 안내한다.','자갈도상 궤도의 단면을 그린 뒤 레일·노반·침목·자갈도상을 하중이 전달되는 순서로 놓아 보자. 레일이 주행 중 하는 역할도 말해 보자.'],
+ ['철도공학','정거장과 대피선','도시철도건설규칙 제2조는 정거장 안 대피선과 반복운전선을 본선에 포함한다. 철도건설규칙에서 본선을 판별하는 기준은 열차 운행에 상시 사용할 목적으로 설치했는지다.','도시철도 정거장 안에서 뒤따르는 열차가 먼저 갈 수 있도록 쓰는 대피선은 본선에 포함될까? 적용한 규칙과 장소를 함께 말해 보자.'],
+ ['교통법규','노선 변경과 신청 기한','철도안전법 시행규칙 제2조 제2항에 따라 일반적인 안전관리체계 변경승인 신청은 변경된 운용·관리 개시 예정일 30일 전까지 한다. 제3조 제1항 제4호의 노선 신설·개량에 따른 변경은 90일 전까지다.','기존 운영자가 철도노선을 개량하여 안전관리체계 변경승인을 신청한다. 30일과 90일 중 어느 기한을 적용하고, 어느 날을 기준으로 거슬러 셀까?'],
+ ['교통법규','신규 안전관리체계 승인 신청','철도운영자등은 철도운용 또는 철도시설 관리 개시 예정일을 기준으로 90일 전까지 국토교통부장관에게 신규 승인신청서를 제출한다. 근거는 철도안전법 시행규칙 제2조 제1항이다.','신규 철도운영자가 안전관리체계 승인신청서를 준비한다. 무엇을 기준으로 기한을 세고, 누구에게 언제까지 제출할까?'],
+ ['교통법규','철도차량 형식승인검사','설계적합성검사, 합치성검사, 차량형식시험 순서다. 마지막 단계의 정확한 명칭에는 ‘시험’이 들어간다. 근거는 철도차량 형식승인·제작자승인·완성검사 시행지침 제8조다.','설계적합성검사를 거쳐 합치성검사까지 마쳤다. 철도차량 형식승인검사의 다음 단계는 무엇일까?'],
+ ['교통법규','면허 유효기간과 갱신','운전면허 유효기간은 10년이다. 갱신을 받지 않아 효력이 정지된 사람에게 적용되는 철도안전법 제19조 제5항의 기간은 시행령 제19조에서 6개월로 정한다.','철도차량 운전면허에서 10년과 6개월은 각각 무엇을 가리킬까? 두 번째 기간이 적용되는 사람의 상태까지 말해 보자.'],
+ ['교통법규','여객출입 금지장소','철도안전법 시행규칙 제79조가 정한 네 곳은 운전실, 기관실, 발전실, 방송실이다.','철도안전법 시행규칙 제79조에 나온 여객출입 금지장소 네 곳을 정식 명칭으로 말해 보자.'],
+ ['열차운전','도시철도의 단선 대용폐색','도시철도운전규칙 제55조에 따르면 대용폐색방식으로 단선운전을 하는 경우에는 지도통신식을 적용한다.','도시철도에서 대용폐색방식을 적용해 단선운전을 한다. 제55조에서 이 조건에 해당하는 방식의 명칭은 무엇인가?'],
+ ['철도공학','정류자와 브러시','직류발전기에서 정류자는 회전자와 함께 돌며 코일과 외부 회로의 접속을 주기적으로 바꾼다. 브러시는 정류자에 접촉해 외부 회로와 전류를 주고받는다.','직류발전기에서 회전자와 함께 돌면서 접속을 바꾸는 부품과, 여기에 접촉하는 부품을 각각 말해 보자.'],
+ ['철도공학','극수와 동기속도','교류 전동기의 회전자계 속도는 주파수가 같으면 극수에 반비례한다. 60 Hz에서 4극은 분당 1,800회전, 8극은 분당 900회전이다. 유도전동기의 실제 회전자 속도는 부하에 따라 동기속도와 차이가 난다.','60 Hz인 4극과 8극 유도전동기의 회전자계 중 어느 쪽이 더 빠를까? 극수가 두 배가 되면 동기속도는 어떻게 될까?'],
+ ['교통안전관리론','욕조곡선','가로축은 사용 시간, 세로축은 고장률이다. 전형적인 모형에서 고장률은 초기에는 감소하고, 안정기에는 대체로 일정하며, 마모기에는 증가한다.','같은 시기에 설치한 부품 집단의 고장률이 하락하다가 한동안 일정했고, 오래 사용하자 다시 올랐다. 세 구간의 순서와 그래프의 세로축을 설명해 보자.'],
+ ['교통안전관리론','가용성','필요할 때 설비가 기능할 수 있는 정도다. 간단한 관찰 기록에서는 가동 가능 시간을 전체 관찰 시간으로 나누어 비교한다. 예시에서는 각각 98%와 92%이므로 2시간 멈춘 쪽이 높다.','두 설비를 각각 100시간 관찰했다. 같은 횟수로 고장 났지만 한쪽은 총 2시간, 다른 쪽은 8시간 멈췄다. 어느 쪽의 관찰 가용성이 높을까? 왜 그럴까?'],
+ ['철도공학','전차선의 신축량','자유롭게 늘어날 때 길이 변화는 선팽창계수 × 처음 길이 × 온도 변화다. 같은 재료와 온도 변화에서 길이가 두 배면 변화량도 두 배다. 예시의 답은 2.4 mm다. 실제 전차선에서는 온도에 따른 길이 변화와 장력을 함께 고려한다.','모형 전선 10 m가 온도 상승으로 자유롭게 1.2 mm 늘어났다. 같은 재료의 20 m 전선이 같은 온도 변화를 겪으면 얼마나 늘어날까?'],
+ ['교통안전관리론','관리의 통제','점검 결과를 계획과 비교하고 차이가 생긴 이유를 찾아 조치한다. 조치 후에는 실제로 개선되었는지 다시 확인한다.','차량 점검 교육을 전원 이수하도록 계획했는데 일부가 빠졌다. 관리의 통제 단계에서는 어떤 일을 할까?'],
+ ['교통안전관리론','안전관리의 목표','사고 가능성과 피해를 줄이는 것이 목표다. 교육 횟수나 점검 건수는 그 목표를 위해 수행한 활동을 나타낸다.','점검 횟수는 늘었지만 같은 위험이 계속 발견된다. 활동 횟수 외에 무엇을 확인해야 할까?'],
+ ['교통안전관리론','안전관리조직','현장 위험을 발견한 사람이 보고하고, 담당자가 개선을 맡고, 결과가 다시 현장에 전달되도록 역할을 정한다.','서로 다른 두 반이 같은 위험을 발견했는데 아무도 개선하지 않았다. 조직에서 어떤 역할을 분명히 해야 할까?'],
+ ['철도공학','선로용량','정해진 운행 조건에서 일정 시간 동안 한 선로 구간을 통과시킬 수 있는 열차 수다. 열차 간격과 속도가 다른 열차의 혼용 등이 영향을 준다.','한 편성의 좌석을 늘리면 한 시간에 통과할 수 있는 열차 수도 자동으로 늘어날까? 두 수량의 차이를 설명해 보자.'],
+ ['철도공학','궤도 복진','레일이 침목에 대해 선로의 길이 방향으로 조금씩 이동하는 현상이다.','점검 기준 표시를 대조했더니 레일이 침목에 대해 길이 방향으로 밀렸다. 무엇을 관찰한 것일까?'],
+ ['철도공학','레일 이음매','레일 끝과 다음 레일 끝을 잇는 부분이다. 이음매가 침목 바로 위에 있는지 침목 사이에 있는지로 지지 방식을 구별할 수 있다.','두 이음매의 지지 방식을 비교할 때 이음매와 어떤 부재의 위치를 함께 봐야 할까?'],
+ ['철도공학','팬터그래프 이선','주행 중 집전판과 전차선의 접촉이 일시적으로 떨어지는 현상이다. 안정적인 집전은 두 부분의 접촉에 달려 있다.','전동차가 달릴 때 집전판이 잠깐 전차선에서 떨어졌다. 어느 두 부분 사이에서 무슨 현상이 생긴 것일까?'],
+ ['철도공학','마찰 제동','디스크 제동에서는 패드가 회전하는 디스크를 눌러 마찰을 만든다. 운동에너지의 일부가 열로 바뀐다.','제동 뒤 디스크가 따뜻해졌다. 어떤 두 부분이 접촉했고 에너지는 어떻게 바뀌었을까?'],
+ ['철도공학','사행동','철도차량의 윤축 등이 주행하면서 좌우로 번갈아 흔들리는 운동이다. 궤도 복진과 비교할 때에는 무엇이 어느 방향으로 움직이는지 본다.','레일이 길이 방향으로 밀리는 현상과 주행 중 윤축이 좌우로 흔들리는 운동을 각각 무엇이라고 할까?'],
+ ['열차운전','견인정수','주어진 선로 조건에서 기관차가 견인할 수 있도록 정한 열차 하중의 기준이다. 견인력은 힘이고 견인정수는 견인할 하중에 관한 기준이다.','같은 기관차라도 평탄한 구간과 오르막 구간에서 끌 수 있는 하중은 달라진다. 이 하중의 기준과 견인력은 어떻게 다를까?'],
+ ['교통법규','안전관리체계','철도 운영의 안전을 관리하는 조직·인력·절차 등을 묶어 보는 개념이다.','안전관리체계를 설명할 때 시설이나 장비 외에 어떤 요소를 들어야 할까?'],
+ ['교통법규','운전면허','운전할 사람의 자격을 다룬다. 차량 자체의 설계와 성능을 다루는 차량 형식승인과 대상이 다르다.','운전면허와 철도차량 형식승인은 각각 무엇을 대상으로 할까?'],
+ ['교통법규','안전점검','점검에 관한 조문을 읽을 때에는 누가, 무엇을 대상으로, 어떤 위험요인을 살피는지 구분한다.','안전점검에 관한 조문을 세 칸으로 요약한다면 각 칸에 무엇을 적을까?'],
+ ['교통안전관리론','피로','피로가 누적되면 주의 유지가 어려워진다. 개인의 휴식과 조직의 근무 일정 관리를 함께 생각한다.','야간 근무 뒤 집중력이 떨어졌다. 개인과 조직이 취할 수 있는 조치를 하나씩 말해 보자.'],
+ ['교통안전관리론','동체시력','움직이는 대상을 눈으로 구별하는 능력이다. 고정된 시력표의 글자를 읽는 상황과 구분한다.','고정된 표지의 글자를 읽는 것과 움직이는 표적을 구별하는 것은 어떻게 다를까?'],
+ ['철도공학','유효장','인접 선로의 차량 통행에 지장을 주지 않고 열차를 정차시킬 수 있는 선로의 길이다.','역에서 열차 한 편성을 세울 수 있는지 검토할 때 유효장과 제동거리 중 무엇을 봐야 할까? 그 이유는?'],
+ ['철도공학','피뢰기','낙뢰 등에 따른 이상전압으로부터 전기기기를 보호한다. 전차선에서 전력을 받아들이는 장치는 팬터그래프다.','피뢰기와 팬터그래프는 전기를 다룬다는 공통점이 있다. 두 장치의 역할은 어떻게 다른가?'],
+ ['철도공학','관절대차','서로 이웃한 두 차체의 끝을 하나의 대차가 함께 받친다.','차체 두 개가 만나는 곳에 관절대차 하나를 그렸다면, 그 대차는 어느 차체를 받치고 있을까?'],
+ ['열차운전','폐색','열차 사이의 안전 간격을 확보하기 위해 선로를 구간으로 나누고 열차의 진입을 관리한다.','선로를 폐색 구간으로 나누어 열차의 진입을 관리하는 목적은 무엇일까?'],
+ ['열차운전','견인력','차량을 끄는 힘이다. 같은 전동기 토크와 회전속도에서 감속비를 키우면 출력축 회전속도는 낮아지고 토크는 커진다.','손실을 무시하고 전동기 입력 조건을 같게 놓자. 감속비를 키우면 출력축의 회전속도와 토크는 어떻게 바뀔까?']
+];
+const el=id=>document.getElementById(id);
+const make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+for(const s of new Set(cards.map(card=>card[0])))el('subject').append(make('option',s));
+let selected=[],deck=[],missed=[],position=0;
+function learn(){
+ el('learn').hidden=false;el('home').hidden=el('practice').hidden=el('result').hidden=true;
+ selected=cards.filter(c=>el('subject').value==='전체'||c[0]===el('subject').value);
+ el('learning').replaceChildren();el('start').textContent=selected.length+'장 연습하기';
+ for(const [s,t,a] of selected){const card=make('article','');card.append(make('small',s),make('h3',t),make('p',a));el('learning').append(card)}
+}
+function promptCard(){
+ const [s,,a,q]=deck[position];
+ el('step').textContent=s+' · '+(position+1)+' / '+deck.length;
+ el('question').textContent=q;el('answer').textContent=a;
+ el('solution').hidden=true;el('flip').hidden=false;el('question').focus();
+}
+function begin(list){
+ deck=[...list];missed=[];position=0;
+ el('learn').hidden=el('result').hidden=true;el('practice').hidden=el('home').hidden=false;promptCard();
+}
+function mark(repeat){
+ if(el('solution').hidden)return;
+ if(repeat)missed.push(deck[position]);
+ if(++position<deck.length){promptCard();return}
+ el('practice').hidden=true;el('result').hidden=false;
+ el('summary').textContent=deck.length+'장 중 '+(deck.length-missed.length)+'장을 스스로 설명했습니다. 다시 볼 카드 '+missed.length+'장.';
+ el('retry').hidden=!missed.length;el('result').querySelector('h2').focus();
+}
+el('subject').onchange=learn;el('start').onclick=()=>begin(selected);
+el('flip').onclick=()=>{el('flip').hidden=true;el('solution').hidden=false;el('again').focus()};
+el('again').onclick=()=>mark(true);el('known').onclick=()=>mark(false);
+el('retry').onclick=()=>begin(missed);el('home').onclick=()=>{learn();el('subject').focus()};learn();
+</script></html>
