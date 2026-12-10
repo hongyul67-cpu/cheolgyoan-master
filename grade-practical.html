@@ -33,6 +33,9 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/sinjaesaeng-master/solar-flow.html#assignment">태양광 발전의 에너지 흐름</a>
+<a href="https://hongyul67-cpu.github.io/sinjaesaeng-master/site-compare.html#assignment">설치 후보의 조건과 발전 기록</a>
+<a href="https://hongyul67-cpu.github.io/sinjaesaeng-master/output-review.html#assignment">발전 일지 점검과 판단 정정</a>
 <a href="https://hongyul67-cpu.github.io/semicon-practical-master/datum-read.html#assignment">반도체 조립 도면의 기준면과 치수</a>
 <a href="https://hongyul67-cpu.github.io/hvac-master/airflow-map.html#assignment">공조 설비 역할과 공기 경로</a>
 <a href="https://hongyul67-cpu.github.io/gongjo-master/refrigerant-path.html#assignment">냉동 계통도와 구간별 상태 변화</a>
@@ -119,6 +122,9 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["solarflow",["태양광 발전의 에너지 흐름","채점 예시 · 장치별 에너지 입출력·직류와 교류 경로를 표시하면 2점, 같은 시각의 kW와 kWh 기록을 해석하면 2점, 두 구간 변화량을 근거로 계통 설명을 보완하면 2점입니다."]],
+  ["sitecompare",["설치 후보의 조건과 발전 기록","채점 예시 · 같게 둔 조건과 바꾼 조건을 구별해 음영 자료를 대조하면 2점, 방향과 경사 사례에서 최고 출력·하루 발전량·자료 한계를 밝히면 2점, 두 기록을 근거로 후보를 선택하고 반론을 검토하면 2점입니다."]],
+  ["outputreview",["발전 일지 점검과 판단 정정","채점 예시 · 가상 일지에서 일부·전체 하락을 같은 시각의 날씨와 대조하면 2점, 장면 시각과 단위를 맞춰 오답을 정정하면 2점, 새 사례의 두 관찰값으로 첫 확인 항목을 고르고 대안 가설과 남은 질문을 설명하면 2점입니다."]],
   ["devicechoice",["전기기능사 기기와 설비 사례의 선택 근거", "채점 예시 · 전동기·발전기의 입력·출력 에너지와 변압기 명판의 권수비·정격전류를 대조하면 2점, 부하 조건과 이상 현상에 맞는 전동기·보호장치를 특성 근거와 함께 고르면 2점, 틀린 보기의 바뀐 조건을 찾아 고치고 기기의 기능과 계산·판단 조건을 나누어 설명하면 2점입니다."]],
   ["datumread",["반도체 조립 도면의 기준면과 치수","채점 예시 · 부품과 기준면을 표시하고 두 보기에서 같은 면을 연결하면 2점, 기준면 치수와 인접 치수의 양 끝·수치·단위를 구별하면 2점, 두 표시의 차이를 치수 보조선으로 추적해 수정 근거를 설명하면 2점입니다."]],
   ["airflowmap",["공조 설비 역할과 공기 경로","채점 예시 · 외기와 되돌아온 공기의 혼합점부터 실내까지 순서를 연결하면 2점, 필터·열교환기·송풍기의 역할과 냉난방의 열 이동 방향을 설명하면 2점, 두 외기 비율에서 외기·재순환 풍량을 계산하고 공통 공급 경로를 표시하면 2점입니다."]],
