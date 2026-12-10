@@ -33,6 +33,7 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/machine-element-master/joint-select.html#assignment">기계요소설계 체결 요소 선택도</a>
 <a href="https://hongyul67-cpu.github.io/cad-3d-master/design-intent.html#assignment">CAD·3D모델링 치수와 구속으로 입체 형상 만들기</a>
 <a href="https://hongyul67-cpu.github.io/metal-materials-master/specimen-clues.html#assignment">금속재료시험 시편의 특징을 관찰해 재료 구별하기</a>
 <a href="https://hongyul67-cpu.github.io/metal-materials-master/grain-view.html#assignment">금속재료시험 현미경 배율과 조직 특징 읽기</a>
@@ -144,6 +145,7 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["jointselect",["기계요소설계 체결 요소 선택도","채점 예시 · A~E 결합부의 하중을 회전력(비틀림)·전단·축 방향 인장/압축·위치 결정으로 바르게 나누고 정비 기록으로 분해 여부를 가르면 2점, 초안의 A 코터를 묻힘 키(평행 키)로·D 분할 핀을 평행 핀으로 고치고 진동받는 B에 스프링 와셔나 로크 너트를 더하면 2점, A~E 요소와 근거를 한 줄씩 적은 선택도를 짝 검토와 대조해 수정 지시로 쓰면 2점(C는 코터나 나사, E는 리벳이나 용접도 인정)입니다."]],
   ["designintent",["CAD·3D모델링 치수와 구속으로 입체 형상 만들기","채점 예시 · B의 원점·대칭 구속과 A의 왼쪽 모서리 기준 치수를 구별하고 폭 100에서 A의 φ20이 가운데보다 10 왼쪽·오른쪽 φ8이 가장자리에서 30, B는 가운데·양쪽 10임을 숫자로 예측 2점, 필렛 순서·대칭 복사·블라인드 12와 관통이 두께 16·φ9 변경에 주는 영향을 부모·자식 관계와 피처 번호로 비교 2점, A 고침 순서(70 삭제→대칭, 블라인드→관통, 필렛 맨 아래)와 자기 모델 파일의 피처 순서표·변경 1~3 실제 결과·짝 검토를 피처·변경·차이로 기록 2점입니다."]],
   ["specimenclues",["금속재료시험 시편의 특징을 관찰해 재료 구별하기","채점 예시 · 시편 번호별 외관 흔적을 확인하면 2점, 두 기록의 유선과 파열을 기준편과 대조하면 2점, 가려진 기록의 한계와 추가 확인 방법을 짝의 설명에 반영하면 2점입니다."]],
   ["grainview",["금속재료시험 현미경 배율과 조직 특징 읽기","채점 예시 · 눈금 막대로 두 시야의 폭과 배율 관계를 설명하면 2점, 위치와 배율을 표시해 경계와 반복 특징을 기록하면 2점, 같은 위치에서 짝의 관찰과 대조해 지지·수정 근거를 제시하면 2점입니다."]],
