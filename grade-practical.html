@@ -33,6 +33,10 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/domyeon-master/title-block.html#assignment">기초 제도 표제란에서 작업 도면 고르기</a>
+<a href="https://hongyul67-cpu.github.io/domyeon-master/dimension-ends.html#assignment">기초 제도 치수의 두 끝과 보조기호 읽기</a>
+<a href="https://hongyul67-cpu.github.io/domyeon-master/gear-route.html#assignment">기초 제도 축과 기어의 회전 경로 비교</a>
+<a href="https://hongyul67-cpu.github.io/domyeon-master/part-directive.html#assignment">기초 제도 새 부품도의 가공 지시 검토</a>
 <a href="https://hongyul67-cpu.github.io/gas-craftsman-master/equipment-label.html#assignment">장치 기능과 안전 표시</a>
 <a href="https://hongyul67-cpu.github.io/gas-craftsman-cbt/property-table.html#assignment">가스 물성표와 비교 조건</a>
 <a href="https://hongyul67-cpu.github.io/sinjaesaeng-master/solar-flow.html#assignment">태양광 발전의 에너지 흐름</a>
@@ -124,6 +128,10 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["titleblock",["기초 제도 표제란에서 작업 도면 고르기","채점 예시 · 작업 지시의 품명·도번·개정을 읽으면 2점, 일치하는 도면과 척도를 정확히 고르면 2점, 제외한 도면의 차이와 작업에 미칠 영향을 수치와 함께 설명하면 2점입니다."]],
+  ["dimends",["기초 제도 치수의 두 끝과 보조기호 읽기","채점 예시 · 두 위치 치수의 양 끝을 기준면·중심과 연결하면 2점, 지름과 반지름을 대상 형상·수치·단위로 구별하면 2점, 검토본의 중복과 누락을 찾아 수정 지시에 반영하면 2점입니다."]],
+  ["gearroute",["기초 제도 축과 기어의 회전 경로 비교","채점 예시 · 같은 관찰 방향에서 입력·기어·출력축의 경로를 이으면 2점, 두 배치의 방향을 각 맞물림 수로 설명하면 2점, 입력을 반대로 바꾼 새 배치의 방향을 근거와 함께 예측하면 2점입니다."]],
+  ["partnote",["기초 제도 새 부품도의 가공 지시 검토","채점 예시 · 표제란·척도와 실제 형상 치수를 구별하면 2점, 첫 초안의 수치와 위치를 도면 근거로 수정하면 2점, 새 부품의 외형·구멍·기준면 위치를 독립 지시로 작성하면 2점입니다."]],
   ["gaslabel",["장치 기능과 안전 표시","채점 예시 · 사진과 명판에서 장치 기능·식별 및 미확인 항목 구분 2점, 시각·단위가 있는 계측값과 계측 구간 대응 2점, 표지 대상 구별과 불명확한 표지의 확인 요청 2점입니다."]],
   ["gastable",["가스 물성표와 비교 조건","채점 예시 · 물질·상태·온도·압력·밀도 단위 판독 2점, 같은 조건의 두 행에서 밀도 차이와 상태 비교의 한계 설명 2점, 주의 표시의 공통·추가 특성과 짝 설명 수정 2점입니다."]],
   ["solarflow",["태양광 발전의 에너지 흐름","채점 예시 · 장치별 에너지 입출력·직류와 교류 경로를 표시하면 2점, 같은 시각의 kW와 kWh 기록을 해석하면 2점, 두 구간 변화량을 근거로 계통 설명을 보완하면 2점입니다."]],
