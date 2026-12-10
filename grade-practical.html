@@ -33,6 +33,9 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/aircraft-airframe-master/inspection-talk.html#assignment">항공기 기체정비 · 검사 메모와 구술 인계</a>
+<a href="https://hongyul67-cpu.github.io/aircraft-airframe-master/rivet-tube.html#assignment">항공기 기체정비 · 리벳·배관 측정 기록</a>
+<a href="https://hongyul67-cpu.github.io/aircraft-airframe-master/drawing-link.html#assignment">항공기 기체정비 · 요구서와 도면 대응</a>
 <a href="https://hongyul67-cpu.github.io/drone-master/flight-evidence.html#assignment">드론 제작 · 시험 장면 기록과 실습 보고서</a>
 <a href="https://hongyul67-cpu.github.io/drone-master/gimbal-motion.html#assignment">드론 제작 · 카메라 짐벌 축과 보정 범위</a>
 <a href="https://hongyul67-cpu.github.io/gongeop-ilban-master/career-plan.html#assignment">공업 일반 · 역량별 경력 계획</a>
@@ -178,6 +181,9 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["airhandover",["항공기 기체정비 · 검사 메모와 구술 인계","채점 예시 · 메모 ①~⑥을 관찰값·판정·근거 없는 말·미확인으로 나누고 ③을 값 1.2 mm, 기준 1.6~2.4 mm, 기준 밖으로 나누어 쓰면 2점, R1은 기준 안, R3과 배관은 기준 밖으로 벗어난 양까지 쓰고 R2는 다시 확인, R4·R5는 자리와 함께 미확인으로 남기면 2점, 작업 식별·측정 위치·결과 순으로 말하고 모호한 대답 세 개를 위치·값·단위로 고치며 보고문에 사실·근거·추가 점검 위치를 모두 넣으면 2점입니다."]],
+  ["rivettube",["항공기 기체정비 · 리벳·배관 측정 기록","채점 예시 · 머리·벅테일·맞닿은 면을 구별하고 R1~R3의 모양과 지름·높이를 기준과 비교해 R3이 벗어난 양과 R2의 확인 요청을 쓰면 2점, 점 1~6으로 직선부 3개와 굽힘부 2개를 나누고 150은 중심선까지, 155는 바깥면까지임을 밝히면 2점, 자의 값 36 mm와 155 mm를 위치·단위와 함께 적어 R1 중심 40 mm를 구하고 두 기록의 차이를 반지름 5 mm와 측정 위치로 설명하며 다시 잴 점을 표시하면 2점입니다."]],
+  ["airdrawing",["항공기 기체정비 · 요구서와 도면 대응","채점 예시 · 요구를 재료·치수·상태·수량으로 나누고 돌려 놓은 사진의 가~라를 품번 또는 기준변과 거리로 도면에 대응시키면 2점, 판재와 체결재의 재료 표시를 그대로 옮기고 둘째 열 60과 윗줄 60을 포함한 위치를 A·B 기준으로 정리하면 2점, 리벳 하나의 재료·치수·허용 범위를 한 줄로 쓰고 리벳 수량 8과 6의 차이, 비어 있는 구멍 지름을 자리가 드러나는 질문으로 쓰면 2점입니다."]],
   ["dronereport",["드론 제작 · 시험 장면 기록과 실습 보고서","채점 예시 · 선생님만 하는 일 ①③⑤와 학생 관찰 ②④⑥을 나누고 기체·영상·기준점과 함께 높이 0·0.8·1.0·1.0 m, 오른쪽 0·0.1·0.2·0.4 m를 읽으면 2점, 같은 시각끼리 차이를 구해 확인된 상황과 모르는 원인을 나누고 팀원의 0.2 m 차이를 기준점, 반대 방향을 촬영 방향으로 바로잡으면 2점, 근거가 있는 변경을 하나만 제안하고 그대로 둘 조건과 다시 볼 값을 정하며 가상 시험과 시연의 출처를 나누어 밝히면 2점입니다."]],
   ["gimbalmotion",["드론 제작 · 카메라 짐벌 축과 보정 범위","채점 예시 · ㉠ 롤축과 ㉡ 피치축의 뻗은 방향, 점으로 보이는 그림, 카메라가 기우는 방향을 짝지어 쓰면 2점, 고정 부품과 도는 부품을 나누고 22 mm와 비교해 닿을 수 있는 모서리 가·나를 찾으면 2점, 축 각도 −10·−20·−25·−20°를 구하고 앞으로 20°에서는 5°가 남고 뒤로 20°에서는 수평인 까닭을 범위로 설명하며 고칠 치수를 제안하면 2점입니다."]],
   ["careerplan",["공업 일반 · 역량별 경력 계획","채점 예시 · 관심 직무 두 개를 하는 일로 설명하고 공통 역량과 다른 역량을 나누면 2점, 실습 경험을 한 일·도구·수량·결과물로 바꾸어 역량의 근거로 쓰고 근거가 부족한 역량 하나를 까닭과 함께 고르면 2점, 다음 학기 활동·결과 증거·날짜와 확인할 사람이 있는 계획을 쓰고 짝의 질문을 받아 보완하면 2점(어떤 직무를 골랐는지는 점수에 넣지 않음)입니다."]],
