@@ -65,7 +65,12 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <a href="https://hongyul67-cpu.github.io/sequence-master/interlock.html#assignment">시퀀스 인터록과 금지 상태</a>
 <a href="https://hongyul67-cpu.github.io/manual-assembly-master/fit-check.html#assignment">기계수동조립 공차와 끼워맞춤</a>
 <a href="https://hongyul67-cpu.github.io/metal-materials-master/tensile-impact.html#assignment">금속재료시험 인장과 충격 시험 비교</a>
-<a href="https://hongyul67-cpu.github.io/capstone-master/prototype-test.html#assignment">캡스톤 시제품 시험과 개선</a></nav>
+<a href="https://hongyul67-cpu.github.io/capstone-master/prototype-test.html#assignment">캡스톤 시제품 시험과 개선</a>
+<a href="https://hongyul67-cpu.github.io/smart-factory-master/actuator-check.html#assignment">스마트공장 모터와 공압 실린더 동작 검증</a>
+<a href="https://hongyul67-cpu.github.io/automation-plc-exam/transition-sheet.html#assignment">자동화설비 공정순서도와 전환 조건</a>
+<a href="https://hongyul67-cpu.github.io/domyeon-master/line-priority.html#assignment">기초 제도 겹친 선의 우선순위</a>
+<a href="https://hongyul67-cpu.github.io/metal-materials-master/service-damage.html#assignment">금속재료시험 피로·크리프·마모 판별</a>
+<a href="https://hongyul67-cpu.github.io/capstone-master/ai-evidence.html#assignment">캡스톤 AI 제안 검토와 발표 근거</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -78,6 +83,11 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <script>
 'use strict';
 const activities = new Map([
+  ["actuator",["스마트공장 모터와 공압 실린더 동작 검증","채점 예시 · 모터와 실린더의 첫 동작 예상과 관찰을 비교하면 2점, 정상·지연 기록에서 도착 입력 시각과 후속 동작 시각을 대조하면 2점, 처음 달라진 시점과 대기 이유를 설명하면 2점입니다."]],
+  ["transition",["자동화설비 공정순서도와 전환 조건","채점 예시 · 순서도의 각 단계와 구동 출력을 연결하면 2점, 다음 단계에 필요한 입력과 감지 전후 상태를 구분하면 2점, 입력 지연 시 어느 단계에서 기다리고 무엇을 근거로 재개하는지 설명하면 2점입니다."]],
+  ["linepriority",["기초 제도 겹친 선의 우선순위","채점 예시 · 외형선·숨은선·중심선을 해당 형상과 연결하면 2점, 두 구간에서 겹치는 선과 우선할 선을 판단하면 2점, 잘못된 구간의 선 모양을 고치고 용도로 이유를 설명하면 2점입니다."]],
+  ["damage",["금속재료시험 피로·크리프·마모 판별","채점 예시 · 반복 하중과 고온 지속 하중의 이력으로 피로와 크리프를 구분하면 2점, 접촉면의 흔적 위치와 비교 자료로 마모를 판단하면 2점, 세 사례에 알맞은 시험과 관찰 항목을 연결하면 2점입니다."]],
+  ["aievidence",["캡스톤 AI 제안 검토와 발표 근거","채점 예시 · AI 지적의 채택·기각을 시험 조건과 횟수로 설명하면 2점, 발표의 주장별 시험 근거와 적용 한계를 제시하면 2점, AI 제안·팀 결정·본인이 확인한 증거를 구분하면 2점입니다."]],
   ["iocheck",["스마트공장 입력과 PLC 출력 대응표","채점 예시 · 네 신호를 입력·출력 주소와 대응하면 2점, 명령 시각과 완료 입력 시각으로 대기 구간을 찾으면 2점, 두 신호를 근거로 완료 판단을 설명하면 2점입니다."]],
   ["interlock",["시퀀스 인터록과 금지 상태","채점 예시 · 허용·금지 출력 조합과 상대 코일의 b접점을 대응하면 2점, 운전 중 반대 요청과 정지 후 반대 요청을 기록으로 구별하면 2점, 새 사례에서 금지할 조합과 자기유지·차단 접점의 역할을 설명하면 2점입니다."]],
   ["fitcheck",["기계수동조립 공차와 끼워맞춤","채점 예시 · 축·구멍 허용 범위와 측정값의 합격 여부를 판단하면 2점, 한계 치수에서 최소·최대 틈새를 구해 용도와 연결하면 2점, 조립 전후 관찰과 재확인 위치·방법을 제시하면 2점입니다."]],
