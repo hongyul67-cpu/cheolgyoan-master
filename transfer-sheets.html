@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>환승 설계실 · 인쇄 학습지</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f1;color:#152b31;font:16px/1.45 system-ui,"맑은 고딕",sans-serif}
+nav,article{max-width:790px;margin:16px auto;padding:22px;background:white}
+nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav a{color:#145f59;text-underline-offset:3px}button{font:inherit;border:1px solid #205d58;background:white;border-radius:6px;color:#194c48;padding:7px 12px;cursor:pointer}
+article{border-top:5px solid #205d58;scroll-margin-top:10px}h1,h2,h3,p{margin:0}h1{font-size:1.25rem}h2{font-size:1.65rem}h3{font-size:1.08rem;margin:16px 0 6px}
+.identity{display:flex;justify-content:flex-end;gap:18px;margin:12px 0}.identity span{white-space:nowrap}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #77878a;padding:6px 3px;text-align:center}th{background:#edf4f2}thead th{font-size:.87em}caption{text-align:left;font-weight:700;padding:10px 0 4px}
+.question{margin-top:12px;border:1px solid #849392;padding:10px}.question b{display:block;margin-bottom:8px}.line{display:block;height:1.65em;border-bottom:1px solid #a7afae}
+.write td{height:3em}.small{font-size:.88em;color:#394c51;margin-top:6px}.explain{margin:8px 0 0}
+@media(max-width:570px){nav,article{padding:12px;margin:8px 0}.identity{justify-content:flex-start;gap:6px}h2{font-size:1.36rem}table{font-size:.83rem}}
+@page{size:A4 portrait;margin:13mm 14mm}
+@media print{body{background:white;color:#000;font:11pt/1.42 "맑은 고딕",sans-serif}nav,button{display:none!important}article{border:0;padding:0;margin:0;max-width:none;break-after:page}article:last-child{break-after:auto}body.single article{display:none}body.single article.selected{display:block;break-after:auto}.question,.write{break-inside:avoid}.question{padding:3mm;margin-top:3mm}.line{height:7mm}.write td{height:14mm}.identity{margin:3mm 0}th{background:white}.small{color:#222}}
+</style>
+</head>
+<body>
+<nav aria-label="학습지 메뉴"><h1>환승 설계실 인쇄 학습지</h1><a href="teach.html#brief-teacher">교사용 수업 자료</a><a href="transfer-slides.html">수업 슬라이드</a><button type="button" id="print-all">전체 3장 인쇄</button></nav>
+<main>
+<article id="lesson1">
+  <div class="heading"><h2>1차시 · 승객 경로 안내</h2><button type="button" class="print-one">1차시 인쇄</button></div>
+  <div class="identity"></div>
+  <p>첫 열차를 탈 수 있고 갈아탈 시간이 충분한 길을 찾으세요. 가능한 길이 여러 개면 물결역에 가장 일찍 도착하는 길을 추천하세요.</p>
+  <div class="routes" data-stations="all"></div>
+  <h3>세 승객에게 어떤 경로를 추천할까요?</h3>
+  <p>추천할 환승역을 쓰고, 시간표의 시각과 승객에게 필요한 시간을 들어 한 문장으로 설명하세요.</p>
+  <div class="question"><b>승객 ① · 새봄역 09:00부터 출발 가능 · 환승에 6분 필요</b>추천 역 ____________________<span class="line">이유</span><span class="line"></span></div>
+  <div class="question"><b>승객 ② · 새봄역 09:10부터 출발 가능 · 환승에 6분 필요</b>추천 역 ____________________<span class="line">이유</span><span class="line"></span></div>
+  <div class="question"><b>승객 ③ · 새봄역 09:10부터 출발 가능 · 환승에 12분 필요</b>추천 역 ____________________<span class="line">이유</span><span class="line"></span></div>
+</article>
+<article id="lesson2">
+  <div class="heading"><h2>2차시 · 환승 경계 찾기</h2><button type="button" class="print-one">2차시 인쇄</button></div>
+  <div class="identity"></div>
+  <p>첫 열차가 늦어져도 다음 열차는 예정대로 출발합니다. 첫 열차의 도착을 1분씩 늦춰 환승이 가능한 마지막 순간을 찾아보세요.</p>
+  <table><caption>역별 실험 조건 · 가상 시각표</caption><thead><tr><th>환승역</th><th>첫 열차<br>예정 도착</th><th>다음 열차<br>고정 출발</th><th>필요한<br>환승 시간</th></tr></thead><tbody>
+    <tr><th>모래역</th><td>09:25</td><td>09:33</td><td>6분</td></tr>
+    <tr><th>나래역</th><td>09:26</td><td>09:40</td><td>12분</td></tr>
+    <tr><th>다온역</th><td>09:18</td><td>09:24</td><td>6분</td></tr>
+  </tbody></table>
+  <h3>두 경계 시각을 나란히 기록하세요.</h3>
+  <p>두 칸 모두 <b>첫 열차가 환승역에 도착하는 시각</b>입니다. 필요한 시간과 남은 시간이 같으면 환승할 수 있습니다.</p>
+  <table class="write"><caption>실험 기록</caption><thead><tr><th>환승역</th><th>마지막으로<br>가능한 도착</th><th>그다음 처음<br>불가능한 도착</th><th>두 경우의<br>남은 시간(분)</th></tr></thead><tbody>
+    <tr><th>모래역</th><td></td><td></td><td>____ / ____</td></tr><tr><th>나래역</th><td></td><td></td><td>____ / ____</td></tr><tr><th>다온역</th><td></td><td></td><td>____ / ____</td></tr>
+  </tbody></table>
+  <h3>짝에게 한 역의 결과를 설명하세요.</h3><p>첫 열차가 1분 더 늦어졌을 때, 어떤 값이 달라져서 환승할 수 없게 되었나요?</p><span class="line"></span><span class="line"></span><span class="line"></span>
+</article>
+<article id="lesson3">
+  <div class="heading"><h2>3차시 · 승객 설명회</h2><button type="button" class="print-one">3차시 인쇄</button></div>
+  <div class="identity"></div>
+  <p>안내자가 경로를 추천하면 검토자는 시간표의 두 칸을 짚고 지지 또는 수정 요청을 고릅니다. 요청마다 역할을 바꾸세요. 승객은 새봄역에서 09:00부터 출발할 수 있습니다.</p>
+  <div class="routes" data-stations="pair"></div>
+  <h3>추천과 검토를 한 줄씩 이어 쓰세요.</h3>
+  <p>근거에는 역 이름, 도착 또는 출발, 시각을 함께 적으세요.</p>
+  <div class="question"><b>요청 ① · 09:54까지 도착하고 싶어요. 환승에 6분이 필요해요.</b>추천 역 ______________　 판단 □ 지지　□ 수정 요청<span class="line">근거 ①</span><span class="line">근거 ②</span></div>
+  <div class="question"><b>요청 ② · 09:54까지 도착하고 싶어요. 환승에 12분이 필요해요.</b>추천 역 ______________　 판단 □ 지지　□ 수정 요청<span class="line">근거 ①</span><span class="line">근거 ②</span></div>
+  <div class="question"><b>요청 ③ · 환승에 6분이 필요해요. 더 일찍 도착하는 길을 알려 주세요.</b>추천 역 ______________　 판단 □ 지지　□ 수정 요청<span class="line">근거 ①</span><span class="line">근거 ②</span></div>
+</article>
+</main>
+<script>
+const routes=[
+  ['다온역','09:03','09:18','09:24','09:42'],
+  ['모래역','09:11','09:25','09:33','09:48'],
+  ['나래역','09:14','09:26','09:40','09:54'],
+  ['이음역','09:12','09:30','09:34','09:44']
+];
+for(const place of document.querySelectorAll('.routes')){
+  const rows=place.dataset.stations==='all'?routes:routes.slice(1,3);
+  place.innerHTML='<table><caption>새봄역 → 물결역 · 가상 여객 시각표</caption><thead><tr><th>경유할<br>환승역</th><th>새봄역<br>출발</th><th>환승역<br>도착</th><th>환승역<br>출발</th><th>물결역<br>도착</th></tr></thead><tbody>'+rows.map(([station,...times])=>'<tr><th scope="row">'+station+'</th>'+times.map(time=>'<td>'+time+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+for(const identity of document.querySelectorAll('.identity')) identity.innerHTML='<span>반 ______</span><span>번호 ______</span><span>이름 ______________</span>';
+function resetPrint(){document.body.classList.remove('single');document.querySelector('.selected')?.classList.remove('selected');}
+window.addEventListener('afterprint',resetPrint);
+document.getElementById('print-all').onclick=()=>{resetPrint();window.print();};
+document.querySelectorAll('.print-one').forEach(button=>button.onclick=()=>{
+  resetPrint();button.closest('article').classList.add('selected');document.body.classList.add('single');window.print();
+});
+</script>
+</body>
+</html>
