@@ -88,7 +88,8 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <a href="https://hongyul67-cpu.github.io/electronic-circuit-master/component-map.html#assignment">전자 회로 부품 기호·연결 위치·기능표</a>
 <a href="https://hongyul67-cpu.github.io/electronic-circuit-master/output-predict.html#assignment">전자 회로 입력 변화에 따른 출력 예상</a>
 <a href="https://hongyul67-cpu.github.io/electronic-circuit-master/circuit-revision.html#assignment">전자 회로 두 관찰값으로 고치는 회로 설명</a>
-<a href="https://hongyul67-cpu.github.io/electrician-written-exam/circuit-units.html#assignment">전기기능사 회로 조건과 단위 검산</a></nav>
+<a href="https://hongyul67-cpu.github.io/electrician-written-exam/circuit-units.html#assignment">전기기능사 회로 조건과 단위 검산</a>
+<a href="https://hongyul67-cpu.github.io/semicon-maintenance-master/wafer-flow.html#assignment">반도체 웨이퍼 공정 전후 상태도</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -111,6 +112,7 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["waferflow",["반도체 웨이퍼 공정 전후 상태도","채점 예시 · 일곱 변화마다 공정 이름과 더함·덜어냄·성질 바뀜을 맞게 짝지으면 2점, 노광·현상의 결과가 있어야 다음 단계가 B 영역만 바꾸는 이유를 적으면 2점, 거꾸로 놓인 식각을 찾아 바로잡고 애싱 뒤 B에 산화막이 남는다는 단면 근거를 들면 2점입니다."]],
   ["netlink",["스마트공장 통신망과 연결 이상","채점 예시 · 두 갈래 수신 경로와 장치별 연결을 그리면 2점, 한 화면과 양쪽 화면의 갱신 시각을 비교하면 2점, 두 사례의 첫 확인 지점과 점검 순서를 표시 근거로 설명하면 2점입니다."]],
   ["dataroute",["스마트공장 측정값의 전달 경로","채점 예시 · 질량의 출처·단위와 수집장치에서 표시창까지의 경로를 구분하면 2점, 같은 상자 번호로 수집·표시 시각을 짝지어 지연을 구하면 2점, 오래된 표시와 같은 상자의 값 차이를 기록으로 구별하면 2점입니다."]],
   ["robotpanel",["스마트공장 로봇 신호와 조작·감시 화면","채점 예시 · 작업번호와 시각으로 요청·동작 중·완료 신호를 이으면 2점, 대기·완료 화면을 같은 작업의 수신 기록과 대조하면 2점, 다음 단계 전 확인할 작업번호·완료 상태와 이유를 제시하면 2점입니다."]],
