@@ -33,6 +33,10 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/cad-3d-master/model-print.html#assignment">CAD·3D모델링 모델과 출력 도면 대조하기</a>
+<a href="https://hongyul67-cpu.github.io/metal-materials-master/inspection-request.html#assignment">금속재료시험 시편 검사 의뢰에 답하기</a>
+<a href="https://hongyul67-cpu.github.io/machine-element-master/drive-layout.html#assignment">기계요소설계 축·베어링과 전달 요소 배치하기</a>
+<a href="https://hongyul67-cpu.github.io/machine-element-master/assembly-clearance.html#assignment">기계요소설계 치수와 조립 여유를 검토하기</a>
 <a href="https://hongyul67-cpu.github.io/pneumatic-master/motion-check.html#assignment">공유압 실린더 동작 예측과 회로 대조</a>
 <a href="https://hongyul67-cpu.github.io/heat-treatment-master/heat-goal.html#assignment">열처리 · 목표 성질과 열처리 선도</a>
 <a href="https://hongyul67-cpu.github.io/3dprinter-master/print-method.html#assignment">3D프린터 출력 방식과 설계 조건 선정표</a>
@@ -151,6 +155,10 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["modelprint",["CAD·3D모델링 모델과 출력 도면 대조하기","채점 예시 · 비대칭 형상과 구멍을 세 투상도와 대응하고 보는 방향의 근거를 제시하면 2점, 짝이 읽은 누락 치수·중심 표시와 A4 척도·선을 확인하면 2점, 세 치수의 불일치를 수치로 대조하고 수정한 두 버전을 확인하면 2점입니다."]],
+  ["inspectrequest",["금속재료시험 시편 검사 의뢰에 답하기","채점 예시 · 의뢰 물성·시험 순서·대응 시편 조건을 짚으면 2점, 두 원기록의 시편 번호·조건·값·단위를 추적하면 2점, 의뢰 기준과 비교한 결론과 추가 확인할 한계를 제시하면 2점입니다."]],
+  ["drivelayout",["기계요소설계 축·베어링과 전달 요소 배치하기","채점 예시 · 입력에서 출력까지의 경로를 읽고 두 전달안의 회전 방향과 축간 거리를 비교하면 2점, 하중 위치·방향으로 지지점 두 안과 베어링 선택을 설명하면 2점, 회전 부품의 점유 구간과 짝의 인계 의견을 최종 개략도에 반영하면 2점입니다."]],
+  ["assemblyclear",["기계요소설계 치수와 조립 여유를 검토하기","채점 예시 · 기준면 A에서 지지 길이와 빈 공간을 구하면 2점, 교환품의 필요·가능 이동 거리와 간섭을 수치로 설명하면 2점, 두 수정안의 지지·정비 조건과 추가 여유가 바뀐 경우까지 검토하면 2점입니다."]],
   ["motioncheck",["공유압 실린더 동작 예측과 회로 대조","채점 예시 · A+ B+ A− B− 변위 단계 선도와 단계별 센서(시작·b0, a1, b1, a0), 예상 시각 0.9·1.7·2.6·3.2 s를 바르게 쓰면 2점, 기록의 0.5 s 줄에서 B+가 A 전진 끝보다 0.4 s 일찍 시작한 첫 차이를 찾고 a1 켜짐·꺼짐 줄을 근거로 a1 리드 스위치 위치를 원인으로 좁히면 2점, a1을 전진 끝으로 옮길 방법과 확인할 줄·시각을 정하고 짝 재시험 기록과 줄마다 대조해 고치면 2점입니다."]],
   ["heatgoal",["열처리 · 목표 성질과 열처리 선도","채점 예시 · ㉠ 표면 경도·속 인성, ㉡ 가공성(무름), ㉢ 경도 우선을 쓰이는 장면과 연결하고 선도의 시간·온도(°C) 축과 (가)의 가열·유지·냉각 구간을 바르게 나누면 2점, (가)·(나)의 같은 가열·유지와 다른 냉각 기울기로 풀림(무름)·담금질(단단·깨지기 쉬움)을 구별하고 뜨임 전후 HRC 55·10 J→200 °C HRC 52·20 J→600 °C HRC 28·70 J를 읽어 ㉢ 낮은 온도·㉠ 높은 온도의 얻는 점과 감수할 점을 쓰면 2점, ㉣ 크레인 훅 볼트에 인성 우선으로 (다) 담금질 후 A₁ 아래 600 °C 뜨임을 고르고 가열·유지·급랭·재가열·유지·냉각 순서로 설명하면 2점입니다."]],
   ["printmethod",["3D프린터 출력 방식과 설계 조건 선정표","채점 예시 · 층선으로 쌓인 방향과 외관·기능 조건 구분, FDM·SLA 형성 과정 비교 2점, 받침이 필요한 차양과 맞물림·보이는 면 조건·구멍 설계 보정 2점, 20개 기준 시간·재료 계산으로 한 방식을 고르고 다른 방식이 막힌 조건 2점입니다."]],
