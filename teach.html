@@ -30,6 +30,13 @@
   .miss{border-left:3px solid var(--bad);background:#1a1215;padding:9px 13px;margin:8px 0;border-radius:0 8px 8px 0;font-size:.9rem}
   .miss b{color:var(--bad)}
   .linkout{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--tx);font-family:inherit;font-size:.85rem}
+  .transfer-plan{border-top:3px solid #51c4bb}
+  .transfer-plan .btnrow a{text-decoration:none}
+  .transfer-stops{list-style:none;margin:12px 0!important;padding:0!important}
+  .transfer-stops li{position:relative;padding:0 0 14px 22px;margin:0;border-left:2px solid var(--line)}
+  .transfer-stops li:last-child{padding-bottom:0;border-color:transparent}
+  .transfer-stops li::before{content:'';position:absolute;left:-6px;top:.5em;border:2px solid #51c4bb;border-radius:50%;width:10px;height:10px;background:var(--panel)}
+  .transfer-stops strong{color:var(--tx)}.transfer-stops small{display:block;color:var(--acc2);font-size:.84em}
   @media print{
     body{background:#fff;color:#000}
     header.top,nav.tabs,footer.ft,.noprint{display:none !important}
@@ -38,6 +45,9 @@
     section.page.on{display:block}
     .ws{border:0;padding:0;margin:0 0 24px;page-break-after:always}
     .ws:last-child{page-break-after:auto}
+    #p-transfer .card{border:0;background:white;padding:0;color:#111}
+    #p-transfer .card :is(h3,h4,strong,b,small,.muted){color:#111}
+    #p-transfer .transfer-stops li{break-inside:avoid}
   }
 </style>
 <script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="철교안 - 수업자료"></script>
@@ -121,6 +131,7 @@
 <div class="wrap">
 <nav class="tabs">
   <button class="on" data-tab="p-plan">📅 차시 계획</button>
+  <button data-tab="p-transfer">🚉 환승 수업안</button>
   <button data-tab="p-guide">🗣️ 수업 진행</button>
   <button data-tab="p-print">🖨️ 인쇄 학습지</button>
   <button data-tab="p-link">🔗 링크 만들기</button>
@@ -213,6 +224,40 @@
 </section>
 
 <!-- ═══════════ 수업 진행 ═══════════ -->
+<section class="page" id="p-transfer">
+  <div class="card transfer-plan">
+    <h3>환승 설계실 · 승객에게 맞는 열차 고르기</h3>
+    <p>짝이 같은 시각표를 읽고 환승안을 하나 고릅니다. 승객 조건이 달라지면 처음 선택을 유지할지, 바꿀지 두 시각을 근거로 설명합니다.</p>
+    <div class="btnrow noprint"><a class="btn go" href="timetable.html">학생용 환승 설계실 열기</a>
+      <button type="button" class="btn ghost" onclick="window.print()">이 수업안 인쇄</button></div>
+    <h4>수업 전 준비</h4>
+    <p>교사용 화면에 가상 시각표를 띄우고 짝마다 기기 한 대와 메모지 한 장을 준비합니다. 기기가 한 대뿐이면 교사가 조작하고 각 짝은 종이에 열차를 고릅니다. 이동에 필요한 분 수는 활동에서 정한 가상 조건입니다.</p>
+    <h4>첫 차시 · 45분</h4>
+    <ol class="transfer-stops">
+      <li><small>0–5분 · 도입</small><strong>먼저 출발하는 열차에 손들기</strong><br>
+        ‘첫 승객 안내하기’를 열고 다온역 경유와 이음역 경유를 가리킵니다. “물결역 도착 시각만 보고 골라도 될까?” 각 짝이 손을 들면, 환승역에서 내리는 칸과 다시 타는 칸을 차례로 찾습니다.</li>
+      <li><small>5–17분 · 짝 활동</small><strong>안내자와 검토자가 시각표 읽기</strong><br>
+        안내자는 여정을 고르고 검토자는 “어느 역의 몇 시 도착과 몇 시 출발을 뺐어?”라고 묻습니다. 두 사람은 두 시각, 환승에 쓸 수 있는 시간, 승객에게 필요한 시간을 나란히 적고 화면에서 선택을 확인합니다.</li>
+      <li><small>17–30분 · 조건 바꾸기</small><strong>같은 열차를 다른 승객에게 추천하기</strong><br>
+        두 번째 승객은 출발역에 10분 늦게 옵니다. “어느 첫 열차를 놓치지?” 세 번째 승객은 출발역에 오는 시각이 같고 환승에 12분이 필요합니다. “이번에는 어느 연결이 어려워졌지?” 승객마다 역할을 바꾸고, 방금 전 추천을 바꾼 이유를 시각표에서 짚습니다.</li>
+      <li><small>30–40분 · 다른 문제에 적용</small><strong>옆 짝의 반례 검토하기</strong><br>
+        다른 열차 조합을 한 개 골라 옆 짝에 건넵니다. 받은 짝은 승객 조건을 하나 정한 뒤, 가능한 조합인지 설명합니다. 보낸 짝은 같은 역의 시각 두 개를 다시 짚어 설명을 검토합니다.</li>
+      <li><small>40–45분 · 마무리</small><strong>승객에게 한 문장으로 안내하기</strong><br>
+        “이 열차를 추천합니다. 갈아탈 수 있는 시간은 ___분이고, 이동에 ___분이 필요하기 때문입니다.” 한 짝의 안내를 듣고 다른 짝이 그 근거를 표에서 찾습니다.</li>
+    </ol>
+    <p class="muted"><b>50분 수업</b>에서는 마무리 전에 5분을 더 씁니다. 두 후보 모두 환승 가능하면 먼저 도착하는 여정과 환승 여유가 큰 여정 중 누구에게 무엇을 권할지 비교합니다.</p>
+    <h4>교사가 순회하며 볼 두 가지</h4>
+    <ul><li>두 열차의 출발 시각끼리 빼는 학생에게는 “첫 열차에서 실제로 내리는 칸은 어디지?”라고 묻습니다. 환승역의 도착 칸과 다음 열차의 출발 칸을 차례로 짚는지 봅니다.</li>
+      <li>환승 간격을 모두 여유 시간이라고 읽으면 “그중 이동에 쓰는 시간은 몇 분이지?”라고 묻습니다. 승객이 바뀌었을 때 필요한 시간을 빼고 추천을 다시 판단하는지 봅니다.</li></ul>
+  </div>
+  <div class="card">
+    <h3>이어지는 두 차시</h3>
+    <p><b>2차시 · 환승이 가능한 경계 찾기</b> — 설계자는 종이에 가상의 첫 열차 도착을 1분씩 늦춰 쓰고, 검토자는 같은 연결을 언제부터 쓸 수 없는지 찾습니다. 두 사람이 마지막으로 가능한 시각과 처음 불가능한 시각을 나란히 적어 다른 짝에게 검산을 맡깁니다.</p>
+    <p><b>3차시 · 승객 설명회</b> — 세 명이 승객, 안내자, 검토자를 맡습니다. 승객이 원하는 도착 시각과 필요한 이동 시간을 정하면 안내자는 두 후보 중 하나를 추천합니다. 검토자는 시각표의 두 칸과 승객 조건을 짚습니다. 한 조건을 바꿔 역할을 돌립니다.</p>
+    <p><b>실제 자료로 마무리하기</b> — SR이 게시한 시간표에서 교사가 적용일과 열차 한 편을 고릅니다. 짝은 같은 표를 보고 출발역·도착역·소요 시간을 적습니다. 서로 다른 답이 나오면 같은 날짜와 열차번호를 읽었는지 먼저 확인합니다. <a href="https://etk.srail.kr/cms/archive.do?pageId=TK0402050000" target="_blank" rel="noopener noreferrer">SR 열차운임 및 시간표</a></p>
+  </div>
+</section>
+
 <section class="page" id="p-guide">
   <div class="card">
     <h3>📽️ 수업 슬라이드 쓰는 법</h3>
