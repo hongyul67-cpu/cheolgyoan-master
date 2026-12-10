@@ -71,7 +71,12 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <a href="https://hongyul67-cpu.github.io/domyeon-master/line-priority.html#assignment">기초 제도 겹친 선의 우선순위</a>
 <a href="https://hongyul67-cpu.github.io/metal-materials-master/service-damage.html#assignment">금속재료시험 피로·크리프·마모 판별</a>
 <a href="https://hongyul67-cpu.github.io/capstone-master/ai-evidence.html#assignment">캡스톤 AI 제안 검토와 발표 근거</a>
-<a href="https://hongyul67-cpu.github.io/sequence-plc-master/start-condition.html#assignment">자동화설비 시퀀스 기호와 기동 조건표</a></nav>
+<a href="https://hongyul67-cpu.github.io/sequence-plc-master/start-condition.html#assignment">자동화설비 시퀀스 기호와 기동 조건표</a>
+<a href="https://hongyul67-cpu.github.io/automation-plc-exam/commissioning.html#assignment">자동화설비 시운전 기록 대조</a>
+<a href="https://hongyul67-cpu.github.io/jeonja-gigye-master/signal-chain.html#assignment">전자기계 센서에서 구동까지의 신호 사슬</a>
+<a href="https://hongyul67-cpu.github.io/jeonja-gigye-master/drive-select.html#assignment">전자기계 현장 조건에 맞는 전달 요소</a>
+<a href="https://hongyul67-cpu.github.io/jeonja-gigye-master/motion-proof.html#assignment">전자기계 이송기의 신호와 운동</a>
+<a href="https://hongyul67-cpu.github.io/digital-logic-master/gate-switch.html#assignment">디지털 논리 스위치 조합과 게이트</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -84,6 +89,11 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <script>
 'use strict';
 const activities = new Map([
+  ["commissioning",["자동화설비 시운전 기록 대조","채점 예시 · 공통 시간 기준과 역할 및 기록의 출처를 밝히면 2점, 같은 단계의 전환 시각과 누락값을 구별해 대조하면 2점, 확인된 사실과 아직 판단할 수 없는 원인을 구분하여 추가 점검을 인계하면 2점입니다."]],
+  ["signalchain",["전자기계 센서에서 구동까지의 신호 사슬","채점 예시 · 입력·제어·출력·구동의 역할을 연결하면 2점, 마지막으로 확인한 단계와 미확인 구간을 기록에서 구별하면 2점, 끝단 센서에서 제어기로 돌아오는 피드백 경로를 바로잡으면 2점입니다."]],
+  ["driveselect",["전자기계 현장 조건에 맞는 전달 요소","채점 예시 · 축 배치에 맞게 커플링·기어·벨트를 선택하면 2점, 맞물린 기어의 회전 방향과 잇수에 따른 회전수를 설명하면 2점, 거리와 속도비 변화에 맞춰 선택을 수정하면 2점입니다."]],
+  ["motionproof",["전자기계 이송기의 신호와 운동","채점 예시 · 신호 경로와 동력 전달 경로를 구분하면 2점, 시작·이송·정지의 기록을 시간순으로 대조하면 2점, 불일치 구간에서 추가할 관찰을 제시하고 짝의 설명을 보완하면 2점입니다."]],
+  ["gateswitch",["디지털 논리 스위치 조합과 게이트","채점 예시 · 스위치의 열림·닫힘과 NOT의 입력·출력을 설명하면 2점, AND·OR·XOR의 네 입력 조합과 출력이 다른 행을 기록하면 2점, 가려진 게이트를 가르는 입력과 관찰 출력으로 후보를 좁히면 2점입니다."]],
   ["startcond",["자동화설비 시퀀스 기호와 기동 조건표","채점 예시 · 다섯 장치의 기호를 보고 누름·뗌(동작·복귀) 때 접점 상태를 구분하면 2점, ②·⑦ 시점의 입력값 차이로 기동하면 안 되는 이유를 설명하면 2점, 기동 허용 입력값과 래더 a·b 명령을 근거로 새 설비에 적용하면 2점입니다."]],
   ["actuator",["스마트공장 모터와 공압 실린더 동작 검증","채점 예시 · 모터와 실린더의 첫 동작 예상과 관찰을 비교하면 2점, 정상·지연 기록에서 도착 입력 시각과 후속 동작 시각을 대조하면 2점, 처음 달라진 시점과 대기 이유를 설명하면 2점입니다."]],
   ["transition",["자동화설비 공정순서도와 전환 조건","채점 예시 · 순서도의 각 단계와 구동 출력을 연결하면 2점, 다음 단계에 필요한 입력과 감지 전후 상태를 구분하면 2점, 입력 지연 시 어느 단계에서 기다리고 무엇을 근거로 재개하는지 설명하면 2점입니다."]],
