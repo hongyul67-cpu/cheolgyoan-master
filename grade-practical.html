@@ -33,6 +33,10 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/capstone-master/final-share.html#assignment">캡스톤디자인 · 최종 발표와 동료 평가, 인계</a>
+<a href="https://hongyul67-cpu.github.io/ai-step-master/contract-words.html#assignment">단계별 AI · 약정 문구 풀이와 질문</a>
+<a href="https://hongyul67-cpu.github.io/ai-step-master/fact-report.html#assignment">단계별 AI · 건의문과 체험 보고서 검증</a>
+<a href="https://hongyul67-cpu.github.io/ai-step-master/minutes-mail.html#assignment">단계별 AI · 회의록과 메일 고쳐 쓰기</a>
 <a href="https://hongyul67-cpu.github.io/social-life-tools/choice-compare.html#assignment">사회생활 준비 · 소비 대안과 포기한 조건</a>
 <a href="https://hongyul67-cpu.github.io/social-life-tools/work-terms.html#assignment">사회생활 준비 · 근무 조건 비교와 질문</a>
 <a href="https://hongyul67-cpu.github.io/social-life-tools/pay-budget.html#assignment">사회생활 준비 · 월급과 한 달 예산</a>
@@ -195,6 +199,10 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["finalshare",["캡스톤디자인 · 최종 발표와 동료 평가, 인계","채점 예시 · 발표 시간을 5분 안으로 고치고 근거가 빠진 장과 두 질문의 답에 시험 기록의 위치와 횟수를 붙이면 2점, 제작·시험·수정의 증거로 내 기여를 다른 팀원의 일과 구분해 설명하고 동료 평가에 근거와 고칠 점을 쓰면 2점, 다른 팀이 다시 할 수 있게 간격 58 mm·2초·5번을 보충하고 확인하지 못한 크기 조건을 인계서와 후속 과제에 남기면 2점입니다."]],
+  ["contractwords",["단계별 AI · 약정 문구 풀이와 질문","채점 예시 · 약정에서 품목·수량·기한·예외를 찾아 쉬운 말로 풀고 없는 정보를 근거 문구가 있는 질문으로 만들면 2점, 모의 AI 설명의 550개·5일·전화가 원문과 다름을 찾아 조항을 옮기고 자신의 말로 고치면 2점, 두 문장으로 설명해 짝이 잘못 이해한 표현을 원문 위치와 함께 바로잡고 새 약정에서 서명해야 끝나는 조건을 스스로 찾으면 2점입니다."]],
+  ["factreport",["단계별 AI · 건의문과 체험 보고서 검증","채점 예시 · 개선 요청을 사실과 의견으로 나누고 건의문의 숫자를 조사표 행에 맞추어 2번과 1개로 고치면 2점, 해 보지 않은 효과에 조건과 확인 방법을 붙이고 체험 메모를 시간순과 출처로 나누면 2점, 모의 보고서의 다른 값과 기록 없는 성능을 찾아 바꾼 문장과 출처를 짝지어 완성하면 2점입니다."]],
+  ["minutesmail",["단계별 AI · 회의록과 메일 고쳐 쓰기","채점 예시 · 회의 메모에서 사실·의견·결정을 나누고 결정마다 담당과 기한을 적으면 2점, 모의 AI 요약과 메일에서 빠진 담당·규격·기한을 원래 자료로 채우고 받는 사람이 할 일을 한 문장으로 쓰면 2점, 짝의 피드백으로 메일을 고치고 회의록과 최종 메일의 수량·기한을 400개와 3월 11일 12시로 맞추면 2점입니다."]],
   ["choicecompare",["사회생활 준비 · 소비 대안과 포기한 조건","채점 예시 · 타는 횟수와 쓰는 양에 따라 교통권과 요금제를 다르게 고르고 식을 바르게 쓰면 2점, 수선비·날짜·배송비를 넣어 다시 비교하고 포기한 것과 남는 금액을 까닭과 함께 쓰면 2점, 한 달 선택을 금액과 사용 조건 두 근거로 설명하고 새 조건에서 다시 골라 잔액 197,000원과 다음 달에 확인할 비용을 쓰면 2점입니다."]],
   ["workterms",["사회생활 준비 · 근무 조건 비교와 질문","채점 예시 · 두 안내의 요일·시각·휴게를 찾아 일주일 40시간과 32시간으로 옮기고 임금을 같은 기준으로 바꾸어 비교하면 2점, 장소와 업무를 안내에서 찾고 적히지 않은 교통비와 교대를 정중한 질문으로 만들면 2점, 통근 시간을 일주일로 계산하고 회신 뒤 바뀐 값만 고치며 확인된 것과 기다리는 것을 나누면 2점입니다."]],
   ["paybudget",["사회생활 준비 · 월급과 한 달 예산","채점 예시 · 지급액과 공제를 나누어 예산에 넣을 2,100,000원을 구하고 고정비와 변동비를 이유와 함께 나누면 2점, 주별 합계에서 빠진 4주를 찾아 610,000원으로 고치고 식비를 바꾼 잔액을 비교하면 2점, 수리비를 넣었을 때의 부족액을 구해 지킬 지출과 조정할 지출을 정하고 새 잔액을 맞게 쓰면 2점입니다."]],
