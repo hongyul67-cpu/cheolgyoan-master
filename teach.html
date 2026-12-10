@@ -264,8 +264,10 @@
     <p><b>실제 자료로 마무리하기</b> — SR이 게시한 시간표에서 교사가 적용일과 열차 한 편을 고릅니다. 짝은 같은 표를 보고 출발역·도착역·소요 시간을 적습니다. 서로 다른 답이 나오면 같은 날짜와 열차번호를 읽었는지 먼저 확인합니다. <a href="https://etk.srail.kr/cms/archive.do?pageId=TK0402050000" target="_blank" rel="noopener noreferrer">SR 열차운임 및 시간표</a></p>
   </div>
   <div class="card" id="brief-teacher">
-    <h3>3차시 과제 내기 · 승객 설명회</h3>
-    <p>학생은 같은 시각표에서 세 승객에게 경로를 추천하고 두 시각과 지지·수정 판단을 제출합니다. 온라인 제출에는 선생님의 구글 시트와 연결된 결과수집 주소를 사용합니다.</p>
+    <h3 tabindex="-1">환승 설계실 · 차시별 파일 과제</h3>
+    <p>수업할 차시의 링크를 공유하고 답안 파일을 받을 곳을 알려 주세요. 학생 한 명이 한 차시의 세 답을 파일 하나에 담습니다.</p>
+    <div class="btnrow"><a class="btn go" href="timetable.html#assignment-1">1차시 학생 과제 열기</a><a class="btn go" href="timetable.html#assignment-2">2차시 학생 과제 열기</a><a class="btn go" id="brief-file-link" href="timetable.html#brief-assignment">3차시 학생 과제 열기</a><a class="btn ghost" href="#brief-local" onclick="document.getElementById('brief-local').open=true">받은 답안 채점하기</a></div>
+    <details><summary>구글 시트로 과제 받기</summary><p>3차시 승객 설명회용 연결 설정입니다.</p>
     <label for="brief-rc">결과수집 웹앱 주소</label>
     <input class="linkout" type="url" id="brief-rc" placeholder="https://script.google.com/macros/s/…/exec">
     <p class="muted">주소를 비우면 학생이 답안 파일을 내려받아 선생님께 전달합니다. <a href="https://hongyul67-cpu.github.io/links/guide.html" target="_blank" rel="noopener">구글 시트 연결 안내</a></p>
@@ -275,9 +277,13 @@
       <label for="brief-url">학생에게 보낼 과제 주소</label><input class="linkout" id="brief-url" readonly>
       <div class="btnrow"><button type="button" class="btn ghost" id="brief-copy">주소 복사</button><a id="brief-open" class="btn ghost">학생용 과제 열기</a></div>
     </div>
-    <h4>제출 확인과 채점</h4>
     <p>선생님이 연결한 구글 시트에서 <b>철도 승객 설명회</b> 탭을 엽니다. 학생의 반·번호와 <b>학생 답안</b>을 확인하고 같은 행의 <b>교사 점수</b>와 <b>관찰 메모(교사 입력)</b>에 기록하세요. 같은 제출 번호가 여러 번 보이면 한 건으로 채점합니다.</p>
-    <p><b>채점 예시 · 6점</b> 각 승객 요청마다 비교에 필요한 두 시각을 짚으면 1점, 추천 경로에 맞게 지지·수정 여부를 판단하면 1점입니다. 첫 두 요청은 추천한 역의 환승 간격을, 마지막 요청은 두 경로의 물결역 도착 시각을 비교합니다.</p>
+    </details>
+    <details><summary>차시별 채점 예시 · 각 6점</summary>
+      <p><b>1차시</b> 승객마다 가장 빨리 도착하는 유효한 경로 1점, 시간표와 승객 조건에 맞는 설명 1점입니다. 추천 경로는 차례로 다온역·모래역·나래역입니다.</p>
+      <p><b>2차시</b> 각 역에서 마지막 가능 시각과 처음 불가능한 시각에 각각 1점입니다. 모래역은 09:27·09:28, 나래역은 09:28·09:29, 다온역은 09:18·09:19입니다.</p>
+      <p><b>3차시</b> 승객마다 필요한 두 시각을 짚으면 1점, 추천 경로에 맞게 지지·수정을 판단하면 1점입니다. 첫 두 요청은 추천한 역의 환승 간격을, 마지막 요청은 두 경로의 목적지 도착 시각을 비교합니다.</p>
+    </details>
     <details id="brief-local"><summary>답안 파일 열어 채점하기</summary>
       <p>학생이 전달한 JSON 답안 파일을 선택하세요. 채점 저장을 누르면 이 기기의 현재 브라우저에 답안과 점수가 보관됩니다. 공용 기기에서는 필요한 기록을 인쇄한 뒤 채점 기록을 지우세요.</p>
       <label for="brief-import">학생 답안 파일 선택 (여러 개 가능)</label>
@@ -501,14 +507,16 @@ const classParams=new URLSearchParams(location.search);
 briefEl('brief-rc').value=classParams.get('rc')||'';
 function showBriefTeacher(){
   CG.openTab('p-transfer');
-  const input=briefEl('brief-rc');
-  input.focus({preventScroll:true});briefEl('brief-teacher').scrollIntoView({behavior:'instant',block:'start'});
+  const card=briefEl('brief-teacher');
+  card.querySelector('h3').focus({preventScroll:true});card.scrollIntoView({behavior:'instant',block:'start'});
 }
 if(location.hash==='#brief-teacher') showBriefTeacher();
 window.addEventListener('hashchange',()=>{if(location.hash==='#brief-teacher') showBriefTeacher();});
 briefEl('brief-jump').onclick=()=>{
+  briefEl('brief-rc').closest('details').open=true;
   if(!briefEl('brief-rc').value) briefEl('brief-rc').value=document.getElementById('rcIn').value.trim();
   showBriefTeacher();
+  briefEl('brief-rc').focus();
 };
 briefEl('brief-rc').addEventListener('input',()=>{
   briefEl('brief-link-result').hidden=true;
@@ -554,8 +562,9 @@ briefEl('brief-copy').onclick=async()=>{
 const gradePrefix='rail-briefing-grade-v1:';
 const submissions=new Map();
 const gradeList=briefEl('brief-grades');
+const lessonTitles=new Map([['rail-lesson-1-v1','1차시 승객 경로 안내'],['rail-lesson-2-v1','2차시 환승 경계 찾기'],['rail-briefing-v1','3차시 승객 설명회']]);
 function readRailAnswer(value){
-  if(!value || value.type!=='rail-briefing-v1' ||
+  if(!value || !lessonTitles.has(value.type) ||
      typeof value.id!=='string' || !/^[a-z\d-]{8,80}$/i.test(value.id) ||
      !Array.isArray(value.answers) || value.answers.length!==3 ||
      !value.answers.every(a=>typeof a==='string' && a.trim() && a.length<=1500)) throw Error();
@@ -575,7 +584,7 @@ function addRailAnswer(answer,mark,open){
   }
   const summary=add('summary','');
   const student=[answer.cls.endsWith('반')?answer.cls:answer.cls+'반',answer.num+'번',answer.name].join(' ').trim();
-  function label(score){summary.textContent=student+' · '+(score===undefined?'채점 전':score+' / 6점');}
+  function label(score){summary.textContent=lessonTitles.get(answer.type)+' · '+student+' · '+(score===undefined?'채점 전':score+' / 6점');}
   label(mark?.score);
   add('p','제출 번호 '+answer.id);
   const list=add('ol','');

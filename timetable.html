@@ -40,6 +40,9 @@
     #briefing [hidden]{display:none!important}
     #assignment-form input:not([type=checkbox]),#assignment-form select{font:inherit;max-width:100%;padding:.4rem}
     #assignment-answers{padding-inline-start:1.5rem}
+    .rail-file-task label{display:block;margin:.6rem 0}
+    .rail-file-task :is(input:not([type=radio]),textarea){font:inherit;max-width:100%;padding:.4rem}
+    .rail-file-task li{overflow-wrap:anywhere}
   </style>
 </head>
 <body>
@@ -56,6 +59,21 @@
       <p>환승할 시간은 6분입니다. 이 활동에서 필요한 시간이 6분이면 딱 6분도 가능합니다. 환승할 수 있는 길 중에서 물결역에 가장 먼저 도착하는 길을 고릅니다.</p>
       <div class="actions"><button id="begin">첫 승객 안내하기</button></div>
     </section>
+    <details class="card rail-file-task" id="assignment-1"><summary>1차시 과제 · 승객 경로 안내</summary></details>
+    <details class="card rail-file-task" id="assignment-2"><summary>2차시 과제 · 환승 경계 찾기</summary></details>
+    <template id="rail-file-task">
+      <p class="task-instruction"></p><button type="button" class="task-start">과제 시작</button>
+      <div class="task-work"></div>
+      <form hidden class="task-download">
+        <h3 tabindex="-1">파일로 제출할 답안</h3><ol></ol>
+        <label>반 <input name="cls" maxlength="40" required></label>
+        <label>번호 <input name="num" type="number" min="1" max="999" required></label>
+        <label>이름 <input name="student" maxlength="40" required></label>
+        <button>답안 파일 내려받기</button>
+        <button type="button" class="secondary task-reset" hidden>다음 학생 시작</button>
+        <p role="status"></p>
+      </form>
+    </template>
     <section class="card" id="activity" hidden aria-labelledby="case-title">
       <p class="kicker" id="round"></p><h2 id="case-title" tabindex="-1"></h2><p id="request"></p><p class="roles" id="roles"></p>
       <form id="choice">
@@ -426,5 +444,9 @@
     link.href=dest.href;
   });
   </script>
+  <script>window.railTasks={};</script>
+  <script src="assignment-1.js"></script>
+  <script src="assignment-2.js"></script>
+  <script src="assignment-file.js"></script>
 </body>
 </html>
