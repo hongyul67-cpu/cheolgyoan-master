@@ -501,7 +501,8 @@
 <script src="core.js"></script>
 <script>
 window.DATA = { tool:'철교안 - 수업자료', key:'teach', title:'수업용 자료', learn:[], ox:[], quiz:[] };
-if(location.hash==='#brief-teacher') window.DATA.home=false;
+function isRailAssignmentLink(){return ['#brief-teacher','#brief-local'].includes(location.hash)}
+if(isRailAssignmentLink()) window.DATA.home=false;
 CG.boot();
 
 /* 승객 설명회 과제 링크 */
@@ -513,8 +514,16 @@ function showBriefTeacher(){
   const card=briefEl('brief-teacher');
   card.querySelector('h3').focus({preventScroll:true});card.scrollIntoView({behavior:'instant',block:'start'});
 }
-if(location.hash==='#brief-teacher') showBriefTeacher();
-window.addEventListener('hashchange',()=>{if(location.hash==='#brief-teacher') showBriefTeacher();});
+function openRailAssignmentLink(){
+  if(!isRailAssignmentLink()) return;
+  showBriefTeacher();
+  if(location.hash==='#brief-local'){
+    briefEl('brief-local').open=true;
+    briefEl('brief-local').scrollIntoView({block:'start'});
+  }
+}
+openRailAssignmentLink();
+window.addEventListener('hashchange',openRailAssignmentLink);
 briefEl('brief-jump').onclick=()=>{
   briefEl('brief-rc').closest('details').open=true;
   if(!briefEl('brief-rc').value) briefEl('brief-rc').value=document.getElementById('rcIn').value.trim();
