@@ -60,7 +60,12 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <a href="https://hongyul67-cpu.github.io/ai-literacy-master/portfolio.html#assignment">AI 활용 발표와 성찰 포트폴리오</a>
 <a href="https://hongyul67-cpu.github.io/capstone-master/design-review.html#assignment">캡스톤 설계 검토와 시험 기준</a>
 <a href="https://hongyul67-cpu.github.io/sequence-master/contact-state.html#assignment">시퀀스 기동·정지 접점 상태</a>
-<a href="https://hongyul67-cpu.github.io/manual-assembly-master/assembly-plan.html#assignment">기계수동조립 기준면과 조립 순서</a></nav>
+<a href="https://hongyul67-cpu.github.io/manual-assembly-master/assembly-plan.html#assignment">기계수동조립 기준면과 조립 순서</a>
+<a href="https://hongyul67-cpu.github.io/smart-factory-master/io-check.html#assignment">스마트공장 입력과 PLC 출력 대응표</a>
+<a href="https://hongyul67-cpu.github.io/sequence-master/interlock.html#assignment">시퀀스 인터록과 금지 상태</a>
+<a href="https://hongyul67-cpu.github.io/manual-assembly-master/fit-check.html#assignment">기계수동조립 공차와 끼워맞춤</a>
+<a href="https://hongyul67-cpu.github.io/metal-materials-master/tensile-impact.html#assignment">금속재료시험 인장과 충격 시험 비교</a>
+<a href="https://hongyul67-cpu.github.io/capstone-master/prototype-test.html#assignment">캡스톤 시제품 시험과 개선</a></nav>
 </section>
 <section class="screen" id="file-grading"><h2>받은 파일 열기</h2>
 <label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
@@ -73,6 +78,11 @@ ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhe
 <script>
 'use strict';
 const activities = new Map([
+  ["iocheck",["스마트공장 입력과 PLC 출력 대응표","채점 예시 · 네 신호를 입력·출력 주소와 대응하면 2점, 명령 시각과 완료 입력 시각으로 대기 구간을 찾으면 2점, 두 신호를 근거로 완료 판단을 설명하면 2점입니다."]],
+  ["interlock",["시퀀스 인터록과 금지 상태","채점 예시 · 허용·금지 출력 조합과 상대 코일의 b접점을 대응하면 2점, 운전 중 반대 요청과 정지 후 반대 요청을 기록으로 구별하면 2점, 새 사례에서 금지할 조합과 자기유지·차단 접점의 역할을 설명하면 2점입니다."]],
+  ["fitcheck",["기계수동조립 공차와 끼워맞춤","채점 예시 · 축·구멍 허용 범위와 측정값의 합격 여부를 판단하면 2점, 한계 치수에서 최소·최대 틈새를 구해 용도와 연결하면 2점, 조립 전후 관찰과 재확인 위치·방법을 제시하면 2점입니다."]],
+  ["tensileimpact",["금속재료시험 인장과 충격 시험 비교","채점 예시 · 인장 곡선의 축·단위를 읽고 두 시편의 파단 변형률을 비교하면 2점, 같은 시험 조건에서 흡수 에너지를 단위와 함께 비교하면 2점, 두 시험이 설명하는 성질을 수치로 구분하면 2점입니다."]],
+  ["prototype",["캡스톤 시제품 시험과 개선","채점 예시 · 초기 시험의 출처·관찰 증상·원인 후보를 구분하면 2점, 같은 입력·반복 횟수·기준에서 한 조건을 바꿔 전후 결과를 비교하면 2점, 부분 시연의 한계와 통합 판정 및 다음 조치를 설명하면 2점입니다."]],
   ["ethics", ["직업생활 직업윤리 판단과 이유", "채점 예시 · 이해관계자별 책임과 기록 근거에 2점, 두 행동의 영향과 정보 공유 범위에 2점, 반론을 반영한 선택과 교대 확인 사항에 2점을 줍니다."]],
   ["portfolio", ["AI 활용 발표와 성찰 포트폴리오", "채점 예시 · AI 제안과 본인 결정 및 증거 위치 구분에 2점, 질문에 답한 근거와 수정 전후 기록에 2점, 한계와 다음 검증 방법에 2점을 줍니다."]],
   ["designreview", ["캡스톤 설계 검토와 시험 기준", "채점 예시 · 설계 위치와 입출력 연결 및 수정 근거에 2점, 요구 수량과 보유·부족 수량 대조에 2점, 반복 가능한 시험 입력·기대 결과·합격 기준에 2점을 줍니다."]],
