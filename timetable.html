@@ -29,6 +29,12 @@
       .board thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.board tbody tr{display:block;border:1px solid #52707a!important;border-radius:.5rem;padding:.35rem .55rem}
       .board tbody th,.board tbody td{display:block;padding:.2rem 0}.board td{text-align:right}.board label{min-height:38px}.mobile-label{display:block;color:#c5dadc;font:500 .79rem/1.35 system-ui,sans-serif;letter-spacing:0;text-align:left}.board tr:has(input:checked) th{box-shadow:none}.board tr:has(input:checked){outline:2px solid var(--amber);outline-offset:-2px}}
     @media(max-width:360px){.board tbody{grid-template-columns:1fr}.board tbody td{display:flex;align-items:baseline;justify-content:space-between}}
+    #briefing .board button{background:white;color:var(--ink);padding:.4rem .45rem;min-width:4rem;font:inherit;border:2px solid transparent}
+    #briefing .board button[aria-pressed=true]{background:var(--amber);border-color:white;color:#152d37}
+    #briefing .board button:disabled{opacity:1}
+    #briefing .board tr[data-recommended=true] th{color:var(--amber)}
+    #briefing .board tr[data-recommended=true] th::after{content:" · 추천"}
+    #brief-feedback:empty{display:none}
   </style>
 </head>
 <body>
@@ -64,6 +70,22 @@
       <div class="actions"><button id="markLast" class="secondary">마지막 가능 시각으로 기록</button><button id="markFirst" class="secondary">처음 불가능한 시각으로 기록</button></div>
       <p id="record" aria-live="polite"></p><p class="feedback" id="verdict" aria-live="polite"></p>
       <div class="actions"><button id="verify" disabled>두 시각 확인</button><button id="another" hidden></button></div>
+    </details>
+    <details class="card" id="briefing"><summary>3차시 · 승객 설명회</summary>
+      <p class="kicker" id="brief-count"></p><h2 tabindex="-1" id="brief-request"></h2>
+      <p id="brief-roles"></p>
+      <div class="board"><h3 id="brief-board-title">새봄역 → 물결역 · 두 후보의 시각표</h3>
+        <table aria-labelledby="brief-board-title"><thead><tr><th scope="col">경유할 환승역</th><th scope="col">새봄역 출발</th><th scope="col">환승역 도착</th><th scope="col">환승역 출발</th><th scope="col">물결역 도착</th></tr></thead><tbody id="brief-rows"></tbody></table>
+      </div>
+      <div id="brief-propose"><p>안내자는 시간표를 보고 승객에게 경로 하나를 추천하세요.</p><div class="actions" id="brief-options"></div></div>
+      <div id="brief-review" hidden>
+        <h3 id="brief-prompt" tabindex="-1"></h3>
+        <p>검토자는 근거가 되는 시각 두 칸을 위 표에서 짚으세요. 선택한 칸을 다시 누르면 취소됩니다.</p>
+        <p class="roles" id="brief-picked" aria-live="polite"></p>
+        <div class="actions"><button id="brief-support">추천 지지</button><button class="secondary" id="brief-revise">추천 수정 요청</button></div>
+      </div>
+      <p class="feedback" id="brief-feedback" role="status"></p>
+      <div class="actions"><button id="brief-next" hidden></button></div>
     </details>
     <p class="note" style="margin-top:1rem">역·열차 시각·최소 환승 시간은 모두 이 수업을 위한 가상 설정입니다.</p>
   </main>
@@ -183,6 +205,81 @@
   $('another').onclick=()=>{trial=(trial+1)%experiments.length;startExperiment();$('station').focus();};
   startExperiment();
   if(location.hash==='#boundary') $('boundary').open=true;
+  const briefCandidates=[1,2], fields=['leave','inbound','outbound','arrive'];
+  const briefs=[
+    {need:6,request:'“09:54까지 도착하면 돼요. 갈아타는 데 6분이 필요해요.”'},
+    {need:12,request:'“도착 기한은 그대로예요. 이번에는 환승에 12분이 필요해요.”'},
+    {need:6,earliest:true,request:'“환승에 6분이면 돼요. 두 경로 중 물결역에 더 일찍 도착하는 쪽을 추천해 주세요.”'}
+  ];
+  let briefRound=0, recommended=null, picked=[];
+  function beginBrief(){
+    recommended=null; picked=[];
+    const b=briefs[briefRound], roles=['A','B','C'];
+    $('brief-count').textContent='승객 요청 '+(briefRound+1)+' / '+briefs.length;
+    $('brief-request').textContent=b.request;
+    $('brief-roles').textContent='세 명이면 승객 '+roles[briefRound]+', 안내자 '+roles[(briefRound+1)%3]+', 검토자 '+roles[(briefRound+2)%3]+'입니다. 두 명이면 요청을 함께 읽고 '+(briefRound%2?'B가 안내, A가 검토':'A가 안내, B가 검토')+'하세요. 승객은 09:00부터 출발할 수 있습니다.';
+    $('brief-rows').innerHTML=briefCandidates.map(i=>'<tr id="brief-row-'+i+'"><th scope="row">'+routes[i].via+'</th>'+fields.map((field,k)=>'<td><span class="mobile-label" aria-hidden="true">'+labels[k]+'</span><button disabled data-route="'+i+'" data-field="'+field+'" aria-pressed="false" aria-label="'+routes[i].via+' 경유 '+labels[k]+' '+routes[i][field]+'">'+routes[i][field]+'</button></td>').join('')+'</tr>').join('');
+    $('brief-options').innerHTML=briefCandidates.map(i=>'<button data-recommend="'+i+'">'+routes[i].via+' 경유 추천</button>').join('');
+    $('brief-next').hidden=$('brief-review').hidden=true;
+    $('brief-propose').hidden=false; $('brief-feedback').textContent='';
+  }
+  function refreshPicks(){
+    $('brief-picked').textContent='선택한 시각 '+picked.length+'/2'+(picked.length?' · '+picked.map(cell=>cell.getAttribute('aria-label')).join(' / '):'');
+    $('brief-support').disabled=$('brief-revise').disabled=picked.length!==2;
+  }
+  $('brief-options').onclick=event=>{
+    const button=event.target.closest('[data-recommend]');
+    if(!button) return;
+    recommended=Number(button.dataset.recommend);
+    $('brief-row-'+recommended).dataset.recommended='true';
+    $('brief-propose').hidden=true; $('brief-review').hidden=false;
+    $('brief-prompt').textContent=routes[recommended].via+' 경유 추천 · '+(briefs[briefRound].earliest?'두 경로 모두 환승은 가능합니다. 이 추천이 더 일찍 도착하나요?':'두 경로 모두 09:54까지 도착합니다. 이 추천은 승객에게 환승 시간을 충분히 주나요?');
+    for(const cell of $('brief-rows').querySelectorAll('button')) cell.disabled=false;
+    refreshPicks(); $('brief-prompt').focus();
+  };
+  $('brief-rows').onclick=event=>{
+    const cell=event.target.closest('button');
+    if(!cell || cell.disabled) return;
+    if(picked.includes(cell)){
+      picked=picked.filter(item=>item!==cell);
+      cell.setAttribute('aria-pressed','false');
+    }else{
+      if(picked.length===2){
+        $('brief-feedback').textContent='이미 두 칸을 짚었습니다. 바꿀 칸을 다시 눌러 취소하세요.';
+        return;
+      }
+      picked.push(cell); cell.setAttribute('aria-pressed','true');
+    }
+    $('brief-feedback').textContent=''; refreshPicks();
+  };
+  function reviewBrief(support){
+    const b=briefs[briefRound], route=routes[recommended];
+    const has=(i,field)=>picked.some(cell=>Number(cell.dataset.route)===i && cell.dataset.field===field);
+    const evidence=b.earliest?briefCandidates.every(i=>has(i,'arrive')):has(recommended,'inbound') && has(recommended,'outbound');
+    const feedback=$('brief-feedback');
+    if(!evidence){
+      feedback.textContent=b.earliest?'두 후보가 목적지에 닿는 순간을 각각 짚었는지 확인하세요.':'추천한 역에서 승객이 내리는 순간과 다음 열차가 떠나는 순간을 찾으세요.';
+      return;
+    }
+    const other=routes[briefCandidates.find(i=>i!==recommended)];
+    const gap=minutes(route.outbound)-minutes(route.inbound);
+    const fits=b.earliest?minutes(route.arrive)<=minutes(other.arrive):gap>=b.need;
+    if(support!==fits){
+      feedback.textContent=b.earliest?'두 도착 시각 중 추천한 경로가 먼저인지 다시 읽고 판단하세요.':'두 시각의 차이와 승객이 요청한 '+b.need+'분을 비교한 뒤 다시 판단하세요.';
+      return;
+    }
+    const reason=b.earliest?route.via+' 경유는 '+route.arrive+', '+other.via+' 경유는 '+other.arrive+'에 도착합니다.':route.via+'에서 '+route.inbound+' 도착, '+route.outbound+' 출발이므로 환승에 '+gap+'분을 쓸 수 있습니다. 승객에게는 '+b.need+'분이 필요합니다.';
+    feedback.textContent=(support?'추천을 지지했습니다. ':'추천 수정을 요청했습니다. ')+reason+(support?' 승객에게 두 시각을 짚어 이유를 설명하세요.':' 안내자는 '+other.via+' 경유로 바꾸고 승객에게 이유를 설명하세요.');
+    for(const cell of $('brief-rows').querySelectorAll('button')) cell.disabled=true;
+    $('brief-support').disabled=$('brief-revise').disabled=true;
+    $('brief-next').textContent=briefRound+1===briefs.length?'설명회 완료 · 처음부터 다시':'역할 바꿔 다음 요청';
+    $('brief-next').hidden=false;
+  }
+  $('brief-support').onclick=()=>reviewBrief(true);
+  $('brief-revise').onclick=()=>reviewBrief(false);
+  $('brief-next').onclick=()=>{briefRound=(briefRound+1)%briefs.length;beginBrief();$('brief-request').focus();};
+  beginBrief();
+  if(location.hash==='#briefing') $('briefing').open=true;
   document.querySelectorAll('nav a').forEach(link=>{
     const dest=new URL(link.href);
     for(const key of ['rc','fix']) if(query.has(key)) dest.searchParams.set(key,query.get(key));
