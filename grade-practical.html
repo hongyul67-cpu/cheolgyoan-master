@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>실습 답안 채점 · 교사용</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f7;color:#1e3037;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:24px 16px 60px}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(1.8rem,5vw,2.5rem)}h2{font-size:1.3rem}
+a{color:#115a68;text-underline-offset:3px}
+section,.entry{background:white;border:1px solid #ccd7d9;border-radius:12px;padding:clamp(14px,3vw,24px);margin:18px 0}
+input,textarea,button{font:inherit;max-width:100%}input[type=file]{display:block;margin:.5em 0}
+label{display:block;font-weight:650}input[type=number],textarea{display:block;margin:.25em 0 1em;border:1px solid #8a9fa4;border-radius:5px;padding:6px}
+textarea{width:100%}button{cursor:pointer;background:#125b64;color:white;border:0;border-radius:6px;padding:.5em .85em;margin:.3em .45em .3em 0}
+.secondary{background:#eaf0f1;color:#25444a}summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+ul{padding-left:1.4em}li{margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.muted{color:#465e65}.entry[open]>summary{padding-bottom:.7em;border-bottom:1px solid #dbe4e5;margin-bottom:1em}
+.figure{position:relative;margin:.8em auto;max-width:640px}.figure img{width:100%;display:block}
+.marker{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);color:#fff;background:#00529c;width:1.65em;height:1.65em;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #222;font-weight:bold;line-height:1}
+.marker.b{background:#9c3d00;border-radius:2px}.marker.b.same{transform:translate(0,-100%)}.marker.a.same{transform:translate(-100%,0)}
+.print-note{display:none}nav a{display:inline-block;margin:0 1em .4em 0}
+@page{size:A4;margin:14mm}
+@media print{body,main{background:white;margin:0;padding:0;max-width:none}.screen,.entry,header{display:none}
+.entry.printing{display:block;border:0;padding:0}.entry.printing>summary{display:none}.print-note{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.figure{max-width:130mm;break-inside:avoid}.marker{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><a href="teach.html#brief-teacher">철도 과제·채점으로</a><h1>실습 답안 채점</h1></header>
+<section class="screen"><h2>학생에게 과제 주기</h2>
+<p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면은 짝이 파일 하나를 제출합니다.</p>
+<nav aria-label="학생용 과제"><a href="https://hongyul67-cpu.github.io/semicon-practical-master/?assignment=prediction&amp;set=1">반도체 동작 예측</a><a href="https://hongyul67-cpu.github.io/automation-plc-exam/detective.html">PLC 멈춘 공정 탐정</a><a href="https://hongyul67-cpu.github.io/automation-practical-exam/">도면 해독 · 짝과 근거 비교</a></nav>
+</section>
+<section class="screen"><h2>받은 파일 열기</h2>
+<label for="files">학생 답안 파일 선택 (.json, 여러 개 가능)</label>
+<input id="files" type="file" accept=".json,application/json" multiple>
+<p class="muted">세 활동의 파일을 함께 열 수 있습니다. 채점 저장을 누르면 답안·점수·의견이 이 브라우저에 보관됩니다. 공용 기기에서는 인쇄 후 기록을 지울 수 있습니다.</p>
+<p role="status" id="status"></p></section>
+<h2 class="screen" id="count">받은 답안 0건</h2><div id="entries"></div>
+</main>
+<script>
+'use strict';
+const activities = new Map([
+  ['semicon',['반도체 동작 예측','단계별 첫 예상, 재생한 동작, 둘을 비교한 관찰 근거를 살펴보세요.']],
+  ['plc',['PLC 멈춘 공정 탐정','출력 명령과 실제 입력 상태를 구별하고 멈춘 이유를 관찰값으로 설명했는지 살펴보세요.']],
+  ['drawing',['도면 짝 비교','두 학생의 표시 위치와 이유, 두 근거를 비교해 내린 판단을 함께 살펴보세요.']]
+]);
+const prefix='practice-grade-v1:';
+const entries=new Map();
+const files=document.getElementById('files'), statusLine=document.getElementById('status');
+function validText(s,max){return typeof s==='string' && !!s.trim() && s.length<=max}
+function parseAnswer(raw){
+  if(!raw || raw.type!=='practice-answer-v1' || !activities.has(raw.tool) ||
+     typeof raw.id!=='string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(raw.id) ||
+     !['cls','num','name'].every(k=>validText(raw[k],100)) || !validText(raw.task,2000) ||
+     !Array.isArray(raw.answers) || !raw.answers.length || raw.answers.length>40 ||
+     !raw.answers.every(s=>validText(s,2000))) throw Error('실습 답안 형식을 확인하세요.');
+  const {type,tool,id,cls,num,name,task,answers}=raw;
+  const answer={type,tool,id,cls,num,name,task,answers};
+  if(tool==='drawing'){
+    const d=raw.drawing;
+    if(!d || typeof d.id!=='string' || !/^(0[1-9]|1[0-9]|20)$/.test(d.id) ||
+       !Array.isArray(d.points) || d.points.length!==2 ||
+       !d.points.every(p=>p && [p.x,p.y].every(v=>Number.isFinite(v)&&v>=0&&v<=100))) throw Error('도면 번호와 두 표시 위치를 확인하세요.');
+    answer.drawing={id:d.id,points:d.points.map(({x,y})=>({x,y}))};
+  }
+  return answer;
+}
+function node(parent,tag,text,cls){
+  const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;
+}
+function showDrawing(parent,d){
+  const fig=node(parent,'figure');const stage=node(fig,'div',undefined,'figure');
+  const image=node(stage,'img');image.alt='과제 도면 '+d.id;
+  image.src='https://hongyul67-cpu.github.io/automation-practical-exam/images/'+d.id+'.png';
+  const overlap=Math.abs(d.points[0].x-d.points[1].x)<2 && Math.abs(d.points[0].y-d.points[1].y)<2;
+  d.points.forEach((p,i)=>{
+    const m=node(stage,'span',i?'B':'A','marker '+(i?'b':'a')+(overlap?' same':''));
+    m.style.left=p.x+'%';m.style.top=p.y+'%';
+  });
+  const caption=node(fig,'figcaption','도면 '+d.id+' · A 원 / B 네모');
+  image.onerror=()=>{stage.hidden=true;caption.textContent+=' · 도면을 열 수 없어 아래 답안의 위치와 이유로 확인하세요.'};
+}
+function updateCount(){document.getElementById('count').textContent='받은 답안 '+entries.size+'건'}
+function addCard(answer,mark){
+  const {id,tool,task}=answer;
+  const card=node(document.getElementById('entries'),'details',undefined,'entry');
+  entries.set(id,answer);updateCount();
+  const title=activities.get(tool)[0]+' · '+[answer.cls,answer.num,answer.name].join(' / ');
+  const summary=node(card,'summary');
+  function setGrade(value){summary.textContent=title+' · '+(value==null?'채점 전':value+' / 6점')}
+  setGrade(mark?.score);
+  node(card,'h2',title,'print-note');node(card,'h3',task);
+  if(answer.drawing)showDrawing(card,answer.drawing);
+  const list=node(card,'ul');for(const s of answer.answers)node(list,'li',s);
+  const form=node(card,'form',undefined,'screen');node(form,'p',activities.get(tool)[1],'muted');
+  const label=node(form,'label','교사 점수 (0~6점)');const score=node(label,'input');
+  score.type='number';score.min=0;score.max=6;score.step=1;score.required=true;score.value=mark?.score??'';
+  const memo=node(node(form,'label','채점 의견'),'textarea');memo.rows=3;memo.maxLength=2000;memo.value=mark?.memo??'';
+  node(form,'button','채점 저장').type='submit';
+  const print=node(form,'button','이 답안 인쇄','secondary');print.type='button';
+  const remove=node(form,'button','기록 지우기','secondary');remove.type='button';
+  const message=node(form,'p');message.setAttribute('role','status');
+  const paper=node(card,'p','','print-note');
+  function fillPaper(){paper.textContent='교사 점수　'+(score.value===''?'채점 전':score.value+' / 6점')+'\n채점 의견　'+memo.value}
+  form.onsubmit=e=>{
+    e.preventDefault();if(!form.reportValidity())return;
+    const review={score:Number(score.value),memo:memo.value.trim()};
+    try{
+      const old=localStorage.getItem(prefix+id);
+      if(old && JSON.stringify(parseAnswer(JSON.parse(old).answer))!==JSON.stringify(answer)){
+        message.textContent='같은 제출 번호에 다른 답안이 저장되어 있습니다. 원본 파일을 확인하세요.';return;
+      }
+      localStorage.setItem(prefix+id,JSON.stringify({answer,mark:review}));
+      setGrade(review.score);message.textContent='점수와 의견을 저장했습니다.';
+    }catch{message.textContent='저장 공간이나 브라우저 설정을 확인하세요. 이 답안을 인쇄해 보관할 수 있습니다.'}
+  };
+  print.onclick=()=>{
+    document.querySelector('.printing')?.classList.remove('printing');
+    card.classList.add('printing');fillPaper();window.print();
+  };
+  remove.onclick=()=>{
+    if(!confirm('이 브라우저에서 해당 답안과 채점 기록을 지울까요?'))return;
+    try{localStorage.removeItem(prefix+id);entries.delete(id);card.remove();updateCount();statusLine.textContent='답안 기록을 지웠습니다.'}
+    catch{message.textContent='이 브라우저에서 기록을 지울 수 없습니다.'}
+  };
+}
+function restore(){
+  let invalid=0;
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);if(!key?.startsWith(prefix))continue;
+      try{
+        const row=JSON.parse(localStorage.getItem(key)), a=parseAnswer(row.answer), m=row.mark;
+        if(key!==prefix+a.id || !m || !Number.isInteger(m.score) || m.score<0 || m.score>6 || typeof m.memo!=='string')throw Error();
+        addCard(a,m);
+      }catch{invalid++}
+    }
+    if(invalid)statusLine.textContent='열 수 없는 저장 기록 '+invalid+'건이 있습니다.';
+  }catch{statusLine.textContent='이 브라우저의 저장 공간을 열 수 없습니다.'}
+}
+files.onchange=async()=>{
+  const selected=Array.from(files.files);files.disabled=true;
+  let added=0,duplicate=0;const errors=[];
+  for(const f of selected){
+    try{
+      if(f.size>512000)throw Error('파일이 너무 큽니다.');
+      const a=parseAnswer(JSON.parse(await f.text()));
+      if(entries.has(a.id)){
+        if(JSON.stringify(entries.get(a.id))!==JSON.stringify(a))throw Error('같은 제출 번호의 답안 내용이 다릅니다.');
+        duplicate++;continue;
+      }
+      addCard(a);added++;
+    }catch(e){errors.push(f.name+' — '+(e instanceof SyntaxError?'JSON 파일을 읽을 수 없습니다.':e.message))}
+  }
+  files.value='';files.disabled=false;
+  statusLine.textContent=['새 답안 '+added+'건','이미 연 답안 '+duplicate+'건',...errors].join(' · ');
+};
+restore();
+</script></body></html>
