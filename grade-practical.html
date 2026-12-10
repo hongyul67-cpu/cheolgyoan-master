@@ -33,6 +33,11 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <section class="screen"><h2>학생에게 과제 주기</h2>
 <p>활동 링크와 답안 파일을 받을 곳을 함께 안내하세요. 학생은 활동을 마치고 내려받은 파일을 선생님께 전달합니다. 도면·캘리퍼스·면접은 짝이 파일 하나를 제출합니다.</p>
 <nav aria-label="학생용 과제">
+<a href="https://hongyul67-cpu.github.io/semicon-practical-master/datum-read.html#assignment">반도체 조립 도면의 기준면과 치수</a>
+<a href="https://hongyul67-cpu.github.io/hvac-master/airflow-map.html#assignment">공조 설비 역할과 공기 경로</a>
+<a href="https://hongyul67-cpu.github.io/gongjo-master/refrigerant-path.html#assignment">냉동 계통도와 구간별 상태 변화</a>
+<a href="https://hongyul67-cpu.github.io/gongjo-master/control-timing.html#assignment">팬 제어의 유지·금지·지연 비교</a>
+<a href="https://hongyul67-cpu.github.io/hvac-master/inspection-order.html#assignment">가상 공조 설비 점검 순서</a>
 <a href="https://hongyul67-cpu.github.io/semicon-practical-master/?assignment=prediction&amp;set=1">반도체 동작 예측</a>
 <a href="https://hongyul67-cpu.github.io/automation-plc-exam/detective.html">PLC 멈춘 공정 탐정</a>
 <a href="https://hongyul67-cpu.github.io/automation-practical-exam/evidence.html?mode=pair&amp;id=01&amp;name=T홈 슬라이더 블록&amp;q=2-∅8 관통 표기가 가리키는 두 구멍 중 한 곳을 짚고 기호의 뜻을 설명하세요.">도면 짝 비교</a>
@@ -112,6 +117,11 @@ input[type=url],input[type=password]{display:block;width:100%;margin:.25em 0 1em
 <script>
 'use strict';
 const activities = new Map([
+  ["datumread",["반도체 조립 도면의 기준면과 치수","채점 예시 · 부품과 기준면을 표시하고 두 보기에서 같은 면을 연결하면 2점, 기준면 치수와 인접 치수의 양 끝·수치·단위를 구별하면 2점, 두 표시의 차이를 치수 보조선으로 추적해 수정 근거를 설명하면 2점입니다."]],
+  ["airflowmap",["공조 설비 역할과 공기 경로","채점 예시 · 외기와 되돌아온 공기의 혼합점부터 실내까지 순서를 연결하면 2점, 필터·열교환기·송풍기의 역할과 냉난방의 열 이동 방향을 설명하면 2점, 두 외기 비율에서 외기·재순환 풍량을 계산하고 공통 공급 경로를 표시하면 2점입니다."]],
+  ["refrigerantpath",["냉동 계통도와 구간별 상태 변화","채점 예시 · 네 장치의 순서와 냉매 순환 방향을 표시하면 2점, 두 열교환기에서 열 이동과 냉매 상태 변화를 설명하면 2점, 위치별 온도·압력을 근거로 압축·팽창 경계를 판독하면 2점입니다."]],
+  ["controltiming",["팬 제어의 유지·금지·지연 비교","채점 예시 · 자기유지와 정지 시점을 입출력 기록으로 연결하면 2점, 상대 코일 접점과 금지 조합을 설명하면 2점, 설정 변경과 중간 정지 기록의 시각으로 두 시간 조건을 비교하면 2점입니다."]],
+  ["inspectionorder",["가상 공조 설비 점검 순서","채점 예시 · 같은 시각의 센서·출력·현장 기록에서 관찰 사실과 추정을 나누면 2점, 추가 기록으로 짝의 원인 설명을 수정하고 확인 순서를 제시하면 2점, 새 사례의 첫 확인점과 판단을 바꿀 증거 및 미확인점을 설명하면 2점입니다."]],
   ["waferflow",["반도체 웨이퍼 공정 전후 상태도","채점 예시 · 일곱 변화마다 공정 이름과 더함·덜어냄·성질 바뀜을 맞게 짝지으면 2점, 노광·현상의 결과가 있어야 다음 단계가 B 영역만 바꾸는 이유를 적으면 2점, 거꾸로 놓인 식각을 찾아 바로잡고 애싱 뒤 B에 산화막이 남는다는 단면 근거를 들면 2점입니다."]],
   ["netlink",["스마트공장 통신망과 연결 이상","채점 예시 · 두 갈래 수신 경로와 장치별 연결을 그리면 2점, 한 화면과 양쪽 화면의 갱신 시각을 비교하면 2점, 두 사례의 첫 확인 지점과 점검 순서를 표시 근거로 설명하면 2점입니다."]],
   ["dataroute",["스마트공장 측정값의 전달 경로","채점 예시 · 질량의 출처·단위와 수집장치에서 표시창까지의 경로를 구분하면 2점, 같은 상자 번호로 수집·표시 시각을 짝지어 지연을 구하면 2점, 오래된 표시와 같은 상자의 값 차이를 기록으로 구별하면 2점입니다."]],
