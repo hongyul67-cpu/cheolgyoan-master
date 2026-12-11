@@ -56,4 +56,4 @@ const form=$('form');form.onsubmit=e=>{
  const sig=JSON.stringify(a);if(prior!==sig){prior=sig;uid=crypto.randomUUID()}a.id=uid;
  const u=URL.createObjectURL(new Blob([JSON.stringify(a,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=u;link.download=[a.cls,a.num,a.name,'철도법규사례'].join('_').replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);$('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
 };
-</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
+</script><script src="railway-weeks.js"></script><script src="railway-weeks-view.js?v=1"></script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
