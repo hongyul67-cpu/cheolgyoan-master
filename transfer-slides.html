@@ -30,7 +30,7 @@
 </style>
 </head>
 <body>
-<main>
+<main data-module-rail="transfer">
   <nav aria-label="수업 자료"><label>수업 차시 <select id="lesson">
     <option value="1">1차시 승객 경로 안내</option><option value="2">2차시 환승 경계 찾기</option><option value="3">3차시 승객 설명회</option>
   </select></label><div class="controls"><a href="transfer-sheets.html">인쇄 학습지</a><a href="teach.html#brief-teacher">교사용 수업 자료</a></div></nav>
@@ -134,5 +134,6 @@ const start=new URLSearchParams(location.search).get('lesson');
 if(['1','2','3'].includes(start)) lesson.value=start;
 draw();
 </script>
+<script src="https://hongyul67-cpu.github.io/links/module-slide-order.js" defer></script>
 </body>
 </html>
