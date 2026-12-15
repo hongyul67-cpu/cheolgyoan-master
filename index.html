@@ -195,6 +195,8 @@ span.gi-veil{display:inline-block}
 .ps-root .gi-qlock{display:none!important}
 </style>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
+<!-- 교재 슬라이드 50장의 장 주소(rail-book-N) · 관련 자료(배우기 카드 · 응용 유인물 · 보충지 · 실습 파일) -->
+<script src="slide-materials.js"></script>
 <script>
 /* 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림으로 감싼다(12-09).
    원고(LESSON)는 그대로 두고 감싼 사본을 넘긴다 — 띄어쓰기·기호는 빼고 견준다 */
@@ -296,8 +298,9 @@ function veilFig(fn){
     ],
     teacher:{ title:'👩‍🏫 선생님용',
       html:'<div class="ch-row"><button type="button" class="ch-btn" data-ch="board" id="chBoard">📽️ 수업 슬라이드 열기'+(nLesson?' · '+nLesson+'장':'')+'</button>'+
+           '<a class="ch-btn" data-ch="order" href="?bp-order=1'+(rc?'&'+rc.slice(1):'')+'">📑 수업 목차 — 장마다 설명 · PC 활동지 · A4</a>'+
            '<a class="ch-btn" data-ch="teach" href="teach.html'+rc+'">🧑‍🏫 수업용 자료 — 16차시 계획 · 학습지 · 링크 만들기</a></div>'+
-           '<div class="ch-muted" style="margin-top:6px">슬라이드는 전 과목 요점을 9단원으로 추린 교실 화면용 한 벌이에요 — 요점 → 발문 → 퀴즈 → 정답을 하나씩 열고, 화면에 바로 판서합니다.</div>',
+           '<div class="ch-muted" style="margin-top:6px">슬라이드는 전 과목 요점을 9단원으로 추린 교실 화면용 한 벌이에요 — 요점 → 발문 → 퀴즈 → 정답을 하나씩 열고, 화면에 바로 판서합니다. 장마다 「이 장의 활동지」에서 같은 그림의 학생 PC 화면과 A4 인쇄, 관련 유인물을 엽니다.</div>',
       after:function(el){ el.querySelector('#chBoard').onclick=function(){ window.cgOpenBoard(); }; } },
     foot: document.querySelector('footer.ft').innerHTML
   });

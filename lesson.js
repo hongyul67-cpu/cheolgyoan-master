@@ -27,7 +27,7 @@ st.textContent =
   '  font-size:clamp(12px,1.05vw,19px);font-family:"Malgun Gothic",sans-serif}' +
   '#bp .bp-fig table.cb th,#bp .bp-fig table.cb td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left}' +
   '#bp .bp-fig table.cb th{background:#eef2f7;font-weight:800}' +
-  '#bp .bp-fig table.cb td.hl{background:#fff3bf;font-weight:800}' +
+  '#bp .bp-fig table.cb td.hl{background:#fff3bf;color:#1c2430;font-weight:800}' +
   '#bp .bp-fig .lcap{text-align:center;font-weight:800;color:#334155;' +
   '  font-size:clamp(11px,1vw,17px);margin-top:3px}';
 document.head.appendChild(st);
@@ -189,6 +189,85 @@ FIG.push_back = shared('push_back');
 FIG.block_tree = shared('block_tree', 1);
 FIG.traction3 = shared('traction3');
 
+/* ── 2026-12-15 그림이 없던 설명 장 6개 — 설명 첫 화면에 바로 띄울 그림.
+   내용은 같은 장의 요점과 배우기 카드에서만 가져왔고, 그 장의 파란 빈칸 답은 「아래 빈칸 ?」로 남긴다. ── */
+function svg(h, label, body) {
+  return '<div class="fig"><svg class="fig-svg" viewBox="0 0 640 ' + h + '" role="img" aria-label="' + label + '" font-family="Malgun Gothic,sans-serif">' + body + '</svg></div>';
+}
+function bx(x, y, w, h, fill, c, lines, dash) {
+  var o = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + fill + '" stroke="' + c + '" stroke-width="2"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/>';
+  var y0 = y + h / 2 - (lines.length - 1) * 11 + 6;
+  lines.forEach(function (l, i) {
+    o += '<text x="' + (x + w / 2) + '" y="' + (y0 + i * 22) + '" text-anchor="middle" font-size="' + (i ? 15 : 17) + '"' + (i ? '' : ' font-weight="700"') + ' fill="#1c2430">' + l + '</text>';
+  });
+  return o;
+}
+function ar(x1, y1, x2) {
+  return '<path d="M' + x1 + ' ' + y1 + 'H' + (x2 - 9) + '" stroke="#334155" stroke-width="2.5" fill="none"/><path d="M' + x2 + ' ' + y1 + 'l-11 -6v12z" fill="#334155"/>';
+}
+/* 정해 낸다 → 확인 · 평가 → 따르지 않으면 */
+FIG.rule21 = function () {
+  return svg(150, '교통시설설치 관리자와 교통수단운영자가 관리규정을 정해 아래 빈칸의 기관에 내고, 그 기관이 지키는지 확인하고 평가하며, 내지 않거나 지키지 않으면 과태료를 물린다',
+    bx(6, 14, 190, 84, '#e8f0fe', '#2563eb', ['교통시설설치·관리자', '교통수단운영자', '(대통령령으로 정함)']) + ar(200, 56, 246) +
+    bx(250, 14, 150, 84, '#fff7e0', '#b45309', ['아래 빈칸 ?', '내는 곳'], 1) + ar(404, 56, 450) +
+    bx(454, 14, 180, 84, '#eaf7ee', '#15803d', ['지키는지 확인·평가', '필요하면 변경명령']) +
+    '<text x="320" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">내지 않음 · 지키지 않음 · 변경명령 불이행 → 500만원 이하 과태료</text>');
+};
+/* 차량이 붙어 있는 것과 열차 */
+FIG.train_num = function () {
+  function cars(x, y) {
+    var o = '';
+    for (var i = 0; i < 3; i++) {
+      var a = x + i * 78;
+      o += '<rect x="' + a + '" y="' + y + '" width="70" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><path d="M' + (a + 12) + ' ' + (y + 12) + 'h18M' + (a + 40) + ' ' + (y + 12) + 'h18" stroke="#1d4ed8" stroke-width="7"/>' +
+        '<circle cx="' + (a + 17) + '" cy="' + (y + 42) + '" r="6" fill="#334155"/><circle cx="' + (a + 53) + '" cy="' + (y + 42) + '" r="6" fill="#334155"/>';
+      if (i < 2) o += '<path d="M' + (a + 70) + ' ' + (y + 26) + 'h8" stroke="#334155" stroke-width="3"/>';
+    }
+    return o + '<path d="M' + (x - 8) + ' ' + (y + 49) + 'h244" stroke="#64748b" stroke-width="3"/>';
+  }
+  function tx(x, y, s, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="17" font-weight="700" fill="' + (c || '#1c2430') + '">' + s + '</text>'; }
+  return svg(150, '왼쪽은 철도차량 세 대가 붙어 있기만 한 모습, 오른쪽은 철도운영자가 편성하고 열차번호를 붙인 모습',
+    tx(140, 24, '가 · 철도차량 세 대가 붙어 있다') + cars(26, 56) + tx(140, 136, '열차번호 없음', '#64748b') +
+    '<path d="M320 12V142" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>' +
+    tx(492, 24, '나 · 운영자가 편성하고 번호를 붙였다') + cars(378, 56) +
+    '<rect x="408" y="116" width="168" height="28" rx="6" fill="#fff3bf" stroke="#b45309" stroke-width="2"/>' + tx(492, 136, '제○○○○ 열차'));
+};
+/* 철도차량 4종 — 넷째는 빈칸 */
+FIG.cars4 = function () {
+  var R = [['동력차', '끄는 힘을 낸다', '#e8f0fe', '#2563eb'], ['객차', '사람을 태운다', '#eaf7ee', '#15803d'], ['화차', '화물을 싣는다', '#fff7e0', '#b45309'], ['아래 빈칸 ?', '넷째 종류', '#f1f5f9', '#475569']], o = '';
+  R.forEach(function (r, i) {
+    var x = 8 + i * 158;
+    o += bx(x, 14, 148, 66, r[2], r[3], [r[0], r[1]], i === 3) + '<circle cx="' + (x + 34) + '" cy="88" r="8" fill="#334155"/><circle cx="' + (x + 114) + '" cy="88" r="8" fill="#334155"/>';
+  });
+  return svg(128, '철도차량 네 가지. 동력차, 객차, 화차, 그리고 아래 빈칸의 넷째 종류', o + '<path d="M2 98H638" stroke="#64748b" stroke-width="4"/><text x="320" y="122" text-anchor="middle" font-size="15" fill="#334155">선로를 운행할 목적으로 제작된 차량</text>');
+};
+/* 계획과 심의기구 */
+FIG.who_review = function () {
+  return '<div class="fig">' + tbl(['계획', '근거 법', '심의하는 곳'], [
+    ['국가교통안전기본계획 (5년)', '교통안전법', '국가교통위원회'],
+    ['*철도산업발전기본계획 (5년)', '*철도산업발전기본법', '*철도산업위원회 · 국토교통부에 두고 25인 이내'],
+    ['철도안전 종합계획 (5년)', '철도안전법', '철도산업위원회']
+  ]) + '</div>';
+};
+/* 철도시설관리권 */
+FIG.right_reg = function () {
+  return svg(142, '국토교통부장관이 철도시설관리권을 설정하고, 아래 빈칸의 일을 하면 효력이 생기며, 물권으로 보아 부동산 규정을 준용한다',
+    bx(6, 18, 180, 78, '#e8f0fe', '#2563eb', ['① 관리권을 설정', '국토교통부장관']) + ar(190, 57, 236) +
+    bx(240, 18, 160, 78, '#fff7e0', '#b45309', ['② 아래 빈칸 ?', '효력이 생기는 때'], 1) + ar(404, 57, 450) +
+    bx(454, 18, 180, 78, '#eaf7ee', '#15803d', ['③ 물권으로 본다', '부동산 규정 준용']) +
+    '<text x="320" y="126" text-anchor="middle" font-size="15" fill="#334155">시설을 관리하고, 쓰는 사람에게서 사용료를 받을 수 있는 권리</text>');
+};
+/* 위험예지훈련 4라운드 */
+FIG.kyt = function () {
+  var R = [['1라운드', '현상 파악', '무엇이 보이나'], ['2라운드', '본질 추구', '무엇이 위험한가'], ['3라운드', '대책 수립', '어떻게 막을까'], ['4라운드', '아래 빈칸 ?', '우리는 이렇게!']], o = '';
+  R.forEach(function (r, i) {
+    var x = 4 + i * 160;
+    o += bx(x, 12, 138, 92, i === 3 ? '#fff7e0' : '#e8f0fe', i === 3 ? '#b45309' : '#2563eb', [r[1], r[0], r[2]], i === 3);
+    if (i < 3) o += ar(x + 140, 58, x + 160);
+  });
+  return svg(118, '위험예지훈련 4라운드. 현상 파악, 본질 추구, 대책 수립, 그리고 아래 빈칸의 마지막 라운드', o);
+};
+
 /* ══════════════════════════════ 슬라이드 ══════════════════════════════ */
 var LESSON = [
 
@@ -236,7 +315,7 @@ var LESSON = [
  anso:['철도산업위원회', '국가교통위원회', '지방교통위원회', '국토교통부'], ansa:1,
  anse:'<b>국가교통위원회</b>다. 철도안전 종합계획을 심의하는 <b>철도산업위원회</b>와 헷갈리기 쉽다.'},
 
-{u:'Ⅱ. 교통안전법', t:'교통안전관리규정 (제21조)',
+{u:'Ⅱ. 교통안전법', t:'교통안전관리규정 (제21조)', fig:'rule21', cap:'정해서 낸다 → 확인받는다',
  pts:['대통령령으로 정하는 <b>교통시설설치·관리자와 교통수단운영자</b>가 정해 낸다.',
       '내는 곳은 <b>{{관할 교통행정기관}}</b> 이다. 변경할 때도 같다.',
       '포함사항 여섯 가지 가운데 <b>「교통안전담당자 지정」</b> 이 자주 나온다.',
@@ -269,7 +348,7 @@ var LESSON = [
  anse:'<b>지정행정기관의 장</b>이다. 특별실태조사도 같은 주체다.'},
 
 /* ───────── Ⅲ. 철도안전법 ───────── */
-{u:'Ⅲ. 철도안전법', t:'목적과 용어',
+{u:'Ⅲ. 철도안전법', t:'목적과 용어', fig:'train_num', cap:'언제부터 「열차」인가',
  pts:['철도안전법의 목적은 철도안전 확보를 통한 <b>{{공공복리}}</b> 의 증진이다.',
       '<b>열차</b> — 철도운영자가 <b>편성</b>하고 <b>열차번호를 부여</b>한 철도차량.',
       '<b>철도종사자</b>에는 <b>철도경찰 · 전력원격제어 · 정비 종사자</b>도 들어간다.',
@@ -373,7 +452,7 @@ var LESSON = [
  anse:'흡연은 <b>100만원 이하 과태료</b>다. 500만원 이하 <b>벌금</b>은 성적 수치심 행위다.'},
 
 /* ───────── Ⅳ. 철도산업발전기본법 ───────── */
-{u:'Ⅳ. 철도산업발전기본법', t:'목적 · 적용범위 · 정의',
+{u:'Ⅳ. 철도산업발전기본법', t:'목적 · 적용범위 · 정의', fig:'cars4', cap:'철도차량 4종',
  pts:['<b>철도차량 4종</b> — 동력차 · 객차 · 화차 · <b>{{특수차}}</b>.',
       '<b>철도시설</b>에는 <b>교육훈련시설 · 연구시설</b>도 들어간다.',
       '<b>제2장은 모든 철도에</b> 적용된다.',
@@ -383,7 +462,7 @@ var LESSON = [
  anso:['동력차', '객차', '화차', '입환차'], ansa:3,
  anse:'동력차 · 객차 · 화차 · <b>특수차</b> 네 가지다.'},
 
-{u:'Ⅳ. 철도산업발전기본법', t:'기본계획과 철도산업위원회',
+{u:'Ⅳ. 철도산업발전기본법', t:'기본계획과 철도산업위원회', fig:'who_review', cap:'계획마다 심의하는 곳',
  pts:['철도산업발전 기본계획은 <b>5년 단위</b>, <b>철도산업위원회</b> 가 심의한다.',
       '위원회는 <b>국토교통부에 두고 25인 이내</b>로 구성한다.',
       '<b>한국철도기술연구원</b>에는 무상 대부·양여가 가능하다.',
@@ -404,7 +483,7 @@ var LESSON = [
  anso:['한국철도공사 소유', '국가철도공단 소유', '국가에 귀속', '민간에 매각'], ansa:2,
  anse:'완공 시 <b>국가에 귀속</b>된다.'},
 
-{u:'Ⅳ. 철도산업발전기본법', t:'철도시설관리권과 사용료',
+{u:'Ⅳ. 철도산업발전기본법', t:'철도시설관리권과 사용료', fig:'right_reg', cap:'관리권이 생기는 차례',
  pts:['<b>철도시설관리권</b>은 <b>물권</b>으로 보고 <b>부동산에 관한 규정을 준용</b>한다.',
       '<b>{{등록부에 등록}}</b> 해야 효력이 생긴다.',
       '지자체가 공익 목적으로 쓸 때는 <b>사용료를 면제할 수 있다</b>.',
@@ -511,7 +590,7 @@ var LESSON = [
  anso:['1단계', '2단계', '3단계', '4단계'], ansa:1,
  anse:'생리 다음인 <b>2단계</b>다.'},
 
-{u:'Ⅵ. 교통안전관리론', t:'현장 기법 — KYT · TBM · 브레인스토밍',
+{u:'Ⅵ. 교통안전관리론', t:'현장 기법 — KYT · TBM · 브레인스토밍', fig:'kyt', cap:'위험예지훈련(KYT) 4라운드',
  pts:['<b>KYT 4라운드</b> — 현상 파악 → 본질 추구 → 대책 수립 → <b>{{목표 설정}}</b>.',
       '<b>브레인스토밍 4원칙</b> — 비판 금지 · 자유분방 · 다량 발언 · 수정 발전.',
       '<b>TBM</b>(작업 전 회의)과 <b>지적확인</b>은 철도 현장에서 빠지지 않는다.',

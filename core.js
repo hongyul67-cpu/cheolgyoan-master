@@ -812,6 +812,14 @@
     if (w.CBTHome && D.home !== false) { oldChrome(false); setTimeout(CG.home, 0); }
     initTabs();
     if ($('#learnHost')) renderLearn();
+    /* ?learn=13 — 수업 슬라이드의 「보충 설명」이 이 쪽 배우기 카드 13번을 바로 연다(2026-12-15).
+       첫 화면(CG.home)이 그려진 뒤에 열어야 덮이지 않는다 */
+    var want = D.learn && D.learn[Number(new URLSearchParams(location.search).get('learn')) - 1];
+    if (want && $('#learnHost')) setTimeout(function () {
+      L.sec = want.sec;
+      L.i = D.learn.filter(function (c) { return c.sec === want.sec; }).indexOf(want);
+      CG.openTab('p-learn'); renderLearn();
+    }, 0);
     initOX();
     initRally();
     // 허브로 돌아가는 링크에 ?rc= 유지
