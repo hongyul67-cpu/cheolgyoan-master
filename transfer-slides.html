@@ -27,25 +27,33 @@
   #explanation{border-color:#ac7900;background:#fff5d8}
   footer{justify-content:space-between;margin:.8rem 0}#reveal{background:var(--teal);color:white}
   @media(max-width:540px){nav{align-items:flex-start}table{margin:.8rem 0}label{display:block}article{padding:.85rem}}
+#path{max-width:710px;margin:.5rem auto}#path svg{display:block;width:100%}#schedule{margin:.65rem 0}#review,.transfer-pick [aria-pressed=true]{background:#174b65;color:white}
+#flow{gap:.45rem}#flow .controls{gap:.4rem}.end-unit{font-size:1rem}#module-order-open{margin-left:max(1rem,calc((100% - 75rem)/2))!important}
+#slide-activity-record #request{font-size:1rem}.transfer-pick{border-left:4px solid var(--teal);padding:.75rem;background:#e4f3ef}.transfer-pick button{margin:.35rem .45rem .15rem 0}
+@media screen and (min-width:820px){article{padding:1.2rem 2rem}main{padding:1rem 1.8rem}h1{font-size:clamp(1.55rem,2.3vw,2.4rem)}}
+@media(max-width:540px){#schedule :is(th,td){font-size:clamp(11px,3.35vw,15px);padding:.35rem .08rem}#path{min-width:0}}
+@media print{.transfer-pick,#slide-activity-record a{display:none!important}#slide-activity-record :is(th,td){padding:1.6mm;font-size:10pt}#slide-activity-record :is(p,figure,table,section){margin:1.5mm 0}#slide-activity-record .record{margin-top:5mm!important;padding:4mm;border:1px solid #a2b8be;border-radius:2mm}#slide-activity-record .print-answer{min-height:32mm!important;line-height:1.8}#slide-activity-record .record:last-of-type::after{content:'짝 확인   □ 역 이름과 두 시각이 맞습니다.    □ 다시 확인할 칸에 표시했습니다.';display:block;margin-top:5mm;font-size:10pt}#slide-activity-record h1{font-size:15pt}#slide-activity-record #path{max-width:150mm}#slide-activity-record #request{font-size:11pt}}
 </style>
 </head>
 <body>
 <main data-module-rail="transfer">
   <nav aria-label="수업 자료"><label>수업 차시 <select id="lesson">
     <option value="1">1차시 승객 경로 안내</option><option value="2">2차시 환승 경계 찾기</option><option value="3">3차시 승객 설명회</option>
-  </select></label><div class="controls"><a href="transfer-sheets.html">인쇄 학습지</a><a href="teach.html#brief-teacher">교사용 수업 자료</a></div></nav>
+  </select></label><div class="controls"><a id="packet" href="transfer-sheets.html" target="_blank" rel="noopener">기존 인쇄 학습지</a><a target="_blank" rel="noopener" href="teach.html#brief-teacher">교사용 수업 자료</a></div></nav>
   <article aria-labelledby="title">
     <p id="position" aria-live="polite"></p>
     <h1 id="title"></h1><p id="request"></p>
-    <table><caption>수업용 가상 시각표</caption>
+    <figure id="path"></figure><table id="schedule"><caption>수업용 가상 시각표</caption>
       <thead><tr><th scope="col">경유역</th><th scope="col">새봄역<br>출발</th><th scope="col">환승역<br>도착</th><th scope="col">환승역<br>출발</th><th scope="col">물결역<br>도착</th></tr></thead><tbody id="rows"></tbody>
     </table>
-    <p id="activity"></p><p id="explanation" hidden></p>
+    <p id="explanation" hidden></p><p id="activity" hidden></p>
   </article>
-  <footer><button id="reveal" aria-controls="explanation" aria-expanded="false">해설 열기</button>
+  <footer id="flow"><div class="controls"><button id="reveal" aria-controls="explanation" aria-expanded="false">설명 열기</button><button id="review" aria-controls="activity" aria-expanded="false">같이 복습하자</button></div>
     <div class="controls"><button id="prev" title="왼쪽 방향키">이전</button><button id="next" title="오른쪽 방향키">다음</button></div>
-  </footer>
+  </footer><p class="end-unit">짝 실습을 마친 뒤 <a id="assessment" href="transfer-review.html">이 차시 형성평가 열기</a></p>
 </main>
+<script src="https://hongyul67-cpu.github.io/links/slide-activity.js"></script>
+<script src="transfer-materials.js"></script>
 <script>
 'use strict';
 const schedules = [
@@ -109,12 +117,13 @@ function draw(){
   get('title').textContent=data[0]; get('request').textContent=data[1];
   get('activity').textContent=data[2]; get('explanation').textContent=data[3];
   toggleExplanation(false);
+  transferMaterials(n, routes, data);
   get('prev').disabled=step===0; get('next').disabled=step===2;
 }
 function toggleExplanation(show){
   get('explanation').hidden=!show;
   get('reveal').setAttribute('aria-expanded',String(show));
-  get('reveal').textContent=show?'해설 닫기':'해설 열기';
+  get('reveal').textContent=show?'설명 닫기':'설명 열기';
 }
 function move(by){
   const target=step+by;
@@ -125,13 +134,15 @@ lesson.onchange=()=>{step=0;draw();};
 get('prev').onclick=()=>move(-1); get('next').onclick=()=>move(1);
 get('reveal').onclick=()=>toggleExplanation(get('explanation').hidden);
 document.addEventListener('keydown',event=>{
-  if(event.target===lesson || event.altKey || event.ctrlKey || event.metaKey) return;
+  if(document.body.classList.contains('slide-activity-page') || event.target===lesson || event.altKey || event.ctrlKey || event.metaKey) return;
   if(event.key==='ArrowRight' || event.key==='ArrowLeft'){
     event.preventDefault(); move(event.key==='ArrowRight'?1:-1);
   }
 });
 const start=new URLSearchParams(location.search).get('lesson');
 if(['1','2','3'].includes(start)) lesson.value=start;
+const stage=Number(new URLSearchParams(location.search).get('module-stage'));
+if(stage>=1 && stage<=3 && Number.isInteger(stage))step=stage-1;
 draw();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/module-slide-order.js" defer></script>

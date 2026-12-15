@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환승 설계실 · 형성평가</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#153746;font:1.15rem/1.6 system-ui,'맑은 고딕',sans-serif;word-break:keep-all}main{width:min(94%,58rem);margin:3vh auto;background:white;padding:clamp(1rem,3vw,2.2rem);border-radius:16px;border-top:6px solid #146b60}a{color:#116357}nav,footer,#options{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:.7rem .25rem;border:1px solid #accbc7}thead th{background:#163d4b;color:white}button,select{font:inherit;background:white;border-radius:8px;padding:.5rem .8rem;border:1px solid #207267;color:#163d4b}button{cursor:pointer}#options button{flex:1}
+button:disabled{opacity:.7;cursor:default}#options button[aria-pressed=true],#solve{background:#126957;color:white;opacity:1}#reason{padding:1rem;background:#e4f3ee;border-left:4px solid #126957}
+h1{font-size:clamp(1.4rem,3vw,2.25rem)}#pos{font-weight:bold;color:#126957}#options{margin:1.5rem 0}@media(max-width:520px){table{font-size:.85rem}#options button{flex:1 0 45%}}
+</style></head><body><main>
+<nav><a id="back" href="transfer-slides.html">← 설명하던 장으로</a><label>단원 <select id="unit"><option value="1">승객 경로 안내</option><option value="2">환승 경계 찾기</option><option value="3">승객 설명회</option></select></label></nav>
+<p id="pos"></p><h1 id="prompt"></h1>
+<table><caption>형성평가용 가상 시각표 · 새봄역 → 물결역</caption><thead><tr><th>경유역</th><th>새봄역<br>출발</th><th>환승역<br>도착</th><th>환승역<br>출발</th><th>물결역<br>도착</th></tr></thead>
+<tbody><tr><th>바다역</th><td>10:04</td><td>10:16</td><td>10:23</td><td>10:40</td></tr>
+<tr><th>한빛역</th><td>10:06</td><td>10:19</td><td>10:28</td><td>10:43</td></tr>
+<tr><th>정원역</th><td>10:08</td><td>10:20</td><td>10:25</td><td>10:36</td></tr></tbody></table>
+<div id="options"></div><p role="status" id="result"></p><button id="solve" disabled>풀이 보기</button><p id="reason" hidden></p>
+<footer><button id="prev">이전 장</button><button id="next">다음 장</button></footer>
+<script>
+const bank=[
+ [['10시부터 출발하고 환승에 6분이 필요합니다. 가장 빨리 도착하는 경로는 어디인가요?',['바다역','한빛역','정원역'],0,'정원역은 5분뿐입니다. 바다역은 7분이 있어 10:40에 도착하며 한빛역보다 3분 빠릅니다.'],
+ ['출발 가능 시각을 10:05로 바꿉니다. 환승에 6분이 필요한 승객이 탈 수 있는 경로는 어디인가요?',['바다역','정원역','한빛역'],2,'바다역 경유 열차는 이미 떠났고 정원역은 5분뿐입니다. 한빛역에서 9분을 쓸 수 있습니다.']],
+ [['바다역에서 이동에 6분이 걸립니다. 첫 열차가 언제까지 도착해야 하나요?',['10:16','10:17','10:18'],1,'10:23에서 6분을 빼면 10:17입니다. 10:18에는 5분만 남습니다.'],
+ ['한빛역에서 8분이 필요합니다. 처음으로 환승할 수 없게 되는 도착 시각은 언제인가요?',['10:21','10:20','10:19'],0,'10:20까지는 8분이 남습니다. 10:21에는 7분만 남아 1분 모자랍니다.']],
+ [['10시 출발 가능, 환승 8분 이상, 10:43까지 도착이 조건입니다. 짝이 바다역을 추천했습니다. 어떤 의견이 맞나요?',['지지 · 8분 확보','수정 · 1분 부족','수정 · 도착 기한 초과'],1,'바다역은 10:16부터 10:23까지 7분입니다. 9분을 쓸 수 있고 10:43에 도착하는 한빛역으로 바꿉니다.'],
+ ['10시부터 출발하고 환승 5분 이상, 가장 이른 도착을 원합니다. 짝이 정원역을 추천했습니다. 어떤 의견이 맞나요?',['수정 · 1분 부족','수정 · 더 늦게 도착','지지 · 5분 확보'],2,'10:20에서 10:25까지 정확히 5분이고 10:36에 가장 일찍 도착합니다.']]
+];
+const g=id=>document.getElementById(id),q=new URLSearchParams(location.search),first=[1,2,3].includes(+q.get('lesson'))?+q.get('lesson'):1;
+g('unit').value=first;g('back').href='transfer-slides.html?lesson='+first+'&module-stage='+([1,2,3].includes(+q.get('from'))?q.get('from'):1);
+let page=0;const attempts={};
+function draw(){
+ const n=+g('unit').value,key=n+'-'+page, row=bank[n-1][page],state=attempts[key]||{};
+ g('pos').textContent=n+'차시 · 형성평가 '+(page+1)+' / 2';
+ g('prompt').textContent=row[0];
+ g('options').replaceChildren(...row[1].map((text,i)=>{
+  const b=document.createElement('button');b.textContent=text;b.disabled=state.pick!=null;b.setAttribute('aria-pressed',String(state.pick===i));
+  b.onclick=()=>{if(!attempts[key]){attempts[key]={pick:i};draw()}};return b
+ }));
+ g('result').textContent=state.pick==null?'표의 시각을 대조하고 의견을 하나 고르세요.':state.pick===row[2]?'맞았습니다.':'다시 확인할 시각을 풀이에서 찾아보세요.';
+ g('solve').disabled=state.pick==null;g('solve').onclick=()=>{state.show=true;draw()};
+ g('reason').hidden=!state.show;g('reason').textContent=state.show?row[3]:'';
+ g('prev').disabled=page===0;g('next').disabled=page===1;
+}
+g('prev').onclick=()=>{page=0;draw()};g('next').onclick=()=>{page=1;draw()};g('unit').onchange=()=>{page=0;draw()};draw();
+</script></main></body></html>
