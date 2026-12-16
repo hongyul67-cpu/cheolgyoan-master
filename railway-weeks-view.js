@@ -27,6 +27,7 @@
     + '#practice .row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}#practice button{padding:.4rem .7rem}#practice button.ok{background:#1d6b3a;color:#fff;border-color:#1d6b3a;opacity:1}#practice button.no{background:#a33;color:#fff;border-color:#a33;opacity:1}'
     + '.wk-sheets{margin:.4rem 0}@media (max-width:820px){:is(.wk-demo,.wk-ref) .hd-two{grid-template-columns:1fr!important}:is(.wk-demo,.wk-ref) figure{width:auto!important}}'
     + '@media print{#practice,.wk-links,.wk-demo,.wk-sheets{display:none!important}}';
+  css.textContent += '#slides .wk-review{display:block;margin:1rem 0 .4rem;border:1px solid #0b6359;border-radius:.45rem;background:#0b6359;color:#fff;padding:.55rem .95rem;font:inherit;font-weight:700;cursor:pointer}#slides .wk-review[aria-expanded="false"] + .wk-question{display:none}#slides .wk-question{display:block;padding:.65rem .8rem;margin:.45rem 0;border-left:4px solid #0b6359;background:#edf8f4;color:#14352f;overflow-wrap:anywhere}@media print{#slides .wk-review{display:none}#slides .wk-review[aria-expanded="false"] + .wk-question{display:block}}';
   document.head.append(css);
 
   /* 주가 시작하는 장 머리글에 「N주 · 」 */
@@ -157,6 +158,24 @@
     if (old) { if (old.dataset.slideActivityTitle === title) return; old.remove(); }
     const texts = [...s.querySelectorAll(':scope > p, :scope > b')].filter(n => !(n.tagName === 'B' && /주 · /.test(n.textContent)));
     const asks = texts.map(n => n.textContent.trim()), ask = asks[asks.length - 1];
+    // 그림과 설명을 먼저 본 뒤 같은 발문을 활동지로 옮긴다.
+    const question = texts[texts.length - 1];
+    if (question && ask) {
+      const previous = s.querySelector(':scope > .wk-review');
+      if (previous) previous.remove();
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'wk-review'; btn.textContent = '같이 복습하자';
+      question.classList.add('wk-question');
+      if (!question.id) question.id = 'wk-question-' + (i + 1);
+      btn.setAttribute('aria-controls', question.id);
+      btn.setAttribute('aria-expanded','false');
+      btn.addEventListener('click', () => {
+        const shown = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!shown));
+        btn.textContent = shown ? '같이 복습하자' : '복습 질문 접기';
+      });
+      s.append(btn, question);
+    }
     const url = new URL(location.pathname, location.href);
     url.searchParams.set('slide', String(i + 1)); url.hash = 'slides';
     const book = CH[w], items = [];
@@ -165,7 +184,7 @@
       { label: w + '주 시범과 짝 PC 실습', url: 'handout/class-w' + pad(w) + '.html#practice' },
       { label: '보충지 ' + m + ' · 쉬운 단계와 심화', url: 'handout/m' + m + '-plus.html' });
     window.SlideActivity.mount({
-      title, source: [...s.children].filter(n => !n.matches('h3,.slide-activity-nav,.slide-related') && !(n.tagName === 'B' && /주 · /.test(n.textContent)) && n.textContent.trim() !== ask),
+      title, source: [...s.children].filter(n => !n.matches('h3,.slide-activity-nav,.slide-related,.wk-review,.wk-question') && !(n.tagName === 'B' && /주 · /.test(n.textContent)) && n.textContent.trim() !== ask),
       questions: [ask, '짝이 같은 자료에서 다시 찾을 수 있게, 근거가 된 줄·칸의 이름이나 값을 적으세요.'],
       items: items.map(it => ({ label: it.label, url: new URL(it.url, location.href).href })),
       url: url.href, key: 'railway/' + location.pathname.split('/').pop() + '/' + (i + 1),
