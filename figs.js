@@ -143,11 +143,11 @@ var FIGS = (function () {
         });
         p += line(x0 + 10, base - 40 * k, x0 + 206, base - 40 * k, { c: C.red, w: 2, dash: '6 4' });
         p += line(x0 + 10, base - 60 * k, x0 + 206, base - 60 * k, { c: C.green, w: 2, dash: '2 4' });
-        p += t(x0 + 105, 262, msg, { a: 'm', b: 1, size: 14, c: ok ? C.green : C.red });
+        p += t(x0 + 105, 262, msg, { a: 'm', b: 1, size: 14, c: ok ? C.green : C.ink });
         return p;
       }
-      s += panel(16, '수험생 A', [72, 58, 64, 70], true, '평균 66 → 합격');
-      s += panel(256, '수험생 B', [90, 85, 35, 80], false, '평균 72.5 여도 과락 → 불합격');
+      s += panel(16, '수험생 A', [72, 60, 64, 68], true, '평균 66 → 합격');
+      s += panel(256, '수험생 B', [80, 72, 36, 68], false, '평균과 최저점을 비교해 보세요');
       s += line(240, 40, 240, 250, { c: C.grayM, w: 1.2, dash: '5 5' });
       return F.svg(480, 280, s);
     } },
@@ -1235,7 +1235,7 @@ var FIGS = (function () {
     } },
 
   signal_layout: { cards: ['신호기의 종류'],
-    cap: '열차 진행 방향으로 본 신호기 배치 — 원방(장내에 종속) → 장내 → 정거장 → 출발 → 폐색 (간격은 개략)',
+    cap: '열차 진행 방향으로 본 신호기 배치 — 원방(여기서는 장내에 종속) → 장내 → 정거장 → 출발 → 폐색 (간격은 개략)',
     draw: function () {
       function sig(x, nm, sub, col) {
         return line(x, 130, x, 76, { c: '#374151', w: 3 }) + rect(x - 9, 56, 18, 26, '#374151', { r: 4 }) + dot(x, 64, 3.5, col || C.red) + dot(x, 75, 3.5, '#4b5563') +
@@ -1304,12 +1304,12 @@ var FIGS = (function () {
     } },
 
   block_tree: { cards: ['폐색 — 열차 간격을 지키는 원리', '철도차량운전규칙 ③ 폐색·열차제어·신호', '도시철도운전규칙'],
-    cap: '폐색방식 — 상용 4 · 대용 4 · 준용 2 (단선 표시는 단선 구간에서 쓰는 것)',
+    cap: '일반철도 운전규칙의 폐색방식(상용·대용)과 시계운전 비교',
     draw: function () {
-      var s = box(170, 12, 140, 34, { fill: C.grayL, label: '폐색방식', size: 16 });
+      var s = box(170, 12, 140, 34, { fill: C.grayL, label: '방식 비교', size: 16 });
       var Cc = [[16, '상용 4종', '평상시', ['자동폐색식', '차내신호폐색식', '연동폐색식', '통표폐색식'], C.blue, C.blueL],
         [176, '대용 4종', '장치 고장·응급', ['지령식', '통신식', '지도통신식', '지도식'], C.orange, C.orangeL],
-        [336, '준용 2종', '최후 수단', ['전령법', '격시법'], C.red, C.redL]];
+        [336, '시계운전', '폐색과 별도', ['전령법', '격시법(복선)', '지도격시법(단선)'], C.red, C.redL]];
       var single = { '통표폐색식': 1, '지도통신식': 1, '지도식': 1 };
       Cc.forEach(function (c) {
         s += line(240, 46, c[0] + 64, 62, { c: C.sub, w: 1.2 });

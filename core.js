@@ -69,7 +69,7 @@
      ③ «위 모두 옳다» 류 — 자리를 옮기면 말이 되지 않는다 */
   function mixQ(q, rnd) {
     var c = q.c || [];
-    if (q.multi || c.length < 2 || CIRCRE.test(q.q || '')) return q;
+    if (q.multi || c.length < 2 || CIRCRE.test(q.q || '') || /[1-4]번(?!째)|[첫두세네] 번째 보기/.test(q.why || '')) return q;
     for (var i = 0; i < c.length; i++) if (CIRCRE.test(c[i]) || AGGREG.test(c[i])) return q;
     var ord = shuffledBy(c.map(function (_, k) { return k; }), rnd);   // ord[새자리]=옛자리
     var to = []; ord.forEach(function (old, now) { to[old] = now; });  // to[옛자리]=새자리
@@ -534,19 +534,25 @@
       return { id: q._id || null, ok: isRight(q, E.ans[i]), my: E.ans[i], ans: q.a, tag: q.tag || '' };
     });
     var score = Math.round(correct / E.list.length * 100);
+    var criterion = CG.cbtPass, pass = correct * 100 >= E.list.length * 60;
+    if (criterion && criterion.by === 'subjectAvg') {
+      var raw = Object.keys(byTag).map(function (k) { return byTag[k].ok * 100 / byTag[k].n; });
+      var avg = raw.reduce(function (a, b) { return a+b; }, 0) / raw.length;
+      pass = avg >= criterion.score && raw.every(function (s) { return s >= criterion.subjectMin; });
+      score = Number(avg.toFixed(2));
+    }
     if (w.RankKit) w.RankKit.award(score);   /* 랭킹전 RP 정산 */
     $('#exPlay').style.display = 'none';
     var host = $('#exResult');
     host.style.display = 'block';
 
-    var pass = score >= 60;
     var html = '<div class="card result">' +
       '<div class="muted">' + esc(D.title) + ' 시험 결과</div>' +
       '<div class="big ' + (pass ? 'pass' : 'fail') + '">' + score + '점</div>' +
       '<div class="muted">' + correct + ' / ' + E.list.length + ' 정답 · ' + Math.floor(dur / 60) + '분 ' + (dur % 60) + '초</div>' +
       '<div class="gradebox">' +
       Object.keys(byTag).map(function (t) {
-        return '<div><b>' + Math.round(byTag[t].ok / byTag[t].n * 100) + '</b><span>' + esc(t) + ' (' + byTag[t].ok + '/' + byTag[t].n + ')</span></div>';
+        return '<div><b>' + Number((byTag[t].ok * 100 / byTag[t].n).toFixed(2)) + '</b><span>' + esc(t) + ' (' + byTag[t].ok + '/' + byTag[t].n + ')</span></div>';
       }).join('') + '</div>' +
       '<div class="notice" style="text-align:left"><b>합격 기준</b> — 실제 시험은 <b>과목당 40점 이상</b>이면서 <b>전 과목 평균 60점 이상</b>이어야 합격입니다. 위 과목별 점수에서 40점 미만이 있으면 과락입니다.</div>' +
       '<div class="btnrow" style="justify-content:center">' +

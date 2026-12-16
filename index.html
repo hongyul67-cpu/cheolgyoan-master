@@ -115,10 +115,10 @@
 <div class="card">
   <h3>📌 이렇게 쓰세요</h3>
   <ol class="steps">
-    <li><b>① 교통법규부터.</b> 면제가 안 되고 배점(50/125)이 가장 큰 과목입니다. 여기서 80점을 만들면 나머지가 훨씬 수월해집니다.</li>
+    <li><b>① 교통법규부터.</b> 가장 많은 50문항을 풉니다. 합격 판정에서는 네 과목을 각각 100점으로 환산해 평균 냅니다.</li>
     <li><b>② 선택과목을 일찍 결정.</b> 전기·자동화 계열이면 <b>전기이론</b>, 철도 취업 지향이면 <b>철도신호</b>, 철도공학과 겹치는 걸 원하면 <b>열차운전</b>.</li>
-    <li><b>③ 철도공학은 숫자만.</b> 캔트·슬랙 공식, 승강장 높이, 기울기, 분기기 번수는 반복 출제됩니다. 계산 연습기를 돌리세요.</li>
-    <li><b>④ 교통안전관리론은 이름 짝짓기.</b> 하인리히·버드·매슬로·허즈버그와 재해율 공식이 대부분입니다.</li>
+    <li><b>③ 철도공학은 그림과 수치로.</b> 캔트·슬랙 공식, 승강장 높이, 기울기, 분기기 번수는 반복 출제됩니다. 계산 연습기를 돌리세요.</li>
+    <li><b>④ 교통안전관리론은 사례와 연결해요.</b> 사고 모형의 차이를 비교하고 재해율 공식의 분모와 단위를 확인하세요.</li>
     <li><b>⑤ 마지막은 실전 모의고사.</b> 과락 과목을 찾아 그 과목 배우기로 돌아가면 됩니다.</li>
   </ol>
 </div>
@@ -144,7 +144,7 @@
 </div>
 
 <footer class="ft">
-  철교안 마스터 · 법령 내용은 국가법령정보센터 원문(교통안전법·철도안전법·철도산업발전기본법 및 하위법령) 기준<br>
+  <a href="https://main.kotsa.or.kr/portal/contents.do?menuCode=01050500" target="_blank" rel="noopener">한국교통안전공단 시험과목·합격 기준</a> · 법령 내용은 국가법령정보센터 원문(교통안전법·철도안전법·철도산업발전기본법 및 하위법령) 기준<br>
   기술 과목은 「철도의 건설기준에 관한 규정」 등 공개 기준을 바탕으로 정리했습니다.
 </footer>
 
@@ -161,7 +161,7 @@ var TOOLS = [
   {f:'timetable.html', i:'🚉', t:'환승 설계실', d:'가상 시각표에서 두 열차를 연결하고, 승객에게 필요한 이동 시간까지 따져 여정을 추천합니다.', m:['시각표 읽기','승객 조건','짝 활동']},
   {f:'vehicle-lab.html', i:'🚃', t:'전동차 탐구실', d:'전동차 그림에서 장치의 역할을 살펴보고, 처음 속도와 공주시간을 바꿔 정지까지의 거리를 비교합니다.', m:['차량 장치 6종','제동 거리 실험','미션 8개']},
   {f:'mock.html', i:'🏁', t:'실전 모의고사', d:'전 과목 125문항을 실제 배점대로. 과목별 40점 과락까지 판정합니다.', m:['125문항','125분','과락 판정'], main:true},
-  {f:'past.html', i:'📚', t:'교재 기출문제 <span style="font-size:.75rem;color:var(--gold)">잠금</span>', d:'교재 기출예상문제를 그대로. 장별 출제 · 오답만 다시풀기 · 해설 모아보기. 저작물이라 <b>암호</b>로 열립니다.', m:['교통법규 395 + 관리론 284 + 철도공학 283 + 열차운전 244','장별 선택','오답 노트','모아보기']},
+  {f:'past.html', i:'📚', t:'교재 기출예상·응용 <span style="font-size:.75rem;color:var(--gold)">잠금</span>', d:'교재 기반 교정·응용 문제. 장별 출제 · 오답만 다시풀기 · 해설 모아보기. 저작물이라 <b>암호</b>로 열립니다.', m:['교통법규 395 + 관리론 284 + 철도공학 283 + 열차운전 244','장별 선택','오답 노트','모아보기']},
   {f:'teach.html', i:'🧑‍🏫', t:'수업용 자료 <span style="font-size:.75rem;color:var(--gold)">교사용</span>', d:'16차시 운영안 · 발문과 오개념 · 인쇄 학습지 3종 · 수업 슬라이드 쓰는 법과 제출 링크 만들기.', m:['16차시 계획','학습지 3종','발문·오개념','링크 생성']}
 ];
 var rc = (location.search.match(/[?&]rc=[^&]*/) || [''])[0].replace(/^&/, '?');
@@ -184,6 +184,7 @@ document.getElementById('cards').innerHTML = TOOLS.map(function(t){
 <!-- 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
      재료기호 · 전자회로 마스터와 같은 방식. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. -->
 <style>
+#ch-root .ch-btn,.ch-row .ch-btn{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0;text-align:center;box-sizing:border-box;line-height:1.5}
 .gi-vw{position:relative}
 .gi-veil{transition:filter .35s,opacity .35s}
 span.gi-veil{display:inline-block}
@@ -198,7 +199,7 @@ span.gi-veil{display:inline-block}
 <!-- 교재 슬라이드 50장의 장 주소(rail-book-N) · 관련 자료(배우기 카드 · 응용 유인물 · 보충지 · 실습 파일) -->
 <script src="slide-materials.js"></script>
 <script>
-/* 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림으로 감싼다(12-09).
+/* 캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림으로 감싼다(12-09).
    원고(LESSON)는 그대로 두고 감싼 사본을 넘긴다 — 띄어쓰기·기호는 빼고 견준다 */
 function veilDeck(src){
   var norm = function(x){ return String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,''); };
@@ -231,13 +232,6 @@ function veilMenu(menu){
     return (m.run && m.run.kind==='lesson') ? Object.assign({}, m, {run:Object.assign({}, m.run, {deck:veilDeck(m.run.deck)})}) : m;
   });
 }
-function veilFig(fn){
-  if(!veilDeck.leak) veilDeck([]);
-  return function(s){
-    var h = fn ? fn(s) : '';
-    return (h && veilDeck.leak(h, s.pts)) ? '<div class="gi-vw"><div class="gi-veil">'+h+'</div></div>' : h;
-  };
-}
 /* 선생님용 입구 — 학생용 과목 페이지는 그대로 두고, 전 과목 요점을 교실 화면용 슬라이드로 연다. */
 (function(){
   var b = document.getElementById('openBoard');
@@ -264,7 +258,7 @@ function veilFig(fn){
       sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
           '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
       menu: menu,
-      fig: veilFig(function(s){ return (s.fig && LF[s.fig]) ? LF[s.fig]() : ''; })
+      fig: function(s){ return (s.fig && LF[s.fig]) ? LF[s.fig]() : ''; }
     });
   };
 })();

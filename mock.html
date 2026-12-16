@@ -75,7 +75,7 @@
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
-<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js?rail-avg=1"></script>
 <script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- 첫 화면 공용 틀 (cbt-exam.js 다음) -->
 </head>
 <body>
@@ -112,7 +112,7 @@
       <div class="notice">
         <b>합격 기준</b><br>
         · 과목당 <b>40점 이상</b> (하나라도 40점 미만이면 <b>과락 = 불합격</b>)<br>
-        · 전 과목 <b>평균 60점 이상</b><br>
+        · 전 과목 <b>평균 60점 이상</b> (반올림 전 점수로 판정)<br>
         여기서 "과목"은 <b>교통법규 · 교통안전관리론 · 철도공학 · 선택과목</b> 4개입니다.
       </div>
       <p class="muted">내 최고점: <b id="bestScore">-</b></p>
@@ -138,7 +138,7 @@
     </table></div>
     <h4>공부 순서 추천</h4>
     <ol>
-      <li><b>1교시 교통법규</b>를 먼저 — 면제가 안 되고 배점이 가장 큽니다. 여기서 80점을 만들면 다른 과목이 편해집니다.</li>
+      <li><b>1교시 교통법규</b>를 먼저 — 문항 수가 가장 많습니다. 네 과목은 각각 100점으로 환산해 같은 비중으로 평균 냅니다.</li>
       <li><b>선택과목</b>을 일찍 정하세요. 열차운전을 고르면 철도공학과 겹쳐 공부량이 줄어듭니다.</li>
       <li><b>철도공학</b>은 숫자·공식만 확실히 — 캔트/슬랙, 승강장 높이, 기울기, 번수는 반복 출제됩니다.</li>
       <li><b>교통안전관리론</b>은 이론 이름 짝짓기(하인리히·버드·매슬로·허즈버그)와 재해율 공식이 대부분입니다.</li>
@@ -262,7 +262,7 @@ CG.homeCfg = function(c){
      desc: st || ('125분 · 실제 배점대로 · 과목별 40점 과락까지 판정 · ' + subTxt),
      onClick:function(){ document.getElementById('goFull').click(); }},
     {id:'half', kind:'exam', icon:'⏱️', title:'축약 60문항', disabled:dis,
-     desc: st || ('60분 · 과목마다 절반씩 · 과락 판정 · ' + subTxt),
+     desc: st || ('60분 · 법규 24개, 나머지 각 12개 · 과락 판정 · ' + subTxt),
      onClick:function(){ document.getElementById('goHalf').click(); }}
   ];
   c.sections = [
@@ -283,7 +283,7 @@ document.getElementById('goHalf').onclick = function(){ if(!loaded) return; var 
 
 /* 과락 판정 */
 /* 공용 시험 화면(cbt-exam.js)의 합격 판정 — 실제 기준: 과목마다 40점 이상 + 과목 평균 60점 이상 */
-CG.cbtPass = { score:60, subjectMin:40, by:'subjectAvg' };
+CG.cbtPass = { score:60, subjectMin:40, by:'subjectAvg', exactAverage:true };
 CG.cbtSubjects = ['교통법규','교통안전관리론','철도공학','선택과목'];
 CG.onGraded = function(info){
   var order = ['교통법규','교통안전관리론','철도공학','선택과목'];
@@ -291,16 +291,16 @@ CG.onGraded = function(info){
   order.forEach(function(t){
     var v = info.byTag[t];
     if (!v) return;
-    var s = Math.round(v.ok / v.n * 100);
+    var s = v.ok * 100 / v.n;
     sum += s; cnt++;
     if (s < 40) fail.push(t);
     rows.push('<tr><td>' + t + (t==='선택과목' ? ' (' + sub + ')' : '') + '</td><td>' + v.ok + ' / ' + v.n +
-      '</td><td class="' + (s < 40 ? 'hl2' : '') + '">' + s + '점</td><td>' + (s < 40 ? '❌ 과락' : '✅ 통과') + '</td></tr>');
+      '</td><td class="' + (s < 40 ? 'hl2' : '') + '">' + Number(s.toFixed(2)) + '점</td><td>' + (s < 40 ? '❌ 과락' : '✅ 통과') + '</td></tr>');
   });
-  var avg = cnt ? Math.round(sum / cnt) : 0;
+  var avg = cnt ? sum / cnt : 0;
   var pass = fail.length === 0 && avg >= 60;
   return '<div class="card">' +
-    '<h3>' + (pass ? '🎉 합격' : '❌ 불합격') + ' — 평균 ' + avg + '점</h3>' +
+    '<h3>' + (pass ? '🎉 합격' : '❌ 불합격') + ' — 평균 ' + Number(avg.toFixed(2)) + '점</h3>' +
     '<div class="scrollx"><table class="t"><tr><th>과목</th><th>정답</th><th>점수</th><th>판정</th></tr>' + rows.join('') + '</table></div>' +
     (fail.length ? '<p class="hl2">과락 과목: ' + fail.join(', ') + ' — 평균이 60점을 넘어도 <b>불합격</b>입니다.</p>' : '') +
     (!fail.length && avg < 60 ? '<p class="hl2">과락은 없지만 평균이 60점에 미치지 못했습니다.</p>' : '') +
