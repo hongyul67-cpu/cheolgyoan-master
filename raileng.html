@@ -121,7 +121,7 @@
   <div class="card">
     <h3>🎲 랜덤 계산 문제</h3>
     <p>무작위 값으로 균형캔트를 계산해 보세요. 소수 첫째 자리에서 반올림한 정수로 답하면 됩니다.</p>
-    <div class="btnrow"><button class="btn" id="qGo">문제 뽑기</button></div>
+    <div class="btnrow"><button class="btn" id="qGo">새 문제 뽑기</button></div>
     <div id="qOut"></div>
   </div>
 </section>
@@ -690,11 +690,20 @@ document.getElementById('qGo').onclick=function(){
   var out=document.getElementById('qOut');
   out.innerHTML='<div class="qbox"><div class="qtext">설계속도 <b>'+V+' km/h</b>, 곡선반경 <b>'+R+' m</b> 일 때 균형캔트는? (mm, 반올림)</div>'+
     '<input id="qIn" type="number" placeholder="답을 입력" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--tx);font-family:inherit;font-size:1rem">'+
-    '<div class="btnrow"><button class="btn" id="qChk">정답 확인</button></div><div id="qMsg"></div></div>';
+    '<div class="btnrow"><button class="btn" id="qChk">정답 확인</button></div><div id="qMsg" role="status"></div></div>';
   document.getElementById('qChk').onclick=function(){
     var v=parseFloat(document.getElementById('qIn').value);
     var msg=document.getElementById('qMsg');
-    var ok=Math.abs(v-ans)<=1;
+    var input=document.getElementById('qIn');
+        if(this.disabled) return;
+        if(!Number.isInteger(v) || v<0){
+          msg.textContent='반올림한 값을 0 이상의 정수로 입력하세요.';
+          input.focus();
+          return;
+        }
+        this.disabled=true;
+        input.disabled=true;
+        var ok=v===ans;
     msg.innerHTML='<div class="why"><b>'+(ok?'정답!':'오답')+'</b> C = 11.8 × '+V+'² ÷ '+R+' = <b>'+ans+' mm</b></div>';
     if(window.FX){ ok?FX.ok(msg):FX.no(msg); }
   };
